@@ -1,0 +1,116 @@
+---
+title: "Billing reminders and access"
+sidebarTitle: "Billing reminders"
+description: "Understand the payment reminders in the dashboard, when an overdue invoice blocks access, and how to restore access for 48 hours after you pay."
+---
+
+When an invoice is due or overdue, the dashboard shows **billing reminders**. If the invoice stays unpaid, the dashboard blocks access for every member of the workspace. If you already paid, an Owner or Admin can click **I've already paid** to restore access for 48 hours while Publive verifies the payment.
+
+## How reminders progress
+
+Each unpaid invoice moves through three stages. The start date (T) is the invoice due date.
+
+If Publive agreed a payment date with you, T is that date instead. The Due stage starts on that date, and the block starts on the next day. There is no Overdue stage. The block popup then tells you that the agreed payment date is past.
+
+```mermaid
+flowchart LR
+    A["T: due date<br/>Payment Due top bar"] -->|"T + 5 days"| B["Payment Pending! popup"]
+    B -->|"T + 15 days"| C["Dashboard blocked"]
+    C -->|"I've already paid"| D["Access restored for 48 hours"]
+    D -->|"Payment verified"| E["Normal access"]
+    D -->|"48 hours end, still unpaid"| C
+```
+
+| Stage | Starts | What you see | Can you close it? |
+|---|---|---|---|
+| Due | On the due date (T) | A **Payment Due** bar at the top of the dashboard, with a **Go to billing page** link. | Yes. It comes back after 24 hours. |
+| Overdue | 5 days after T | A **Payment Pending!** popup. It shows the date on which the dashboard will be blocked. | Yes. It comes back after 6 hours. |
+| Blocked | 15 days after T, or the day after an agreed payment date | An **Outstanding invoices pending** popup that covers the dashboard. | No. |
+
+When more than one invoice is unpaid, the dashboard shows the most severe stage. The message counts every invoice at that stage.
+
+After Publive records your payment, the reminder or block goes away. This can take up to about 10 minutes.
+
+{/* SCREENSHOT: billing-reminders-due-bar.png | /v2/ → load any dashboard page while an invoice is at the Due stage | show: the Payment Due top bar with the Go to billing page link and the close button */}
+
+{/* SCREENSHOT: billing-reminders-overdue-popup.png | /v2/ → load any dashboard page while an invoice is 5 or more days overdue | show: the Payment Pending! popup with the block date, Contact Support and Go to billing page */}
+
+## Who sees the reminders
+
+| Reminder | Members whose role can open the **Billing** page | Other members |
+|---|---|---|
+| **Payment Due** bar | Yes | No |
+| **Payment Pending!** popup | Yes | No |
+| **Outstanding invoices pending** block | Yes, with **Go to billing page** and, if the option is available, **I've already paid** | Yes. If the option is available, the popup tells them to ask a teammate with billing access to confirm the payment. |
+| **Access restored until…** bar | Yes | No. Their dashboard works again. |
+
+Only members with the **Owner** or **Admin** role can confirm a payment. Other members with billing access can see **I've already paid**, but they cannot complete the confirmation. They must ask an Owner or Admin to confirm it.
+
+The block applies to all members of the workspace. Every member can use the **Contact Support** link in the block popup. It opens a support request form. You can also write to [support@thepublive.com](mailto:support@thepublive.com).
+
+Reminders and the block do not show on the **Billing** page and on some **Configuration** and **Settings** pages. To see your invoices while the dashboard is blocked, click **Go to billing page**, or go to **Configuration** > **Account Details** > **Billing**.
+
+## Blocked dashboard
+
+The **Outstanding invoices pending** popup tells you how many invoices cause the block. You cannot close it. It can show these items:
+
+| Item | Who sees it |
+|---|---|
+| **I've already paid** | Members whose role can open the **Billing** page, if the option is available. Only Owners and Admins can complete the confirmation. |
+| **Go to billing page** | Members whose role can open the **Billing** page. |
+| A note to ask a teammate with billing access | Members whose role cannot open the **Billing** page. The note does not show if the option is not available, or if a member confirmed these invoices before. |
+| **Need help? Contact Support** | All members. The link opens a support request form. The address [support@thepublive.com](mailto:support@thepublive.com) shows after the link. |
+
+{/* SCREENSHOT: billing-reminders-block-popup.png | /v2/ → load any dashboard page as an Owner or Admin while an invoice is 15 or more days overdue | show: the Outstanding invoices pending popup with I've already paid, Go to billing page, and the Contact Support link */}
+
+## Restore access after you pay
+
+Use this procedure if you paid but the dashboard is still blocked. For example, a payment made after banking hours can take time to reach Publive.
+
+<Steps>
+  <Step title="Open the block popup">
+    Sign in as a member with the **Owner** or **Admin** role. The **Outstanding invoices pending** popup opens.
+  </Step>
+  <Step title="Click I've already paid">
+    The popup changes to **Confirm your payment**.
+  </Step>
+  <Step title="Confirm the payment">
+    Select the checkbox **I confirm this invoice has been paid in full.** If more than one invoice blocks the dashboard, the checkbox reads **I confirm these invoices have been paid in full.** One confirmation covers all the blocking invoices.
+  </Step>
+  <Step title="Click Restore access for 48 hours">
+    The button is available only after you select the checkbox. To go back without a change, click **Back**.
+  </Step>
+</Steps>
+
+Only confirm invoices that you paid in full. Publive uses your confirmation to restore access before it receives the payment.
+
+{/* SCREENSHOT: billing-reminders-confirm-step.png | /v2/ → block popup → I've already paid | show: Confirm your payment, the paid-in-full checkbox selected, the trust note, Back, and Restore access for 48 hours */}
+
+### During the 48 hours
+
+- The block lifts for all members of the workspace at the same time.
+- Members whose role can open the **Billing** page see a bar at the top of the dashboard: **Access restored until** the end time, in IST. You cannot close this bar.
+- Other members see no bar.
+- If Publive verifies your payment in this period, the bar goes away and access stays normal.
+
+{/* SCREENSHOT: billing-reminders-access-restored-bar.png | /v2/ → after Restore access for 48 hours | show: the Access restored until … IST top bar with no close button */}
+
+### When the 48 hours end
+
+If Publive does not receive the payment before the 48 hours end, the dashboard blocks access again at the next page load. The popup then:
+
+- Shows a message that Publive restored access once but did not receive the payment. The message gives the email address to send your payment details to.
+- Does not show **I've already paid** for those invoices.
+
+To restore access, send your payment details to the address in the message. Publive restores access after it verifies the payment.
+
+### Limits
+
+- You can confirm each invoice one time only.
+- The 48 hours start when you confirm. They do not stop on weekends or holidays.
+- The 48 hours cover only the invoices that were blocking the dashboard when you confirmed. If another invoice becomes blocking during that time, the block popup shows again for that invoice. Members whose role can open the **Billing** page also see the **Access restored until** bar and a note that says how many invoices your restored access covers. An Owner or Admin can confirm the new invoice with **I've already paid**.
+- **I've already paid** is not available for all workspaces. If you do not see it, contact [support@thepublive.com](mailto:support@thepublive.com).
+
+## Related
+
+- [Audit logs](/dxp/documentation/concepts-features/audit-logs)
