@@ -47,6 +47,7 @@
               {
                 "group": "Content modelling",
                 "pages": [
+                  "dxp/documentation/concepts-features/categories",
                   "dxp/documentation/concepts-features/custom-entities",
                   "dxp/documentation/concepts-features/forms",
                   "dxp/documentation/concepts-features/media-library"

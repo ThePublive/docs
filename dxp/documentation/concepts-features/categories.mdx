@@ -1,0 +1,215 @@
+---
+title: "Categories"
+description: "Create and organize the categories that group your posts into sections, with optional parent categories, SEO metadata, and Smart Rules."
+---
+
+**Categories** put your posts into sections, for example "Sports" or "Technology". Each published post must have a primary category. You can put categories into two levels: a parent category and its child categories. Editors and workspace admins manage categories in the dashboard. Developers can also manage them with the [Categories API](/dxp/api-reference/content-management/categories).
+
+## How categories work
+
+- **Primary category:** each post must have one primary category before you can publish it.
+- **Additional categories:** a post can also have more categories. These are optional.
+- **Two levels only:** a category can have a parent category. A parent category cannot have a parent of its own.
+- **Permalink:** each category has a permalink. The permalink is the path of the category page on your site. When you give a category a parent, its permalink starts with the permalink of the parent, for example `sports/cricket`.
+- **Smart Rules:** a category can add itself to posts automatically when the posts match rules that you set.
+
+For the data model and API fields, see [Core concepts](/dxp/documentation/getting-started/core-concepts).
+
+## Before you begin
+
+Your role controls the category actions that you see:
+
+| Action | What you need |
+|---|---|
+| See the **Categories** list | A role that can view categories |
+| Add a category, edit a category, or edit its permalink | A role that can edit categories |
+| Delete a category | A role that can manage categories |
+
+If you do not see a control that this page describes, ask a workspace admin to check your role.
+
+## The categories list
+
+To open the list, go to **Content Creation** > **Categories** in the sidebar.
+
+{/* SCREENSHOT: categories-list.png | /v2/categories → open Categories from the sidebar | show: the Categories list with the Add New Category button, the Search Category box, and the Edit, Edit Permalink, and Delete actions on a row */}
+
+The list shows each category with these columns:
+
+| Column | What it shows |
+|---|---|
+| **ID** | The row number in the list |
+| **Name** | The category name. Click the column title to sort by name. |
+| **Slug** | The category permalink. Click the column title to sort by slug. |
+| **Action** | The **Edit** (pencil), **Edit Permalink**, and **Delete** (trash) icons that your role allows. Put the pointer on an icon to see its name. If your role allows none of them, the column shows **Not Allowed**. |
+
+Use the **Search Category** box to find a category by its name or its slug. The list shows 10 categories on each page.
+
+## Category fields
+
+The **Add Category** page and the **Edit Category** page have the same fields.
+
+| Field | What it does |
+|---|---|
+| **Name** | Required. The name that members and readers see. |
+| **Name in English (Permalink)** | Required. The dashboard makes the category permalink from this value. You cannot change this field after you save the category. To change the permalink later, use **Edit Permalink**. |
+| **Content Type** | Required. The type of content that this category is for. For the effect, see [Content type](#content-type). |
+| **Category Brand Color** | The color of the category, as a hex value. The default value is `#000000`. |
+| **Meta Title** | The SEO title of the category page. The recommended length is 50–60 characters. |
+| **Meta Description** | The SEO description of the category page. The recommended length is 120–160 characters. |
+| **Content** | A rich-text description of the category. |
+| **Parent Category** | Optional. Makes this category a child of the category that you select. The list shows only categories that have no parent. |
+| **Child Categories** | Shows on the **Edit Category** page in place of **Parent Category** when the category has child categories. This field is read-only. |
+
+### Content type
+
+The **Content Type** field has these options:
+
+- **Article**
+- **Video**
+- **Web Story**
+- **Gallery**
+- **Custom Page**
+- **Live Blog**
+- One option for each custom entity in your workspace
+- **Other**
+
+The content type does not stop a member from using the category on a different type of post. It changes the post editor in two ways:
+
+- The **Primary Category** and **Additional Category (Optional)** lists show categories in groups by content type. The group for the type of the post comes first, with the label **(Recommended)**. The lists show groups only when your categories use more than one content type.
+- When a member selects a category for a different content type, the editor shows a warning. The member can still save the post.
+
+## Add a category
+
+<Steps>
+  <Step title="Open the form">
+    Go to **Content Creation** > **Categories** and click **Add New Category**. The **Add Category** page opens.
+  </Step>
+  <Step title="Name the category">
+    Enter the **Name**. Then enter the **Name in English (Permalink)**. Make sure that this value is correct, because you cannot change this field after you save.
+  </Step>
+  <Step title="Set the content type and parent">
+    Select a **Content Type**. To make a child category, select a **Parent Category**.
+  </Step>
+  <Step title="Add SEO data and a description">
+    Optional: enter a **Meta Title**, a **Meta Description**, and the **Content**. Select a **Category Brand Color** if your site uses one.
+  </Step>
+  <Step title="Save">
+    Click **Save Category**. The dashboard opens the **Categories** list.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: categories-add-form.png | /v2/categories/new → click Add New Category | show: the Add Category page with Name, Name in English (Permalink), Content Type, Category Brand Color, Meta Title, Meta Description, Content, Parent Category, the + Add Smart Rules button, and the Save Category button */}
+
+If the permalink is already in use in your workspace, the dashboard shows the error "Category slug already exists". Enter a different **Name in English (Permalink)**.
+
+## Edit a category
+
+<Steps>
+  <Step title="Open the category">
+    In the **Categories** list, click the **Edit** (pencil) icon on the category row. The **Edit Category** page opens.
+  </Step>
+  <Step title="Change the fields">
+    Change the fields that you need. You cannot change **Name in English (Permalink)** here.
+  </Step>
+  <Step title="Save">
+    Click **Save Changes**.
+  </Step>
+</Steps>
+
+### Change the parent category
+
+When you add, change, or remove the parent of a category, the category permalink changes:
+
+- If you add a parent, the permalink of the parent goes before the category permalink. For example, `cricket` becomes `sports/cricket`.
+- If you remove the parent, the permalink of the parent goes away. For example, `sports/cricket` becomes `cricket`.
+
+The old URL of the category page redirects to the new URL. If the new permalink is already in use, the dashboard shows an error and does not save the change.
+
+You cannot select a parent for a category that has child categories.
+
+## Edit a category permalink
+
+<Warning>
+A new permalink changes the URL of the category page. It also has an effect on homepage categories, RSS feeds, and links that use the old URL. Update these links after you change the permalink.
+</Warning>
+
+<Steps>
+  <Step title="Open the dialog">
+    In the **Categories** list, click the **Edit Permalink** icon on the category row. The **Edit Permalink** dialog shows the **Current Permalink**.
+  </Step>
+  <Step title="Enter the new permalink">
+    In **New Permalink**, enter the new path. You can use letters, numbers, and these characters: `.` `-` `/`
+  </Step>
+  <Step title="Save">
+    Click **Update Permalink**. The old URL redirects to the new URL.
+  </Step>
+</Steps>
+
+<Note>
+When you edit the permalink of a parent category, the permalinks of its child categories do not change. Only the permalink of that category changes, and one redirect goes from its old URL to the new URL.
+</Note>
+
+{/* SCREENSHOT: categories-edit-permalink.png | /v2/categories → click Edit Permalink on a category row | show: the Edit Permalink dialog with Current Permalink, New Permalink, the warning, and the Update Permalink button */}
+
+## Smart Rules
+
+**Smart Rules** add a category to posts automatically. You set rules that use **Categories**, **Tags**, **Authors**, and **Post types**. When a member publishes a post, or saves a post that is already published, Publive DXP checks the rules. If the post matches, Publive DXP adds this category to the categories of the post. Smart Rules do not change posts that were published before you saved the rules, until a member saves those posts again.
+
+A category can have two sets of rules:
+
+| Rule set | What it does |
+|---|---|
+| **Include Rules** | Select at least one value. If you select no include value, the rules never add the category. A post matches if it has at least one of the values that you select in any field. For example, the post has one of the tags, **or** one of the authors. |
+| **Exclude Rules** | Optional. A post that has at least one of the values that you select in any field does not get the category, even if it matches the include rules. |
+
+The **Post types** field has these options: **Article**, **Video**, **Web Story**, **Gallery**, **Custom Page**, **Live Blog**, and **Newsletter**.
+
+### Add Smart Rules to a category
+
+<Steps>
+  <Step title="Open the rules panel">
+    On the **Add Category** or **Edit Category** page, click **+ Add Smart Rules**. The **Smart Rules** panel opens. If the category already has rules, the **Edit Category** page does not show **+ Add Smart Rules**. Click the arrow on the **Smart Rules** panel to expand it.
+  </Step>
+  <Step title="Set the include rules">
+    Under **Include Rules**, select values in one or more of these fields: **Categories**, **Tags**, **Authors**, and **Post types**.
+  </Step>
+  <Step title="Set the exclude rules (optional)">
+    Click **+ Add Exclude Rules**. Under **Exclude Rules**, select the values that stop a post from getting the category. You cannot select a value in an exclude field that you selected in the same include field.
+  </Step>
+  <Step title="Check the summary">
+    The **Summary** shows the rules as text, for example, Tag "cricket" OR Post Type "Video". Make sure that the rules are correct.
+  </Step>
+  <Step title="Save">
+    Click **Save Category** or **Save Changes**.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: categories-smart-rules.png | /v2/categories/new → click + Add Smart Rules → select a tag under Include Rules → click + Add Exclude Rules | show: the Smart Rules panel with Include Rules, Exclude Rules, and the Summary */}
+
+## Delete a category
+
+<Steps>
+  <Step title="Start the delete">
+    In the **Categories** list, click the **Delete** (trash) icon on the category row. The **Delete Category** dialog opens.
+  </Step>
+  <Step title="Confirm">
+    Click **Delete**. To stop, click **Keep Category**.
+  </Step>
+</Steps>
+
+You cannot delete a category that published posts use. The dashboard shows an error. First move those posts to a different category, then delete the category.
+
+## Categories on posts
+
+In the post editor, each post has two category fields:
+
+| Field | What it does |
+|---|---|
+| **Primary Category** | Required. The main category of the post. |
+| **Additional Category (Optional)** | More categories for the post. You cannot select the primary category here. Newsletter posts and custom pages do not have this field. |
+
+## Related
+
+- [Core concepts](/dxp/documentation/getting-started/core-concepts)
+- [Categories API](/dxp/api-reference/content-management/categories)
+- [Custom Entities](/dxp/documentation/concepts-features/custom-entities)
