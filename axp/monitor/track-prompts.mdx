@@ -36,14 +36,14 @@ You can add a prompt in three ways. You can write it yourself, [add many prompts
     In **Topic**, select a topic. To use a new topic, [create the topic](#topics) first.
   </Step>
   <Step title="Select the platforms and location">
-    These fields are optional. In **Platforms**, select the AI platforms that run the prompt. If you select no platform, AXP runs the prompt on all platforms. In **Location**, enter the market that the prompt targets, for example `Mumbai, India`.
+    These fields are optional. In **Platforms**, select the AI platforms that run the prompt. If you select no platform, AXP runs the prompt on all platforms. In **Location**, select the country to run the prompt from. AI answers can differ by location.
   </Step>
   <Step title="Add the prompt">
     Click **Add**. The prompt goes to the **Tracking** tab and counts toward your prompt limit.
   </Step>
 </Steps>
 
-You must fill in **Prompt text** and **Topic**. For the meaning of each field, refer to [Prompt fields](/axp/monitor/metrics#prompt-fields).
+You must fill in **Prompt text** and **Topic**. You cannot add a prompt with the same text as a prompt that you already have. If a prompt with that text waits on the **Suggested** tab, accept the suggestion there. For the meaning of each field, refer to [Prompt fields](/axp/monitor/metrics#prompt-fields).
 
 <Tip>
 To track different wording, add it as a new prompt. A change to the wording makes the history that AXP collected for the old wording invalid.
@@ -133,7 +133,7 @@ The table shows these columns, in this order.
 ## Filter, sort, and download
 
 - **Search:** Search the prompt text.
-- **Date range:** The default range is the last 30 days. Metrics compare the selected range with the previous period of the same length.
+- **Date range:** The default range is the last 30 days. If you have less data, the default is the last 14 or 7 days, or all your data when you have less than 7 days. The date range stays the same when you go to other pages, until you close the browser tab. Metrics compare the selected range with the previous period of the same length.
 - **Filters:** Click **Filters** to open the filter panel. The list updates when you change a filter. Click **Clear All** to clear all filters. The **Paused** tab has the same filters.
 
   | Filter | Shows the prompts that |

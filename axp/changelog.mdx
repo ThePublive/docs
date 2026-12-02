@@ -8,7 +8,42 @@ rss: true
   Subscribe to this changelog via RSS at `https://docs.thepublive.com/changelog/axp/rss.xml`: paste the URL into Slack (`/feed subscribe`), an RSS reader, or a tool like Zapier to get notified of new releases.
 </Tip>
 
-<Update label="November 17, 2026" tags={["New releases", "Improvements"]} rss={{ title: "Prompt Suggester, competitors as Brand Profiles, bulk prompt upload by CSV, and Heading Hierarchy Repair" }}>
+<Update label="December 1, 2026" tags={["New releases", "Improvements"]} rss={{ title: "Brand Profile updates, one filter bar for prompt monitoring, and top, new, trending, and losing sources" }}>
+  ### Brand Profile: industry, countries, and generated descriptions
+
+  The [Brand Profile](/axp/axp-edge/dashboard#brand-profile) page has a new field, a country list, and a working **Generate Summary** button.
+
+  * **Industry** — a new field for the industry of your brand, for example `Consumer Banking`.
+  * **Market regions** — select the countries where your brand operates from a list.
+  * **Generate Summary** — AXP writes a detailed description of your brand from its name and website. The description covers, for example, your products, target market, differentiators, and competitors. It takes a few minutes. Refer to [Generate a brand description](/axp/axp-edge/dashboard#generate-a-brand-description).
+
+  <Frame>
+    <img src="/images/axp/axp-brand-description.png" alt="Brand Description card on the Brand Profile page, with the Generate Summary button at the top right and an empty description box" style={{ borderRadius: '0.5rem' }} />
+  </Frame>
+
+  ### One filter bar for prompt monitoring
+
+  [Brand Visibility](/axp/monitor/brand-visibility#filters), [Sources](/axp/monitor/sources#filters), and each [prompt analytics](/axp/monitor/prompt-analytics#filters) page now use the same filter bar.
+
+  * **Filters stay when you move** — the date range and the platforms that you select stay the same on other pages.
+
+  ### Top, new, trending, and losing sources
+
+  * A new [card](/axp/monitor/sources#top-new-trending-and-losing-sources) on the **Domains** and **URLs** pages of Sources shows which sources are **Top**, **New**, **Trending**, or **Losing** in the date range. Each prompt analytics page has the same cards for its own sources.
+  * Brands and sources now show their site logos.
+
+  <Frame>
+    <img src="/images/axp/axp-source-movers.png" alt="Top Domains and Top URLs cards on a prompt analytics page. Each card has a view list, an info icon, a See all button, and rows with a site logo, Citations with a bar, Citation rate, and a view icon." style={{ borderRadius: '0.5rem' }} />
+  </Frame>
+
+  ### Improvements
+
+  * **Country for prompt location** — the **Location** of a [prompt](/axp/monitor/track-prompts#add-a-prompt) is now a country that you select from a list.
+  * **No duplicate prompts** — you cannot add a prompt with the same text as a prompt that you already have.
+  * **Source filters** — on [Sources](/axp/monitor/sources), filter the lists by domain type and by URL type.
+</Update>
+
+<Update label="November 17, 2026" tags={["New releases", "Improvements"]} rss={{ title: "Prompt Suggester, competitors as Brand Profiles, and bulk prompt upload by CSV" }}>
   ### Prompt Suggester: find the prompts to track
 
   [Prompt Suggester](/axp/monitor/suggested-prompts) is a new part of Brand AI Observability. It finds the questions that your buyers ask AI assistants. You can then track more prompts than the prompts that you think of yourself.
@@ -36,7 +71,6 @@ rss: true
 
   ### Improvements
 
-  * **Heading Hierarchy Repair** — this new [optimization](/axp/axp-edge/optimizations) repairs the heading structure that AI agents get. For example, it repairs a missing or duplicate H1, or skipped heading levels. The heading text and anchor links do not change. Human visitors see no change. To turn it on, use its switch on the **Optimizations** page.
   * **Multi-select response filters** — you can now filter prompt responses across all platforms at once. Each filter also lets you select more than one value.
   * **Instant page optimization** — when you optimize one page from the dashboard, AXP Edge now renders the page immediately. The status of the page changes to **Optimized**. You do not wait for the next optimization cycle.
 </Update>

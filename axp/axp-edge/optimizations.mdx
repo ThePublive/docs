@@ -25,7 +25,7 @@ Click a group to see its optimizations. Use the switch next to an optimization t
 | **Cleanup** | **Strip noise** | Removes scripts, styles, comments, and attributes that are not content. AI agents read your content, not the parts of the site around it. |
 | **Data structuring** | **Structure meta tags & JSON-LD** | Rebuilds a clean head with the meta tags and structured data of the page. This includes JSON-LD that the page puts in the body. |
 
-**Heading Hierarchy Repair** is a baseline optimization that is off by default. It repairs the heading structure that AI agents get, for example a missing or duplicate H1, or a skipped heading level. The heading text and anchor links do not change. AXP Edge repairs the headings before it makes the table of contents, so the table of contents uses the repaired headings. To turn it on, use its switch.
+{/* TODO(release): Heading Hierarchy Repair is hidden from the Optimizations page (Dec 1, 2026). When it ships, add back: Heading Hierarchy Repair is a baseline optimization that is off by default. It repairs the heading structure that AI agents get, for example a missing or duplicate H1, or a skipped heading level. The heading text and anchor links do not change. AXP Edge repairs the headings before it makes the table of contents, so the table of contents uses the repaired headings. To turn it on, use its switch. */}
 
 ## Page enhancements
 
@@ -300,7 +300,7 @@ By default, all AI agents get the same optimizations. To give some AI agents dif
 - **Default settings** apply to all AI agents that no override matches.
 - **An override** applies to one or more AI agents that you select, for example ChatGPT and Claude. It contains only the settings that you change. All other settings come from the default settings.
 
-For example, an override for ChatGPT can turn on **Heading Hierarchy Repair**, which is off in the default settings. ChatGPT then gets pages with repaired headings. All other optimizations for ChatGPT stay the same as the default settings.
+For example, an override for ChatGPT can turn on an optimization that is off in the default settings. ChatGPT then gets pages with that optimization. All other optimizations for ChatGPT stay the same as the default settings.
 
 An override can also stop all optimization for its AI agents. These AI agents then get your pages without changes.
 

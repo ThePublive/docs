@@ -5,14 +5,19 @@ description: "See how your brand performs across all tracked prompts, against co
 
 **Brand Visibility** is the brand-wide view of prompt monitoring. It combines the data from all your tracked prompts and competitors. It is in the **Monitor** group of the AXP dashboard sidebar.
 
+{/* SCREENSHOT: axp-brand-visibility.png | /brand-visibility → no clicks | show: the new filter bar (date range, Filter platform, Filter topic) and the headline metric cards. Replaces the current image, which has the old filters. */}
+
 <Frame>
   <img src="/images/axp/axp-brand-visibility.png" alt="Brand Visibility page. From top to bottom: the date range and platform filters, five headline metric cards, the Visibility over time chart, the Top performing brands table, the Brand leaderboard, the Head-to-head comparison, and the Brand insights table by topic." style={{ borderRadius: '0.5rem' }} />
 </Frame>
 
 ## Filters
 
-- **Date range:** The default range is the last 30 days.
-- **Filter agent:** Show the data for all AI platforms or for one platform. Here, "agent" means the AI platform that answers the prompt, for example ChatGPT.
+- **Date range:** The default range is the last 30 days. If you have less data, the default is the last 14 or 7 days, or all your data when you have less than 7 days.
+- **Filter platform:** Select one or more AI platforms, for example ChatGPT. The default is all platforms.
+- **Filter topic:** Select one or more [topics](/axp/monitor/track-prompts#topics) to show only the prompts in those topics.
+
+The date range and the platforms that you select stay the same when you go to other pages, for example **Sources** or **Prompts**. They stay until you close the browser tab.
 
 Brand Visibility counts only the responses to prompts that do not mention your brand. A prompt that mentions your brand almost always gets a response that mentions your brand, so it does not show how visible you are.
 
@@ -75,6 +80,10 @@ Brand insights shows your performance by topic, so you can see where you are str
 - Click the view icon (**View tracked prompts**) on a topic to open the [prompt list](/axp/monitor/track-prompts#topics), filtered to that topic. To see the [analytics](/axp/monitor/prompt-analytics) of a prompt, click the prompt in that list.
 - You can search the table. You can also download it.
 - Click **Customise columns** to select the columns that the table shows.
+
+## Prompt responses
+
+**Prompt responses** shows the AI responses for all your tracked prompts in the date range. Each row shows the prompt and the start of the response. Click the prompt to open its [analytics](/axp/monitor/prompt-analytics). The table has the same columns, filters, and response view as the [prompt responses table](/axp/monitor/prompt-analytics#prompt-responses-table) on a prompt analytics page.
 
 ## Charts
 
