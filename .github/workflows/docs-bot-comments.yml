@@ -1,0 +1,74 @@
+# Fires the "DXP docs PR comments" Claude Code scheduled task as soon as an
+# allow-listed reviewer comments on an automated docs PR, instead of waiting
+# for the next 2-hourly run. The task itself does the work (see the
+# dxp-doc-pr-comments skill); this workflow only sends one API call.
+#
+# Required repository secrets (Settings > Secrets and variables > Actions):
+#   DOCS_BOT_FIRE_URL    the task's API trigger "Fire URL"
+#   DOCS_BOT_FIRE_TOKEN  the task's API trigger token
+#
+# Safety:
+#   - Only allow-listed reviewers can fire it. Keep this list in sync with
+#     ALLOWED_REVIEWERS in .claude/skills/dxp-doc-pr-comments/SKILL.md.
+#   - Comments carrying the bot's "docs-bot:" marker are ignored, because the
+#     bot posts as a reviewer account and would otherwise trigger itself.
+#   - Comment text is never passed to a shell or to the task. Only the PR
+#     number and the commenter's login are sent.
+#   - A burst of comments (a review with several inline comments) fires once:
+#     each new event cancels the previous one's wait, and the last one fires.
+
+name: Docs bot - handle review comments
+
+on:
+  pull_request_review:
+    types: [submitted]        # every inline comment arrives inside a review, even "Add single comment"
+  issue_comment:
+    types: [created]          # general comments in the PR conversation
+
+permissions: {}               # the job needs no GitHub token permissions
+
+concurrency:
+  group: docs-bot-comments-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: >-
+      (
+        (github.event_name == 'pull_request_review'
+          && contains(fromJSON('["Nav-Sin","varkha-yadav"]'), github.event.review.user.login)
+          && !contains(github.event.review.body || '', 'docs-bot:')
+          && contains(github.event.pull_request.labels.*.name, 'automated-draft'))
+        ||
+        (github.event_name == 'issue_comment'
+          && github.event.issue.pull_request
+          && contains(fromJSON('["Nav-Sin","varkha-yadav"]'), github.event.comment.user.login)
+          && !contains(github.event.comment.body, 'docs-bot:')
+          && contains(github.event.issue.labels.*.name, 'automated-draft'))
+      )
+    steps:
+      - name: Wait for the reviewer to finish (debounce)
+        run: sleep 120
+
+      - name: Fire the PR comments task
+        env:
+          FIRE_URL: ${{ secrets.DOCS_BOT_FIRE_URL }}
+          FIRE_TOKEN: ${{ secrets.DOCS_BOT_FIRE_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+          ACTOR: ${{ github.event.review.user.login || github.event.comment.user.login }}
+        run: |
+          if [ -z "$FIRE_URL" ] || [ -z "$FIRE_TOKEN" ]; then
+            echo "::error::DOCS_BOT_FIRE_URL / DOCS_BOT_FIRE_TOKEN secrets are not set"; exit 1
+          fi
+          body=$(jq -n --arg t "pr=$PR_NUMBER reviewer=$ACTOR" '{text: $t}')
+          code=$(curl -sS -o resp.json -w '%{http_code}' -X POST "$FIRE_URL" \
+            -H "Authorization: Bearer $FIRE_TOKEN" \
+            -H "anthropic-beta: experimental-cc-routine-2026-04-01" \
+            -H "anthropic-version: 2023-06-01" \
+            -H "Content-Type: application/json" \
+            -d "$body")
+          echo "HTTP $code"
+          jq -r '.claude_code_session_url // empty' resp.json 2>/dev/null || true
+          [ "$code" -ge 200 ] && [ "$code" -lt 300 ]
