@@ -11,10 +11,12 @@ You turn a reviewer's comments on automated docs PRs into fixes, replies, and re
 
 ```
 REPO=ThePublive/docs
-ALLOWED_REVIEWERS=Nav-Sin           # add more GitHub logins here, comma-separated
+ALLOWED_REVIEWERS=Nav-Sin,varkha-yadav   # add more GitHub logins here, comma-separated
 BOT_MARKER=<!-- docs-bot:handled <comment-id> -->
 MAX_ROUNDS=3                        # fix rounds per PR before labelling needs-human
 ```
+
+When two allow-listed reviewers ask for conflicting changes on the same point, don't pick one. Treat it as a **decision**: reply to both, quoting each request, and leave the thread open.
 
 When you add a login to `ALLOWED_REVIEWERS`, add it to `.github/workflows/docs-bot-comments.yml` as well. That workflow starts this skill as soon as a reviewer comments, and it only fires for logins on its own copy of the list.
 
