@@ -12,13 +12,16 @@ You can open Sources in two ways. Both ways show the same pages.
 | From | What you see |
 |---|---|
 | **Sources** in the **Monitor** group of the sidebar | Sources for all your prompts |
-| **See all** under **Top domains** or **Top URLs** on a [prompt analytics page](/axp/monitor/prompt-analytics) | Sources for that prompt only. The breadcrumb shows the prompt. |
+| **See all** on the domains card or the URLs card of a [prompt analytics page](/axp/monitor/prompt-analytics) | Sources for that prompt only. The breadcrumb shows the prompt. |
 
 ## Filters
 
-- **Date range:** The default range is the last 30 days.
-- **Platform:** Show the data for all platforms or for one platform.
+- **Date range:** The default range is the last 30 days. If you have less data, the default is the last 14 or 7 days, or all your data when you have less than 7 days.
+- **Filter platform:** Select one or more AI platforms. The default is all platforms.
+- **Filter topic:** Select one or more [topics](/axp/monitor/track-prompts#topics) to show only the sources for the prompts in those topics.
 - **Filter domain type**, **Filter URL types**, and **Filter mentions** on the lists.
+
+The date range and the platforms that you select stay the same when you go to other pages, for example **Brand Visibility** or **Prompts**. They stay until you close the browser tab.
 
 Sources counts only the responses to prompts that do not mention your brand. This is the same as [Brand Visibility](/axp/monitor/brand-visibility).
 
@@ -33,6 +36,23 @@ Sources counts only the responses to prompts that do not mention your brand. Thi
 <Note>
 Source data starts on the date that citation tracking started for your workspace. Earlier dates can show no data.
 </Note>
+
+## Top, new, trending, and losing sources
+
+The **Domains** and **URLs** pages each have a card that shows how sources change in the date range. Select a view in the list at the top of the card:
+
+| View | Shows the domains or URLs that |
+|---|---|
+| **Top** | Have the most citations in the date range |
+| **New** | The AI cited for the first time in the date range |
+| **Trending** | Have the fastest growth in citations |
+| **Losing** | Have the largest decrease in citations |
+
+Each row shows the site logo, **Citations**, and **Citation rate**. To open a domain or URL, click the view icon in the **Actions** column.
+
+<Frame>
+  <img src="/images/axp/axp-source-movers.png" alt="Top Domains and Top URLs cards on a prompt analytics page. Each card has a view list, an info icon, a See all button, and rows with a site logo, Citations with a bar, Citation rate, and a view icon." style={{ borderRadius: '0.5rem' }} />
+</Frame>
 
 ## Domains
 

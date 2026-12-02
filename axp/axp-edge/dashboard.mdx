@@ -31,17 +31,61 @@ The quick actions open the pages that you use most, for example **Review optimiz
 
 **Brand Profile** is in the **Brand Truth** group. It holds the brand context that AXP uses to represent your site to AI agents. [Prompt monitoring](/axp/monitor/overview) also uses it to find your brand and your competitors in AI responses.
 
+{/* SCREENSHOT: axp-brand-profile.png | /brand-profile → no clicks | show: Brand Identity with Brand Name, Alternate Names, Website, Industry, Key Topics, and Market regions (countries selected), the Brand Description card with Generate Summary, and the top of Competitors. Replaces the current image, which has no Industry field. */}
+
 <Frame>
   <img src="/images/axp/axp-brand-profile.png" alt="Brand Profile page with brand identity fields (brand name, website, alternate names, key topics, market regions) and a brand description" style={{ borderRadius: '0.5rem' }} />
 </Frame>
 
 | Section | What it contains |
 |---|---|
-| **Brand Identity** | **Brand Name**, **Website**, **Alternate Names**, **Key Topics**, and **Market regions** |
-| **Brand Description** | A description that AI assistants can use to represent your brand. Click **Generate Summary** to make a draft. |
+| **Brand Identity** | The logo and the basic facts about your brand. Refer to [Brand Identity fields](#brand-identity-fields). |
+| **Brand Description** | A description that AI assistants can use to represent your brand. You can write it, or click **Generate Summary** to make a draft. Refer to [Generate a brand description](#generate-a-brand-description). |
 | **Competitors** | The competitors that you track. Click **Add competitor** to add one. Refer to [Competitor profiles](#competitor-profiles). |
 
 Click **Save** to save your changes.
+
+### Brand Identity fields
+
+| Field | What to enter |
+|---|---|
+| **Brand Name** | The name of your brand |
+| **Alternate Names** | Other names for your brand, for example a short name. Type a name, then press Enter. |
+| **Website** | The website of your brand, for example `www.brand.com` |
+| **Industry** | The industry of your brand, in your own words, for example `Consumer Banking` |
+| **Key Topics** | The main topics of your brand. Type a topic, then press Enter. |
+| **Market regions** | The countries where your brand operates. Select one or more countries from the list. |
+
+### Generate a brand description
+
+**Generate Summary** writes a detailed brand report into **Brand Description**. The report covers, for example, your products and services, target market, geography, key differentiators, and competitors.
+
+<Frame>
+  <img src="/images/axp/axp-brand-description.png" alt="Brand Description card on the Brand Profile page, with the Generate Summary button at the top right and an empty description box" style={{ borderRadius: '0.5rem' }} />
+</Frame>
+
+<Steps>
+  <Step title="Save the brand name and website">
+    Fill in **Brand Name** and **Website**. Then click **Save**. AXP uses the saved values to write the description.
+  </Step>
+  <Step title="Start the generation">
+    Click **Generate Summary**. A message tells you that AXP is writing the description. This takes a few minutes.
+  </Step>
+  <Step title="Reload the page">
+    After a few minutes, reload the page. The new description shows in **Brand Description**.
+  </Step>
+  <Step title="Examine and edit the description">
+    Read the description and correct it where necessary. Then click **Save**.
+  </Step>
+</Steps>
+
+<Warning>
+  The new description replaces the current text in **Brand Description**. Reload the page before you make more changes. If you click **Save** on a page that you opened before the description was ready, AXP saves the old text again.
+</Warning>
+
+- AXP writes the description from what an AI model already knows about your brand. The model does not visit your website.
+- When the model is not sure that a statement is correct, it adds `[unverified]` after the statement. Correct or remove these statements before you save.
+- AXP writes one description at a time. If you click **Generate Summary** again before the description is ready, a message tells you that the description is in progress.
 
 ### Competitor profiles
 
@@ -94,6 +138,8 @@ The row menu also has **Suggest prompts for this URL**. Refer to [Suggest prompt
 
 The **Global Rules** tab sets what AXP Edge serves to AI agents.
 
+{/* SCREENSHOT: axp-edge-global-rules.png | /axp-edge → Global Rules tab | show: Default serving behaviour and the URL pattern overrides table only. Replaces the current image, which also shows the AI agent overrides table that is now hidden. */}
+
 <Frame>
   <img src="/images/axp/axp-edge-global-rules.png" alt="AXP Edge Global Rules tab showing default serving behaviour and URL and AI agent override tables" style={{ borderRadius: '0.5rem' }} />
 </Frame>
@@ -109,7 +155,7 @@ To change the default, select an option. Then click **Save Behaviour**.
 
 #### URL pattern overrides
 
-A URL pattern override is an exception to the default behaviour for one page or section. Use it to:
+A URL pattern override is an exception to the default behaviour for one page or section. It applies to all AI agents. Use it to:
 
 - Exclude pages that AI agents must not get in optimized form. AI agents then get your normal origin page for those paths.
 - Compare optimized and unoptimized pages on your own domain.
@@ -124,9 +170,6 @@ A URL pattern override is an exception to the default behaviour for one page or 
   </Step>
   <Step title="Enter the pattern">
     In **URL Pattern**, enter a relative path, for example `/about-us`. Use `*` as a wildcard, not regex. Refer to [URL pattern syntax](#url-pattern-syntax).
-  </Step>
-  <Step title="Select the AI agents">
-    In **AI agent(s)**, select the AI agents that the rule applies to. The default is **All AI agents**.
   </Step>
   <Step title="Select the rule">
     In **Rule**, select what the AI agents receive, for example **Serve Non Optimized**. Optional: enter a **Description**.
@@ -164,13 +207,11 @@ When you write a pattern:
 
 If an exclude rule does not work, the page **Status** on the **Content** tab stays **Optimized**, and **Site Coverage** shows 0 excluded URLs. Examine the pattern for `^`, `$`, `.*`, or a domain, and remove them.
 
-#### AI agent overrides
-
-An AI agent override is an exception for specific AI agents. Click **Add agent override** to add one. The table shows the **AI agent**, the **Behaviour**, and the pages that the override **Applies to**.
+{/* TODO(release): AI agent overrides are hidden in the dashboard (Dec 1, 2026). When they come back, restore the "AI agent(s)" step above, an "AI agent overrides" section (Add agent override; table columns AI agent, Behaviour, Applies to), and the rule-order line "A URL rule wins over an AI agent rule." */}
 
 #### Rule order
 
-When more than one rule matches a request, the top matching rule wins. A URL rule wins over an AI agent rule.
+When more than one rule matches a request, the top matching rule wins.
 
 To change the order, drag a row to a new position. Then click **Save**. You can also edit a rule to place it before or after a different rule.
 
