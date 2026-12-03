@@ -1,0 +1,144 @@
+---
+title: "Web stories"
+description: "Build a full-screen, tap-through story from images and videos, one slide at a time, and publish it as a post."
+---
+
+A **web story** is a post that readers move through one slide at a time. Each slide holds one image or video, with an optional title, description, and call to action (CTA). You build the slides in the **Web Story** editor, set the post metadata, and publish it like any other post.
+
+## Before you begin
+
+- Your role must let you create and edit web stories. If you can't open the **Web Story** editor, ask a workspace admin to check your role.
+- Upload your slide media to the [Media Library](/dxp/documentation/concepts-features/media-library). For best results, use portrait (9:16) media of at least 1080 × 1920 px.
+
+## The web story editor
+
+To open the editor, click **Create** in the top header, then click **Web Story**. To edit an existing story, open it from **Posts**.
+
+The editor has these areas:
+
+| Area | What it shows |
+|---|---|
+| Post fields | **Title**, **English Title ( Permalink )**, **Meta Description**, and the thumbnails for the story. |
+| **Web Story** builder | The large preview of the selected slide, the **Slide Properties** panel, and the **Change Template** button. |
+| Slide strip | A thumbnail of each slide in order, the **Total Slides** count, and a tile to add slides. The first slide is the cover slide. |
+| Right column | **Primary Category**, **Additional Category (Optional)**, **Tags**, **Credits**, and the warnings for the post. |
+
+{/* SCREENSHOT: web-stories-editor.png | /v2/posts/web-story/:id → open a web story that has 3 or more slides | show: post fields, the large slide preview, the Slide Properties panel, the slide strip with Total Slides, and the right column */}
+
+## Fields
+
+### Post fields
+
+| Field | What it does |
+|---|---|
+| **Title** | The headline of the story. This field is necessary. |
+| **English Title ( Permalink )** | Sets the URL of the story. This field is necessary. Maximum 250 characters. You can't change it after you publish the story. |
+| **Meta Description** | The description that search engines show in results. A length of 140 to 170 characters is recommended. |
+| **Add Custom Thumbnails (Optional)** | A **Portrait** and a **Landscape** thumbnail for the story. If you don't add one, the cover slide image is used. Recommended sizes: portrait 3:4, landscape 16:9 or 4:3. |
+| **Primary Category** | The main category of the story. |
+| **Additional Category (Optional)** | More categories for the story. |
+| **Tags** | Labels that help readers find related content. |
+| **Credits** | The authors of the story. |
+
+Web stories don't have the **Summary** or **Focus Keyphrase** fields.
+
+### Slide properties
+
+Select a slide in the slide strip to edit its properties.
+
+| Field | What it does |
+|---|---|
+| **Title** | The text on the slide. It is necessary on the cover slide. On the cover slide, it must be the same as the post **Title**. |
+| **Description** | More text on the slide. If rich text for web stories is on for your workspace, this field has basic formatting tools. |
+| **CTA Text** | The label of the CTA button on the slide. |
+| **CTA Link** | The URL that the CTA button opens. The URL must start with `https`. |
+| **Show same CTA on all slides** | Shows only on the cover slide. Copies the cover slide CTA to all slides. You can still change the CTA on each slide. |
+
+The CTA shows on a slide only when it has both **CTA Text** and **CTA Link**.
+
+## Create a web story
+
+<Steps>
+  <Step title="Open the editor">
+    Click **Create**, then click **Web Story**.
+  </Step>
+  <Step title="Enter the post title">
+    Enter the **Title** and the **English Title ( Permalink )**.
+  </Step>
+  <Step title="Add slides">
+    Click **Upload your Web Story image** in the large preview, or click the upload tile at the end of the slide strip. The Media Library opens. Select one or more images or videos, then click **Insert Media**. Each item becomes a new slide at the end of the story.
+  </Step>
+  <Step title="Edit each slide">
+    Click a slide in the slide strip. In **Slide Properties**, enter the **Title**, **Description**, **CTA Text**, and **CTA Link**.
+  </Step>
+  <Step title="Choose a template">
+    Click **Change Template**. Select a template, then click **Save**.
+  </Step>
+  <Step title="Add the metadata">
+    Enter the **Meta Description**. Set the **Primary Category**, **Tags**, and **Credits**.
+  </Step>
+  <Step title="Preview and publish">
+    Click **Preview** to see the story. Then click **Publish**.
+  </Step>
+</Steps>
+
+**Preview** is available after the story is saved for the first time. When the story is already live, the **Publish** button changes to **Update**. When you set a schedule date, it changes to **Scheduled Publish**.
+
+{/* SCREENSHOT: web-stories-insert-media.png | /v2/posts/web-story/create → click the upload tile in the slide strip → select 3 images | show: the Media Library with 3 items selected and the Insert Media button */}
+
+## Manage slides
+
+| Task | How to do it |
+|---|---|
+| Add slides | Click the upload tile at the end of the slide strip. Select the media, then click **Insert Media**. |
+| Reorder slides | Drag a slide to a new position in the slide strip. The slide in the first position becomes the cover slide. |
+| Replace slide media | Select the slide, then replace the media in the large preview. |
+| Remove a slide | Select the slide, then click the trash icon (**Remove Slide**) in the **Slide Properties** header. |
+
+When you add the first image slide and the story has no thumbnail, that image becomes the story thumbnail.
+
+{/* SCREENSHOT: web-stories-slide-strip.png | /v2/posts/web-story/:id → open a story with 5 or more slides | show: the slide strip, the cover slide in the first position, and the upload tile */}
+
+## Templates
+
+A template controls how the slides look on your website. Click **Change Template** to open **Select template**. It shows a preview image for each of the 3 templates. Click a template, then click **Save**. Click **Cancel** to keep the current template.
+
+A new story uses the default template of your workspace.
+
+{/* SCREENSHOT: web-stories-select-template.png | /v2/posts/web-story/:id → click Change Template | show: the Select template dialog with the 3 template previews, Cancel, and Save */}
+
+## Checks before you publish
+
+The editor checks the slide media and the story. These checks are warnings. They don't stop you from publishing.
+
+When the selected slide has media that is not the recommended size, the editor shows one of these messages:
+
+| Message | What to do |
+|---|---|
+| Media is below 1080×1920 px. Please upload at least HD media for better quality. | Replace the media with a file of at least 1080 × 1920 px. |
+| Media is not in 9:16 format. Please resize it for better quality. | Replace the media with a portrait file in 9:16 format. |
+
+The warnings panel also lists web story checks:
+
+| Warning | What to do |
+|---|---|
+| Web story should contain at least 8 slides. | Add slides until the story has 8 or more. |
+| Cover Slide Title should be same as Post title | Make the cover slide **Title** the same as the post **Title**. Click **Replace** under the cover slide **Title** to copy it. |
+| Missing Title Slides | Add a **Title** to each slide in the list. |
+| Missing Alt-text Slides | Add alt text to the media of each slide in the list, in the Media Library. |
+| Slides should be 9:16 ratio | Replace the media of each slide in the list with 9:16 media. |
+| Video size should be less than 4 Mb | Replace each video in the list with a smaller file. |
+
+If your workspace uses [Content Scoring](/dxp/documentation/concepts-features/content-scoring), the right column shows your content rules instead.
+
+## How web stories show on your website
+
+On a website that Publive renders, a published web story is an AMP web story page. Each slide shows for 8 seconds and then the story moves to the next slide. Readers can also tap to move between slides.
+
+If you build your own frontend, you render web stories yourself. For the web story sitemaps, see [Web Story Sitemap](/dxp/api-reference/content-delivery/sitemap-webstory).
+
+## Related
+
+- [Core concepts](/dxp/documentation/getting-started/core-concepts)
+- [Media Library](/dxp/documentation/concepts-features/media-library)
+- [Content Scoring](/dxp/documentation/concepts-features/content-scoring)

@@ -78,6 +78,12 @@
                 ]
               },
               {
+                "group": "Publishing",
+                "pages": [
+                  "dxp/documentation/publishing/web-stories"
+                ]
+              },
+              {
                 "group": "Account security",
                 "pages": [
                   {
