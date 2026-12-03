@@ -78,6 +78,12 @@
                 ]
               },
               {
+                "group": "Publishing",
+                "pages": [
+                  "dxp/documentation/publishing/live-blogs"
+                ]
+              },
+              {
                 "group": "Account security",
                 "pages": [
                   {
