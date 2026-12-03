@@ -1,0 +1,246 @@
+---
+title: "Article editor"
+description: "Write, format, and publish articles in the Publive DXP dashboard. The video, live blog, newsletter, and custom page editors use the same layout."
+---
+
+The **article editor** is the screen where you write and publish an article. It has three areas: a header with the publish actions, a main column with the fields and the body editor, and a right column with SEO and publishing settings. The video, live blog, newsletter, and custom page editors use most of the same fields and controls.
+
+The editor saves your changes automatically. Readers see your changes only after you publish or update the article.
+
+## Open the editor
+
+- To create an article, click the **Quick Create** (+) icon in the top header. Then, under **Content Types**, click **Article**.
+- To edit an article, open it from the posts list.
+
+You must have write permission for articles to open the editor. If you do not have it, the dashboard shows an access error.
+
+{/* SCREENSHOT: article-editor-overview.png | /v2/posts/article/create → Quick Create (+) > Article, then type a title | show: header with Preview and Publish, main column fields, right column panels */}
+
+## Editor layout
+
+```mermaid
+flowchart LR
+    H["Header: save status, Preview, Publish, more actions"]
+    L["Main column: fields, featured image, body editor"]
+    R["Right column: warnings, workflow, internal links, properties"]
+    H --- L
+    H --- R
+```
+
+| Area | What it contains |
+|---|---|
+| Header | The back arrow, the save status, **Preview**, the primary publish button, and the more actions (three dots) menu. |
+| Main column | The article fields, the featured image, and the body editor. The fields are in the order that your content type sets. |
+| Right column | Content warnings, the workflow panel (if your workspace uses [Content Workflows](/dxp/documentation/content-workflows/overview)), AI internal link suggestions, and the property panels. |
+
+## Fields
+
+Your workspace can change the field labels, the field order, and add fields to the article content type. The table shows the default fields.
+
+| Field | Required to publish | What it does |
+|---|---|---|
+| **Title** | Yes | The main headline. The site uses it for the article page and for search and social previews, unless you set an override. Maximum 5000 characters. The editor warns you when the title is shorter than 10 or longer than 140 characters. |
+| **English Title ( Permalink )** | Yes | The English text that the dashboard uses to make the article URL. Maximum 250 characters. After you publish the article, you cannot edit this field. The editor then shows the live URL with a copy button. |
+| **Summary** | No | A short summary of the article. Maximum 5000 characters. The editor warns you when the summary is shorter than 140 or longer than 255 characters. |
+| **Meta Description** | No | The text that search engines can show in search results. The editor warns you when it is shorter than 140 or longer than 170 characters. |
+| **Featured Image** | No | The main image of the article. See [Add a featured image](#add-a-featured-image). |
+| **Banner Description** | No | The caption of the featured image. |
+| **Content** | No | The body of the article. See [Write the body](#write-the-body). |
+| **Primary Category** | Yes | The main category of the article. |
+| **Additional Category (Optional)** | No | More categories for the article. You cannot select the primary category here again. |
+| **Tags** | No | Tags from your workspace tag list. |
+| **Credits** | Yes | The members who wrote the article. The editor adds you by default. You can search members by name. |
+| **Focus Keyphrase** | No | The main keyword phrase of the article. Maximum 1000 characters. |
+
+The length warnings do not stop you from publishing. Your content type can make more fields required. Publishing stays disabled until all required fields have a value.
+
+If [Google Discover Headline](/dxp/documentation/concepts-features/google-discover-headline) is on for your workspace, its field shows below **Title**. The AI icon on **Title**, **Summary**, and **Meta Description** is part of [AI Copilot](/dxp/documentation/concepts-features/ai-copilot). The AI icon on **Tags** is [AI Tag Suggestion](/dxp/documentation/concepts-features/ai-tag-suggestion).
+
+{/* SCREENSHOT: article-editor-fields.png | /v2/posts/article/create → fill Title and English Title | show: Title, English Title ( Permalink ), Summary, Meta Description fields with character counters */}
+
+### Recommended categories
+
+Your workspace can link categories to a content type. When it does, the **Primary Category** list puts the categories for articles first, with the label **(Recommended)**. If you select a category from a different content type, the editor shows a warning below the field. The warning does not stop you from publishing.
+
+## Add a featured image
+
+<Steps>
+  <Step title="Open the Media Library">
+    Click **Add Featured Image**. The box shows the recommended size, for example **Recommended Size 1280X720**. The size depends on the image aspect ratio of your workspace.
+  </Step>
+  <Step title="Select an image">
+    Select an image from the [Media Library](/dxp/documentation/concepts-features/media-library), or upload a new one.
+  </Step>
+  <Step title="Check the caption">
+    The editor fills **Banner Description** from the caption and source of the image in the Media Library. Edit the text if necessary.
+  </Step>
+</Steps>
+
+To change the image, select a different image in the same box. To remove the image, click the delete control on the box.
+
+## Write the body
+
+The body editor is a rich text editor. The toolbar can be different for your workspace. Typical toolbar controls are:
+
+| Control | What it does |
+|---|---|
+| Paragraph style dropdown (**Block Paragraph**) | Changes the text style, for example paragraph or heading. The dropdown shows the current style, for example **Paragraph**. |
+| **Blocks** | Inserts a custom block, for example **FAQ**. |
+| **Paste copied content** | Pastes the content of your clipboard. The editor removes images, video, and audio from the pasted content. |
+| **Bold**, **Italic**, **Underline**, **Strikethrough** | Formats the selected text. |
+| **Insert/edit link** | Adds a link to the selected text. The dialog has **URL** and **Browse links**. You can set the link to **Do follow**, **No follow**, or **Sponsored**. |
+| **Media Library** | Opens the Media Library. Select one or more items and click **Insert Media**. |
+| **Insert/edit media** | Embeds media from a URL, for example a video. The dialog has **General** and **Source** tabs. |
+| **Table** | Adds a table. |
+| Bulleted and numbered lists, indent | Formats lists. |
+| **AI Internal Links** | Finds internal link suggestions for the article. See [Add internal links](#add-internal-links). |
+| **Internal Links** | Searches your content, tags, and categories for a link. See [Add internal links](#add-internal-links). |
+| **Anchor** | Adds an anchor that a link can point to. |
+| **Insert/edit code sample** | Adds a formatted code sample. |
+| **Emojis** | Adds an emoji. |
+| **Fullscreen** | Shows the body editor on the full screen. |
+| **Undo**, **Redo** | Reverses or repeats the last change. |
+
+The word count shows below the body editor as **Words :**.
+
+{/* SCREENSHOT: article-editor-toolbar.png | /v2/posts/article/create → click in the Content field | show: full toolbar, with the AI Internal Links and Internal Links buttons visible */}
+
+### Insert content with slash commands
+
+Type `/` in the body to open a quick insert menu. Continue to type to filter the menu. The menu has these items:
+
+| Item | What it inserts |
+|---|---|
+| **Heading 2**, **Heading 3** | A heading. |
+| **Bulleted list**, **Numbered list** | A list. |
+| **Current time**, **Current date** | The current time or date as text. |
+| **Divider** | A horizontal line. |
+| **Table** | A table with 3 rows and 2 columns. The first row is a header row. |
+| **Image...** | An image. |
+| **Quote** | A block quote. |
+| **Code block...** | A code sample. |
+| **Internal Link** | Opens the **Internal Links** dialog. |
+
+### Add an FAQ section
+
+Click **Blocks** in the toolbar, then click **FAQ**. Add your questions and answers, then click **Insert Block**. To edit the section, click it in the body. An article can have one FAQ section only.
+
+### Images in the body
+
+You can paste or drag an image into the body. The maximum size is 5 MB for an image and 50 MB for a GIF. If the image is larger, the editor shows an error and does not add it.
+
+## Add internal links
+
+The editor has two tools for links to your own content.
+
+**Internal Links** lets you search for a page yourself:
+
+<Steps>
+  <Step title="Open the dialog">
+    Select the text that you want to link. Then click **Internal Links** in the toolbar, or type `/` and select **Internal Link**.
+  </Step>
+  <Step title="Search">
+    Type in **Search by Name or Url** and press Enter. The results show in three groups: **Content**, **Tags**, and **Category**.
+  </Step>
+  <Step title="Insert the link">
+    Click a result. The editor adds the link to the selected text. If you did not select text, the editor uses the title of the result as the link text.
+  </Step>
+</Steps>
+
+**AI Internal Links** finds keyphrases in your article and suggests published articles to link to:
+
+<Steps>
+  <Step title="Prepare the article">
+    Add a **Title**, an **English Title ( Permalink )**, and body content. The editor must save the article before it can find suggestions.
+  </Step>
+  <Step title="Get suggestions">
+    Click **AI Internal Links** in the toolbar. The suggestions show in the **AI Internal Linking** panel in the right column. Each keyphrase shows one or more suggested articles.
+  </Step>
+  <Step title="Use a suggestion">
+    Click the copy icon next to a suggestion to copy its URL. Then add the link in the body with **Insert/edit link**.
+  </Step>
+</Steps>
+
+If the editor finds no suggestions, it shows the message **No Internal Links found**.
+
+{/* SCREENSHOT: article-editor-ai-internal-linking.png | /v2/posts/article/:id → click AI Internal Links in the toolbar | show: AI Internal Linking panel with keyphrases and suggested links */}
+
+## Right column panels
+
+| Panel | What it contains |
+|---|---|
+| **Warnings** | Content checks for the article, with **Fix It** or **AI Fix** buttons. See [Content Scoring](/dxp/documentation/concepts-features/content-scoring). |
+| Workflow panel | The stage of the article and the **Move to** control. It shows only if your workspace uses [Content Workflows](/dxp/documentation/content-workflows/review-and-move-content). |
+| **AI Internal Linking** | Internal link suggestions. It shows after you click **AI Internal Links**. |
+| **Access Controls** | Who can read the article. It shows only if your workspace has a login wall. |
+| **Date Override** | **Custom Date** shows the article as published on a past date. You can select today or an earlier date only. |
+| **SEO Properties** | **Select Schema** (**NewsArticle** or **Article**), **Canonical URL**, **Meta Title**, **OG Title**, **OG Description**, **Twitter Title**, **Twitter Description**, **Meta Keywords**, **Meta News Keywords**, and **Exclude from search engines**. Empty fields use the defaults that each field shows, for example the post title. |
+| **Content Format** | **Enable Audio Version** makes an audio version of the article. It shows only if your workspace turns on audio for specific articles. |
+| **Code Ingestion** | **Code injection Head** adds HTML to the head of the article page. **Custom Style Injection** adds CSS. |
+
+If [Google Discover Headline](/dxp/documentation/concepts-features/google-discover-headline) is on, **OG Title** is not in **SEO Properties**.
+
+Some fields are read-only unless your role has the **Advance Properties** permission for articles. These fields are **Access Controls**, **Custom Date**, **Select Schema**, **Canonical URL**, **Code injection Head**, and **Custom Style Injection**.
+
+{/* SCREENSHOT: article-editor-seo-properties.png | /v2/posts/article/:id → right column > SEO Properties | show: expanded SEO Properties panel with Select Schema, Canonical URL, Meta Title fields */}
+
+## Autosave
+
+The editor saves your changes as a draft while you type. The header shows **Saving...** during a save and **Saved** after it.
+
+If you edit a published article, autosave does not change the live article. The header shows **Unpublished Changes** until you click **Update**.
+
+## Preview, publish, and schedule
+
+**Preview** opens the article on your site in a new tab. It is available after the editor saves the article for the first time.
+
+The primary button in the header changes with the state of the article:
+
+| Button | When it shows | What it does |
+|---|---|---|
+| **Publish** | The article is not published. | Publishes the article. |
+| **Update** | The article is published. | Publishes your changes. The article does not move to the latest section of your site. |
+| **Scheduled Publish** | You selected a schedule date. | Schedules the article for the selected date and time. |
+
+The more actions (three dots) menu has these items:
+
+| Item | When it shows | What it does |
+|---|---|---|
+| **Preview** | Always. | Same as the **Preview** button. |
+| **Version History** | The article is published. | Opens the version history of the article, where you can restore an earlier version. |
+| **Send For Approval** | Your role can publish and send for approval. The article has no workflow. | Sends the article for approval instead of publishing it. |
+| **Schedule** | Your role can publish. | Opens a date and time picker. You can select today or a later date. Use **Clear** to remove the date. |
+| **Re-Publish** | The article is published. | Publishes your changes with a new date and moves the article to the top. |
+
+If your role cannot publish but can send for approval, the header shows **Send For Approval** instead of **Publish**. This button does not show when the article has a workflow.
+
+### Publish an article
+
+<Steps>
+  <Step title="Fill the required fields">
+    Fill **Title**, **English Title ( Permalink )**, **Primary Category**, and **Credits**, and any other required fields of your content type.
+  </Step>
+  <Step title="Check the article">
+    Click **Preview** and check the article on your site.
+  </Step>
+  <Step title="Publish">
+    Click **Publish**. The dashboard shows **Post Published Successfully** and opens the posts list.
+  </Step>
+</Steps>
+
+**Publish**, **Update**, and **Schedule** stay disabled when:
+
+- A required field is empty.
+- A content rule that blocks publishing fails. See [Content Scoring](/dxp/documentation/concepts-features/content-scoring).
+- The article has a workflow and is not in a publish-ready stage. Hold the pointer on the button to see the reason. See [Content Workflows](/dxp/documentation/content-workflows/overview).
+
+{/* SCREENSHOT: article-editor-more-actions.png | /v2/posts/article/:id (published article) → click the three dots in the header | show: Preview, Version History, Schedule, Re-Publish items */}
+
+## Related
+
+- [AI Copilot](/dxp/documentation/concepts-features/ai-copilot)
+- [AI Tag Suggestion](/dxp/documentation/concepts-features/ai-tag-suggestion)
+- [Google Discover Headline](/dxp/documentation/concepts-features/google-discover-headline)
+- [Content Scoring](/dxp/documentation/concepts-features/content-scoring)
+- [Media Library](/dxp/documentation/concepts-features/media-library)
+- [Content Workflows](/dxp/documentation/content-workflows/overview)
