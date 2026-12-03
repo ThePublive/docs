@@ -78,6 +78,12 @@
                 ]
               },
               {
+                "group": "Publishing",
+                "pages": [
+                  "dxp/documentation/publishing/article-editor"
+                ]
+              },
+              {
                 "group": "Account security",
                 "pages": [
                   {
