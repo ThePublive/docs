@@ -1,0 +1,159 @@
+---
+title: "Posts list"
+description: "Find, filter, and act on posts of every content type from one list, split into tabs by status."
+---
+
+The **Posts list** shows the posts in your workspace, split into tabs by status. Use it to find a post, open it for editing, or act on many posts at once. Editors use it every day to check what is live, what is in draft, and what waits for approval or a publish time.
+
+## Open the Posts list
+
+In the sidebar, click **Posts**. A panel opens with these views:
+
+| View | What it shows |
+|---|---|
+| **All Posts** | Posts of all content types. |
+| **Created by me** | Under **Private View**. Only the posts that you created. |
+| **Content Type** | One entry for each content type: **Article**, **Video**, **Web Story**, **Photo Gallery**, **Live Blog**, **Custom Content**, and **Newsletter**. Your [Custom Entities](/dxp/documentation/concepts-features/custom-entities) types show below this list. |
+
+You see only the content types that your role can read. **Live Blog** shows only when live blogs are on for your workspace. **Newsletter** shows only when your workspace has a newsletter sender email.
+
+{/* SCREENSHOT: posts-list-sidebar.png | /v2/posts/published?content=true → click Posts in the sidebar | show: the Posts panel with All Posts, Created by me, and the Content Type list */}
+
+## Status tabs
+
+Each view has four tabs. Each tab shows the number of posts in it.
+
+| Tab | What it shows |
+|---|---|
+| **Published** | Posts that are live on your site. |
+| **Draft** | Posts that are not live yet. |
+| **Pending Approval** | Posts that wait for a member with publish permission to approve them. |
+| **Scheduled** | Posts with a set publish time. |
+
+On the **Published** tab, a post with saved edits that are not live shows an **Unpublished Changes** tag next to its title. The live version stays on your site until you publish the edits.
+
+In **All Posts** and **Live Blog**, a separate **Live Running Posts** table shows above the main list. It shows the live blogs that are still running.
+
+<Note>
+If a content type uses a [workflow](/dxp/documentation/content-workflows/overview), its list does not show the **Pending Approval** tab. The **Draft** tab then shows a **Stage** column and an **Assignee** column. Refer to [Review and move content](/dxp/documentation/content-workflows/review-and-move-content).
+</Note>
+
+{/* SCREENSHOT: posts-list-published-tab.png | /v2/posts/published?content=true → Posts > All Posts | show: the four status tabs with counts, the date range, the Filter button, and a few rows */}
+
+## Find posts
+
+You can use these controls together.
+
+| Control | What it does |
+|---|---|
+| **Start date** / **End date** | Shows only posts in the date range that you select. |
+| **All Category** | Shows only posts in the categories that you select. |
+| **All types** | Shows only posts of the content types that you select. This control shows only in **All Posts** and **Created by me**. |
+| **Filter** | Opens the **Apply Filter** panel. The button shows the number of filters that are active. |
+| **Search** | Finds posts by text. On the **Published** tab, select **By Title**, **By Content**, or **By URL** first. |
+
+The **Apply Filter** panel has these fields:
+
+| Field | What it does |
+|---|---|
+| **Category** | Shows only posts in the categories that you select. |
+| **Content Type** | Shows only posts of the content types that you select. This field shows only in views that include more than one content type. |
+| **Content Writers** | Shows only posts that the members you select wrote. |
+| **Contributors** | Shows only posts with the contributors that you select. |
+| **Stage** and **Assignee** | Show in every view and on every tab when Content Workflows is on for your workspace. |
+
+To search by URL, enter the full post URL on your site, for example `https://<YOUR_DOMAIN>/<POST_SLUG>`. If the URL is not valid, the search box shows an error.
+
+{/* SCREENSHOT: posts-list-filter-panel.png | /v2/posts/published?content=true → click Filter | show: the Apply Filter panel with Category, Content Type, Content Writers, and Contributors */}
+
+## Choose the columns
+
+Click **Preferences** (the settings icon at the right of the table header). The **Customise Table columns** panel opens. Select the columns to show, drag them into a different order, and then click **Apply**.
+
+The columns that you can show depend on the tab:
+
+| Tab | Columns |
+|---|---|
+| **Published** | **Content Type**, **Categories**, **Content Writer**, **Credits**, **Page Views**, **Avg Engagement Time**, **Word Count**, **SEO Score**, **Timeline** |
+| **Draft** | **Content Type**, **Categories**, **Content Writer**, **Source**, **Credits**, **Updated By**, **Word Count**, **SEO Score**, **Timeline** |
+| **Pending Approval** | **Content Type**, **Categories**, **Content Writer**, **Credits**, **Updated By**, **Word Count**, **SEO Score**, **Timeline** |
+| **Scheduled** | **Content Type**, **Categories**, **Content Writer**, **Credits**, **Updated By**, **Word Count**, **SEO Score**, **Date of Creation**, **Scheduled Time** |
+
+The **Title** and **Actions** columns always show. The **Live Running Posts** table has a **Status** column.
+
+Your column choices apply only to you, in this browser. They do not change the list for other members.
+
+{/* SCREENSHOT: posts-list-preferences.png | /v2/posts/published?content=true → click the Preferences icon | show: the Customise Table columns panel with column toggles and the Apply button */}
+
+## Row actions
+
+Each row has actions in the **Actions** column. You see an action only when your role allows it for that content type.
+
+| Tab | Actions |
+|---|---|
+| **Published** | **Edit**, **View**, **Copy url to clipboard**, and a menu with more actions. Examples are **Edit Permalink**, **Duplicate Page**, **Distribute Post**, **Unpublish**, and **Delete**. |
+| **Live Running Posts** | **Edit**, **View**, **Mark as complete**, and **Update**. |
+| **Draft** | **Edit**, **Preview**, and **Discard**. |
+| **Pending Approval** | **Publish**, a schedule date picker, **Edit**, a delete button, and **Preview**. |
+| **Scheduled** | A schedule date picker to change the publish time, **Edit**, and **Delete**. |
+
+The menu on the **Published** tab shows only the actions that your workspace uses. For example, **Push Notification** and the **Share on** actions show only when those integrations are on.
+
+### Mark a live blog as complete
+
+**Mark as complete** is on live blog rows in the **Live Running Posts** table. It sets the live blog status to complete, and the live blog leaves the **Live Running Posts** table. To use it, your role must be able to manage live blogs.
+
+### Discard a draft
+
+On the **Draft** tab, click **Discard** on a row, and then click **Discard** in the dialog. The post goes out of the **Draft** tab. You cannot undo this action from the dashboard.
+
+If the draft holds edits to a post that is already live, the live version stays on your site.
+
+### Delete a scheduled or pending post
+
+On the **Scheduled** and **Pending Approval** tabs, the delete button opens a **Discard** dialog. When you click **Discard**, the post goes back to the **Draft** tab.
+
+## Act on many posts at once
+
+<Steps>
+  <Step title="Select the posts">
+    Select the checkbox at the start of each row. To select all the posts on the page, select the checkbox in the table header. A bar shows the number of posts that you selected.
+  </Step>
+  <Step title="Choose an action">
+    Click an action in the bar. The actions depend on the tab and on your role.
+  </Step>
+</Steps>
+
+| Action | Tabs | What it does |
+|---|---|---|
+| **Send for Revision** | **Published**, **Pending Approval**, **Scheduled** | Opens a dialog where you write **Notes** for the writer, and then click **Submit**. |
+| **Set as Featured** | **Published** | Marks the posts as featured. Posts without a featured image and Custom Entities posts are not included. If you select such posts, a **Set as featured** dialog lists them first. Click **Proceed without them** to continue. |
+| **Approve** | **Pending Approval** | Publishes the selected posts. |
+| **Publish Now** | **Scheduled** | Publishes the selected posts now. |
+| **Distribute Post** | **Published** | Opens distribution options. This action shows only when your workspace uses content distribution. |
+| **More Actions** | **Published** | Opens the **Actions for Selected Items** panel. Use it to add or remove categories or tags on all the selected posts. |
+| **Clear** | All | Clears your selection. |
+
+The **Draft** tab does not have checkboxes.
+
+<Note>
+Your workspace has a maximum number of posts for **More Actions**. If you select more posts than the maximum, you cannot use the actions in the **Actions for Selected Items** panel. If your workspace has Custom Entities, **More Actions** shows only when you open one content type.
+</Note>
+
+{/* SCREENSHOT: posts-list-bulk-actions.png | /v2/posts/published?content=true → select two rows, then click More Actions | show: the selection bar and the Actions for Selected Items panel */}
+
+## Create a post
+
+You can start a new post from three places:
+
+- In the **Posts** panel, click the **+** icon next to a content type.
+- In the page header, click **Quick Create**, and then click a content type.
+- In the list for one content type, click the **+** icon next to the page title. Its tooltip is the content type name followed by **Create**, for example **Article Create**.
+
+In the **Posts** panel, the **+** icon for **Custom Content** asks you to select **Template Page** or **Blank Canvas**.
+
+## Related
+
+- [Content Workflows](/dxp/documentation/content-workflows/overview)
+- [Review and move content](/dxp/documentation/content-workflows/review-and-move-content)
+- [Custom Entities](/dxp/documentation/concepts-features/custom-entities)
