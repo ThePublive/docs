@@ -1,32 +1,202 @@
 ---
 title: "Media Library"
-description: "Manage images, files, and other media assets in your Publive workspace"
+description: "Upload, find, edit, replace, and delete the images, videos, PDFs, and audio files in your Publive DXP workspace."
 ---
 
 import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
 
-<Info>
-More detailed documentation for the Media Library is coming soon.
-</Info>
+The **Media Library** is the central store for the media files in your workspace. You upload a file once, then use it in posts, custom entities, and other content. You can edit its details, set an image focus point, replace the file, and restore an earlier version.
 
 ## Availability
 
 <CustomEnterprise />
 
+## Before you begin
+
+- To open the Media Library, you need permission to read or manage the Media Library.
+- To upload, edit, replace, or delete files, you need the **Manage Media Library** permission. Without it, these controls are disabled.
+
+## Open the Media Library
+
+In the dashboard sidebar, go to **Content Creation** > **Media Library**.
+
+The page shows your files in a grid. When you select a file, a panel on the right shows its details and actions.
+
+{/* SCREENSHOT: media-library-grid.png | /v2/media → open the page, select one image | show: the grid, the Upload Media button, the search bar, the Filters button, and the details panel for the selected image */}
+
+You can also open the Media Library as a picker from the editors:
+
+| Where | How to open it | Button to use the file |
+|---|---|---|
+| Post text editor | Click **Media Library** in the editor toolbar. | **Insert Media** |
+| Featured image of a post | Click **Add Featured Image**. | **Insert Image**, or **Replace Image** if the post already has one |
+
+In the picker, you can search, filter, and upload files the same way as on the Media Library page.
+
+## Supported files and size limits
+
+| Media type | File formats | Maximum size |
+|---|---|---|
+| **Image** | JPG, JPEG, PNG, WEBP | 5 MB |
+| **Image** (GIF) | GIF | 50 MB |
+| **File** | PDF | 50 MB |
+| **Video** | MP4 | 300 MB |
+| **Audio** | MP3 | 50 MB |
+
+- Video and audio uploads are available only when they are turned on for your workspace.
+- Your workspace can have a different maximum size for PDF files.
+- You can upload a maximum of 15 files at a time.
+
+<Note>
+SVG files are not supported. SVG files can contain code that runs in the browser. Existing SVG files in your workspace continue to work. Use PNG or JPG for new images.
+</Note>
+
+## Upload media
+
+<Steps>
+  <Step title="Select the files">
+    Click **Upload Media** and select one or more files. If a file has an unsupported format or is too large, the dashboard skips it and shows a message.
+  </Step>
+  <Step title="Add the details">
+    The **Upload Files** screen shows each file. Edit the **File name** if necessary. For images, add **Alt text**, and optionally a **Caption** and a **Source**. When you upload more than one file, click **More Options** to show **Caption** and **Source**. To add more files, click **Add more**.
+  </Step>
+  <Step title="Upload">
+    Click **Upload**. When the upload is complete, the Media Library selects the new file.
+  </Step>
+</Steps>
+
+When you upload one image, **Alt text** is required.
+
+{/* SCREENSHOT: media-library-upload-files.png | /v2/media → Upload Media → select one image | show: the Upload Files screen with File name, Alt text, Caption, and Source fields and the Upload button */}
+
+## Find media
+
+- **Search:** type in the **Search by name, path, or alt text** box. Type a minimum of 3 characters.
+- **Filter:** click **Filters**, then select one or more types under **Media File Type**: **Image**, **Video**, **File**, or **Audio**.
+
+## File details and actions
+
+Select a file to open its details panel. The **Image Information** section shows these details. The section name changes with the media type, for example **Video Information**.
+
+| Detail | Shows for |
+|---|---|
+| **Name** | All files |
+| **Alt Text** | Images |
+| **Uploaded on** | All files |
+| **Uploaded by** | All files |
+| **Format** | All files |
+| **Dimensions** | Images and videos |
+| **Size** | Videos |
+| **Caption** | Images |
+| **Source** | Images |
+
+The **Actions** section has these actions:
+
+| Action | What it does |
+|---|---|
+| **Edit Image Details** (or **Edit Video Details**, and so on) | Opens a form where you change the file details. See [Edit file details](#edit-file-details). |
+| **Download** | Downloads the file. |
+| **Image Focus Point** | Sets which part of an image stays visible when it is cropped. Images only. See [Set an image focus point](#set-an-image-focus-point). |
+| **Replace File** | Replaces the stored file and keeps the same URL. Images only. See [Change Image Globally](#change-image-globally). |
+| **Version History** | Shows the earlier versions of the file. See [Version History](#version-history). |
+| **Copy to clipboard** | Copies the file URL. |
+| **View Video**, **View File**, or **View Audio** | Opens the file in a new tab. Not shown for images. |
+| **Delete** | Deletes the file. See [Delete media](#delete-media). |
+
+{/* SCREENSHOT: media-library-details-panel.png | /v2/media → select an image | show: the Image Information section expanded and the full Actions list */}
+
+## Edit file details
+
+<Steps>
+  <Step title="Open the form">
+    Select the file and click **Edit Image Details** (the label changes with the media type).
+  </Step>
+  <Step title="Change the details">
+    Change the fields that you need. See the table below.
+  </Step>
+  <Step title="Save">
+    Click **Save**. **Save** is available only after you change a field.
+  </Step>
+</Steps>
+
+| Field | Applies to | Rules |
+|---|---|---|
+| **File Name** | All files | Required. Use letters, numbers, spaces, and the characters `-` `_` `(` `)` `:`. Maximum 950 characters. You cannot change the file extension. |
+| **Alt Text** | Images | Maximum 950 characters. |
+| **Caption** | Images | Maximum 950 characters. |
+| **Source** | Images | Maximum 950 characters. |
+
+## Set an image focus point
+
+The focus point controls how an image fills a frame that has a different shape.
+
+<Steps>
+  <Step title="Open the editor">
+    Select an image and click **Image Focus Point**.
+  </Step>
+  <Step title="Choose the fit">
+    Select **Contain Image** to show the full image. Select **Choose Focus Point in Image** to fill the frame, then click the part of the image that must stay visible. The **Preview** shows the result.
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: media-library-focus-point.png | /v2/media → select an image → Image Focus Point → Choose Focus Point in Image | show: the image with the focus marker and the Preview panel */}
+
+## Delete media
+
+Select the file and click **Delete**. In the **Delete Media** dialog, confirm the deletion. You cannot undo this action.
+
 ## Change Image Globally
 
 Replacing an asset in the Media Library updates it everywhere it is used across your content — posts, custom entities, and any other content types referencing that media item.
 
-**Prerequisite:** Cache Tags must be enabled for your workspace. Without Cache Tags, the old image may remain cached on your CDN after replacement.
+**Prerequisite:** Cache Tags must be enabled for your workspace. Without Cache Tags, your CDN can continue to serve the old image after the replacement.
 
-**Permission required:** Users must have the **Manage Media Library** permission to replace assets.
+**Permission required:** You must have the **Manage Media Library** permission to replace assets.
+
+**Replace File** is available for images. It shows only when the feature is turned on for your workspace. To turn it on, contact [support@thepublive.com](mailto:support@thepublive.com).
 
 **How to replace an asset**
 
-1. Open the asset in the Media Library.
-2. Select **Replace** and upload the new file.
-3. The asset URL stays the same — all content referencing this asset will serve the new file.
+<Steps>
+  <Step title="Open the asset">
+    Select the image in the Media Library and click **Replace File**.
+  </Step>
+  <Step title="Upload the new file">
+    Drag the new file into the upload area, or click the area and select the file. The new file must be an image. You cannot select an asset that is already in the library.
+  </Step>
+  <Step title="Check the details">
+    Change the **File name**, **Alt text**, **Caption**, or **Source** if necessary. If the new image has a different aspect ratio, a warning shows. A different aspect ratio can change your content layout.
+  </Step>
+  <Step title="Replace">
+    Click **Replace**. The asset URL stays the same. All content that uses this asset serves the new file.
+  </Step>
+</Steps>
 
-**Version History**
+{/* SCREENSHOT: media-library-replace-file.png | /v2/media → select an image → Replace File → drop a new image | show: the new file preview, the File name, Alt text, Caption, and Source fields, and the Replace button */}
 
-Each media item has a **Version History** tab showing all previous versions of that asset. This tab is read-only.
+### Version History
+
+Each media item has a **Version History** page that shows its earlier versions. You need the **Manage Media Library** permission to open it. The page keeps only the 4 most recent versions of the asset. Older versions are removed automatically.
+
+The **History** list shows each version, the time it was edited, and the member who edited it. Select a version to see its file and details.
+
+To restore an earlier version:
+
+<Steps>
+  <Step title="Select the version">
+    Select the file in the Media Library and click **Version History**. In the **History** list, select the version that you want.
+  </Step>
+  <Step title="Restore it">
+    Click **Replace**. In the confirmation dialog, click **Restore**. The asset and its details go back to that version, and all content that uses the asset updates.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: media-library-version-history.png | /v2/media → select an image that was replaced → Version History → select an earlier version | show: the retention notice, the version preview and fields, the History list, and the Replace button */}
+
+## Related
+
+- [Media Library API](/dxp/api-reference/content-management/media/README)
+- [Custom Entities](/dxp/documentation/concepts-features/custom-entities)
