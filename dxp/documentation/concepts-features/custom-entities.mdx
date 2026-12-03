@@ -215,14 +215,14 @@ An admin turns the **Draft**, **Scheduled**, and **Pending Approval** states on 
 
 **Columns.** The list uses columns from the schema:
 
-- The first column is the schema's entry title field (for example **Title**).
+- The first column is usually the schema's entry title field (for example **Title**). This is the case when the entry title is a schema field that your role can read.
 - Other columns come from schema fields with simple values, for example text, numbers, dates, booleans, and relations. Rich text, long text, media, URL, JSON, embed, component, dynamic zone, and dynamic list fields do not show as columns.
 - If your role cannot read a field, its column does not show.
 - **Created At**, **Updated At**, and **Updated By** come after the schema columns.
 - The **Published** tab also has a **Timeline** column.
 - **Actions** is the last column.
 
-The list shows the first five schema columns by default. To show, hide, or reorder columns, click **Preferences**, make your changes, and click **Apply**. The dashboard keeps this setting in your browser.
+The list shows the first five schema columns by default. To show, hide, or reorder columns, click the gear icon (**Preferences**). The **Customise Table columns** drawer opens. Make your changes, then click **Apply**. The dashboard keeps this setting in your browser.
 
 **Filters.** Use the date range filter to narrow the list. On the **Published** tab, it filters by publish date. On the other tabs, it filters by creation date. If the schema has filter fields, you can also filter by them.
 
@@ -238,11 +238,11 @@ The list shows the first five schema columns by default. To show, hide, or reord
 | Discard (trash icon) | **Draft**, **Scheduled**, **Pending Approval** | On **Draft**, removes the draft. On **Scheduled** and **Pending Approval**, moves the entry back to **Draft**. |
 | **Edit Permalink** | **Published**, more-actions menu | Changes the entry's URL. |
 | **Duplicate Page** | **Published**, more-actions menu | Opens a new entry with a copy of this entry's content. |
-| **Unpublish** | **Published**, more-actions menu | Removes the entry from your published collection. |
+| **Unpublish** | **Published**, more-actions menu | Moves the entry back to **Draft**. It clears the live URL and the publish date, and removes the entry from Featured. You can publish the entry again. |
 | **Delete** | **Published**, more-actions menu | Deletes the entry permanently. |
 
 <Warning>
-**Delete** and **Unpublish** cannot be undone. The dashboard asks you to confirm before it continues.
+**Delete** cannot be undone. The dashboard asks you to confirm before it continues.
 </Warning>
 
 ### Create an entry
@@ -278,7 +278,7 @@ The editor has two parts:
 | Content rules | When **Content Rules** is on in the content type settings. |
 | Workflow | When the content type uses a [Content Workflow](/dxp/documentation/content-workflows/overview). |
 | **Access Controls**, **Date Override**, **SEO Properties**, **Code Ingestion** | Each panel shows when the content type settings turn on that option. For example, **SEO Properties** shows when **Enable SEO Properties** is on. |
-| **Information** | Shows when the entry was created and last updated, and who updated it. |
+| **Information** | Shows when the entry was created and last updated, and who updated it. It does not show when **Content Rules** is on and the content type has rules. |
 
 Only one member can edit an entry at a time. If another member has the entry open, you see a dialog. Click **Take Over** to continue to edit, or click **Cancel** to go back.
 
@@ -306,6 +306,8 @@ flowchart LR
 
 The publish actions stay disabled until the entry has a slug and all required fields are valid. Hover over a disabled button to see the reason.
 
+If the content type uses [content rules](/dxp/documentation/concepts-features/content-scoring), a rule that blocks publishing also disables the primary publish button (**Publish**, **Scheduled Publish**, or **Update**), **Schedule**, and **Re-Publish**. Fix the content that breaks the rule to turn them on again.
+
 The slug must be unique among the published entries of the same content type. If another published entry already uses the slug, the publish fails.
 
 ### Edit a published entry
@@ -314,7 +316,7 @@ When you edit a published entry, your changes are saved as **Unpublished Changes
 
 For a published entry, the editor header and menu change:
 
-- **Update** replaces **Publish**. It publishes your changes but does not move the entry to the latest section.
+- When the content type allows the **Scheduled** state, **Update** replaces **Publish**. It publishes your changes but does not move the entry to the latest section. When the **Scheduled** state is off, the **Publish** button stays and publishes the entry again.
 - **Re-Publish** (more-actions menu) publishes your changes and updates the publish date. The entry moves back to the top.
 - **Version History** (more-actions menu) shows earlier versions of the entry.
 
@@ -339,6 +341,6 @@ Roles get access to each custom content type separately. Set this access in [Con
 | Read | See the content type in **Posts** and open its entry list. |
 | Write | Create and edit entries, send entries for approval, edit permalinks, and duplicate entries. |
 | Publish | Publish, schedule, update, re-publish, and unpublish entries. Publish entries from the **Pending Approval** tab. See version history. |
-| Delete | Discard drafts and delete published entries. |
+| Delete | Discard drafts, move **Scheduled** and **Pending Approval** entries back to **Draft** with the trash action, and delete published entries. |
 
 Field-level read access also controls which columns show in the entry list.
