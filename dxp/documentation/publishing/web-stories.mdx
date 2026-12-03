@@ -12,7 +12,7 @@ A **web story** is a post that readers move through one slide at a time. Each sl
 
 ## The web story editor
 
-To open the editor, click **Create** in the top header, then click **Web Story**. To edit an existing story, open it from **Posts**.
+To open the editor, click the **Quick Create** (+) icon in the top header, then click **Web Story**. You can also click **Create** next to **Web Story** in the sidebar. To edit an existing story, open it from **Posts**.
 
 The editor has these areas:
 
@@ -34,11 +34,11 @@ The editor has these areas:
 | **Title** | The headline of the story. This field is necessary. |
 | **English Title ( Permalink )** | Sets the URL of the story. This field is necessary. Maximum 250 characters. You can't change it after you publish the story. |
 | **Meta Description** | The description that search engines show in results. A length of 140 to 170 characters is recommended. |
-| **Add Custom Thumbnails (Optional)** | A **Portrait** and a **Landscape** thumbnail for the story. If you don't add one, the cover slide image is used. Recommended sizes: portrait 3:4, landscape 16:9 or 4:3. |
-| **Primary Category** | The main category of the story. |
+| **Add Custom Thumbnails (Optional)** | A **Portrait** and a **Landscape** thumbnail for the story. If the story has no thumbnail, the first image slide that you add becomes the thumbnail. Reordering slides later doesn't change it. Recommended sizes: portrait 3:4, landscape 16:9 or 4:3. |
+| **Primary Category** | The main category of the story. This field is necessary. |
 | **Additional Category (Optional)** | More categories for the story. |
 | **Tags** | Labels that help readers find related content. |
-| **Credits** | The authors of the story. |
+| **Credits** | The authors of the story. This field is necessary. |
 
 Web stories don't have the **Summary** or **Focus Keyphrase** fields.
 
@@ -48,7 +48,7 @@ Select a slide in the slide strip to edit its properties.
 
 | Field | What it does |
 |---|---|
-| **Title** | The text on the slide. It is necessary on the cover slide. On the cover slide, it must be the same as the post **Title**. |
+| **Title** | The text on the slide. It is necessary on the cover slide. The cover slide title should be the same as the post **Title**. If it is different, the editor shows a warning with a **Replace** button that copies the post **Title**. |
 | **Description** | More text on the slide. If rich text for web stories is on for your workspace, this field has basic formatting tools. |
 | **CTA Text** | The label of the CTA button on the slide. |
 | **CTA Link** | The URL that the CTA button opens. The URL must start with `https`. |
@@ -60,7 +60,7 @@ The CTA shows on a slide only when it has both **CTA Text** and **CTA Link**.
 
 <Steps>
   <Step title="Open the editor">
-    Click **Create**, then click **Web Story**.
+    Click the **Quick Create** (+) icon in the top header, then click **Web Story**.
   </Step>
   <Step title="Enter the post title">
     Enter the **Title** and the **English Title ( Permalink )**.
@@ -78,11 +78,11 @@ The CTA shows on a slide only when it has both **CTA Text** and **CTA Link**.
     Enter the **Meta Description**. Set the **Primary Category**, **Tags**, and **Credits**.
   </Step>
   <Step title="Preview and publish">
-    Click **Preview** to see the story. Then click **Publish**.
+    Click **Preview** to see the story. Then click **Publish**. If your role can send content for approval but can't publish, click **Send For Approval** instead.
   </Step>
 </Steps>
 
-**Preview** is available after the story is saved for the first time. When the story is already live, the **Publish** button changes to **Update**. When you set a schedule date, it changes to **Scheduled Publish**.
+**Preview** is available after the story is saved for the first time. When the story is already live, the **Publish** button changes to **Update**. When you set a schedule date, it changes to **Scheduled Publish**. For review stages and approvals, see [Content Workflows](/dxp/documentation/content-workflows/overview) and [Review and move content](/dxp/documentation/content-workflows/review-and-move-content).
 
 {/* SCREENSHOT: web-stories-insert-media.png | /v2/posts/web-story/create → click the upload tile in the slide strip → select 3 images | show: the Media Library with 3 items selected and the Insert Media button */}
 
@@ -111,7 +111,7 @@ A new story uses the default template of your workspace.
 
 The editor checks the slide media and the story. These checks are warnings. They don't stop you from publishing.
 
-When the selected slide has media that is not the recommended size, the editor shows one of these messages:
+When the selected slide is an image that is not the recommended size, the editor shows one of these messages. The editor doesn't check video slides this way.
 
 | Message | What to do |
 |---|---|
@@ -124,12 +124,14 @@ The warnings panel also lists web story checks:
 |---|---|
 | Web story should contain at least 8 slides. | Add slides until the story has 8 or more. |
 | Cover Slide Title should be same as Post title | Make the cover slide **Title** the same as the post **Title**. Click **Replace** under the cover slide **Title** to copy it. |
-| Missing Title Slides | Add a **Title** to each slide in the list. |
+| Missing Title Slides | Add a **Title** to each slide in the list. On the second template in **Select template**, a **Title** or a **Description** is enough. |
 | Missing Alt-text Slides | Add alt text to the media of each slide in the list, in the Media Library. |
-| Slides should be 9:16 ratio | Replace the media of each slide in the list with 9:16 media. |
+| Slides should be 9:16 ratio | Replace the media of each slide in the list with 9:16 media. On the second template in **Select template**, this warning means that the image is less than 1200 px wide. |
 | Video size should be less than 4 Mb | Replace each video in the list with a smaller file. |
+| Landscape thumbnail Alt text should not be empty | Add alt text to the landscape thumbnail in the Media Library. |
+| Landscape thumbnail width should be greater than 1200px. | Use a landscape thumbnail that is more than 1200 px wide. |
 
-If your workspace uses [Content Scoring](/dxp/documentation/concepts-features/content-scoring), the right column shows your content rules instead.
+If your workspace uses [Content Scoring](/dxp/documentation/concepts-features/content-scoring), the right column shows your content rules instead. A content rule that is set to block publishing disables **Publish** until you fix the problem.
 
 ## How web stories show on your website
 
