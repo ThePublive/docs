@@ -14,7 +14,7 @@ Posts are the primary content entity in Publive. They support multiple content t
 | `english_title` | string | No | Yes | English headline (for slug generation) |
 | `slug` | string | No | — | URL-friendly identifier (auto-generated) |
 | `type` | string | No | Yes | `Article`, `Video`, `Web Story`, `Gallery`, `LiveBlog`, `CustomPage`, `BlankPage` |
-| `status` | string | Yes | Yes | `Draft`, `Published`, `Scheduled`, `Approval Pending` |
+| `status` | string | Yes | Yes | `Draft`, `Published`, `Scheduled`, `Approval Pending`. In a request, you can also send `Update`. Refer to [Status values](#status-values) |
 | `primary_category` | integer | No | Yes | Category ID (mandatory for publishing) |
 | `contributors` | string | Yes | Yes | Comma-separated author IDs (e.g., `"12,15,27"`) |
 | `content` | string (HTML) | Yes | No | Post body content |
@@ -32,6 +32,48 @@ Posts are the primary content entity in Publive. They support multiple content t
 | `word_count` | integer | No | — | Auto-calculated word count |
 | `seo_score` | integer | No | — | SEO score |
 | `source` | string | No | — | Content origin (e.g., `HeadlessCMS`) |
+
+## Status values
+
+Use the `status` field to set the publishing state of a post.
+
+| Value | What it does |
+| ----- | ------------ |
+| `Draft` | Saves the post as a draft. |
+| `Published` | Publishes the post. The publish date changes to the current time, also for a post that is already published. To set a different date, send `custom_published_at`. |
+| `Scheduled` | Schedules the post to publish at the time in `scheduled_at`. |
+| `Approval Pending` | Marks the post as waiting for approval. |
+| `Update` | Request value only. Applies your changes to an already published post and keeps its original publish date. |
+
+### Update a published post without republishing
+
+To change a published post (for example, to fix a typo or edit tags), send `"status": "Update"` in the [Update Post](/dxp/api-reference/content-management/posts/update-post) request.
+
+When the post is already published:
+
+- The post stays `Published`.
+- Your changes go live.
+- The original publish date does not change.
+
+The response and later reads show the status as `Published`. The API does not store `Update` as a status.
+
+```bash
+curl -X PATCH "https://cms.thepublive.com/publisher/<PUBLISHER_ID>/post/<POST_ID>/" \
+  -H "Authorization: Basic <BASE64_AUTH_TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": "Update",
+    "content": "<p>The corrected article body.</p>"
+  }'
+```
+
+<Note>
+If the post was never published, `Update` acts as `Published`. The API publishes the post and sets the publish date to the current time. The same occurs when you send `Update` to create a post.
+</Note>
+
+<Tip>
+To change the publish date in the same request, also send `custom_published_at`. The API then uses that date as the publish date.
+</Tip>
 
 ## Endpoints
 
