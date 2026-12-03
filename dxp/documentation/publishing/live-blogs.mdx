@@ -25,7 +25,7 @@ flowchart LR
   B --> C[Live]
   C -->|Add updates| C
   C -->|Mark as complete| D[Complete]
-  D -->|Publish a new update| C
+  D -->|Publish an update or the main blog| C
 ```
 
 - The main blog uses the same fields as an article, for example the title, the content, and the categories.
@@ -128,6 +128,10 @@ Each row has these actions:
 
 When the event ends, click **Mark as complete** on the live blog row in the **Live Running Posts** table.
 
+<Warning>
+A complete live blog becomes live again when you publish a new update, edit an update, or update the main blog. Do these actions only if you want to start the live coverage again.
+</Warning>
+
 When you mark a live blog as complete:
 
 - Its status changes from live to complete. Publive DXP records the date and time of completion.
@@ -135,7 +139,13 @@ When you mark a live blog as complete:
 - The post stays published. Readers can still open it and read all updates.
 - On a website that Publive DXP renders, the **LIVE** label no longer shows on the post. The `LiveBlogPosting` structured data gets a coverage end time.
 
-To make a complete live blog live again, publish a new update. The status changes back to live, and Publive DXP clears the completion time.
+To make a complete live blog live again, do one of these actions:
+
+- Publish a new update (**Publish New Update**).
+- Edit an update (**Publish Edited Update**).
+- Publish a change to the main blog (**Update**).
+
+The status changes back to live, and Publive DXP clears the completion time.
 
 ## For developers
 
