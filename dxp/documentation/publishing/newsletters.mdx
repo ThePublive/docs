@@ -7,7 +7,7 @@ description: "Send your posts to subscribers by email, manage newsletter groups 
 
 ## Availability
 
-All plans include newsletters. Your plan sets a monthly limit on email sends and a limit on newsletter groups. To check your limits, contact [support@thepublive.com](mailto:support@thepublive.com).
+All plans include newsletters. Your workspace can have a monthly limit on email sends. To check the send limit for your workspace, contact [support@thepublive.com](mailto:support@thepublive.com).
 
 ## How newsletters work
 
@@ -76,7 +76,7 @@ You can send one post or many posts in one email.
 <Steps>
   <Step title="Open the send dialog">
     In the published posts list, find the post:
-    - For an **Article** or **Video** post, open the row actions and click **Send NewsLetter**.
+    - For an **Article** or **Video** post, open the row actions and click **Send NewsLetter**. The product spells this label with a capital L.
     - For a **Newsletter** post, click the **Send Newsletter** icon in the row.
 
     The **Send Newsletter** dialog opens.
@@ -94,7 +94,7 @@ You can send one post or many posts in one email.
     Click **Send Test Email** to send the email to up to 10 addresses. A test email cannot be scheduled.
   </Step>
   <Step title="Send or schedule">
-    Click **Send Newsletter** to send now. To send later, click **Schedule**, pick a date and time, and click **Save**.
+    Click **Send Newsletter** to send now. To send later, click **Schedule**. In the pop-up, pick a date and time, and click **Ok**. Then click **Save**.
   </Step>
 </Steps>
 
@@ -118,7 +118,7 @@ The email subject is the post title.
     Use one of the three recipient options. See [Recipient options](#recipient-options).
   </Step>
   <Step title="Send or schedule">
-    Click **Send** to send now. To send later, click **Schedule** and pick a date and time.
+    Click **Send** to send now. To send later, click **Schedule**. In the pop-up, pick a date and time, and click **Ok**. Then click **Send**.
   </Step>
 </Steps>
 
@@ -128,13 +128,13 @@ The **Message** can have a maximum of 1,200 characters.
 
 ### Recipient options
 
-Choose one option for each send. When you use one option, the other two options become unavailable.
+Both send dialogs have three recipient options under **Choose Recipients**. Choose one option for each send. When you use one option, the other two options become unavailable.
 
-| Option | Who gets the email |
-|---|---|
-| **All Subscribers** | All readers in your subscriber list |
-| **Select Recipient List** | The newsletter groups or segments that you select. Newsletter groups are readers who subscribed on your website. Segments are audiences that you define. |
-| **Specify Emails (Comma Separated)** | The addresses that you type. Only addresses that are in your subscriber list get the email. To send to any address, use **Send Test Email**. |
+| Option | Label in the one-post dialog | Label in the many-post dialog | Who gets the email |
+|---|---|---|---|
+| All subscribers | **All Subscribers** | **All Subscribers** | All readers in your subscriber list |
+| Groups or segments | **Select Recipient List** | **Select Segment** | The newsletter groups or segments that you select. Newsletter groups are readers who subscribed on your website. Segments are audiences that you define. |
+| Specific addresses | A text box with the placeholder "Specify Emails (Comma Separated)" | **Specific Email** | The addresses that you type, separated by commas. Only addresses that are in your subscriber list get the email. To send to any address, use **Send Test Email**. |
 
 ### Rules for sending
 
@@ -195,10 +195,13 @@ If your role can manage newsletters, the **Newsletter Analytics** tab shows the 
 | Orange | 75% to 89% |
 | Red | 90% or more |
 
+The colours, the percentage, and the alerts apply only when your workspace has a send limit:
+
 - When usage is 50% or more, the bar also shows in the send dialog.
 - Publive sends an email alert to the **Owner** and **Admin** members of your workspace at 50%, 75%, 90%, and 100% of the limit.
 - Sending does not stop at 100%. To change your limit, contact [support@thepublive.com](mailto:support@thepublive.com).
-- If no limit is set for your workspace, the bar shows "Usage limit not configured."
+
+If your workspace has no send limit, the tab shows only the number of sends this month. It shows no percentage, and Publive sends no alert emails. If usage tracking is not set up for your workspace, the bar shows "Usage limit not configured."
 
 ## Newsletter Groups
 
@@ -233,7 +236,7 @@ The **Newsletter Groups** tab shows the number of readers in your workspace, and
 | **Name** | Required. Maximum 60 characters. |
 | **Description (Optional)** | Maximum 150 characters |
 
-To change a group, click **Edit group**. To delete a group, click **Delete group** and then **Delete**. Only roles that can manage newsletters can delete a group.
+To change a group, click the edit (pencil) icon in its row. To delete a group, click the delete (trash) icon and then click **Delete**. Only roles that can manage newsletters can delete a group.
 
 {/* SCREENSHOT: newsletters-group-create.png | /v2/configurations/newsletter → Newsletter Groups → Create Newsletter Group | show: the Create Newsletter Group dialog with Logo, Name, and Description (Optional) */}
 
@@ -311,9 +314,9 @@ Some placeholders are conditional blocks, for example `{{#if post_banner}} ... {
 
 Newsletters go out from your workspace's sender email. Before you can send, you must prove that you own the domain of that email. To do this, add DNS records at your domain provider.
 
-To see the setup, go to **Configurations** > **Integrations**. Under **Distribution**, find **Newsletter** and click **Manage**.
+To see the setup, go to **Configurations** > **Integrations**. Under **Distribution**, find **Newsletter** and click **Manage**. Before the first setup, this button shows **Setup**.
 
-- **Email Configuration** shows the **Sender email**. To set or change the sender email, contact [support@thepublive.com](mailto:support@thepublive.com).
+- **Email Configuration** shows the **Sender email**. To set or change the sender email, contact [support@thepublive.com](mailto:support@thepublive.com). The sender email must use a business domain. Personal domains such as gmail.com, yahoo.com, hotmail.com, and outlook.com are not accepted.
 - **Domain Verification** lists the DNS records to add.
 
 {/* SCREENSHOT: newsletters-sender-setup.png | /v2/configurations/integrations/newsletter-setup → open the page | show: Email Configuration with Sender email, the verification alert, and the Domain Verification table */}
@@ -324,8 +327,8 @@ To see the setup, go to **Configurations** > **Integrations**. Under **Distribut
 |---|---|
 | **DNS Entry** | The record purpose group: TXT, SPF, DMARC, or DKIM |
 | **Record Type** | The DNS record type: TXT, MX, or CNAME |
-| **Host/Name** | The host name of the record. Click **Copy to clipboard** to copy it. |
-| **Value/Content** | The value of the record. Click **Copy to clipboard** to copy it. |
+| **Host/Name** | The host name of the record. To copy it, click the copy icon next to it. |
+| **Value/Content** | The value of the record. To copy it, click the copy icon next to it. |
 | **Purpose** | What the record is for, for example **Domain Ownership Verification** or **SPF Authentication** |
 | **Status** | **Pending** or **Verified** |
 
@@ -333,7 +336,7 @@ The table has these records:
 
 | DNS Entry | Record type | Host | Required to send |
 |---|---|---|---|
-| TXT | TXT | Your domain | Proves that you own the domain |
+| TXT | TXT | The verification token that the table shows. The value is the same token. | No. This record proves that you own the domain. |
 | SPF | TXT and MX | `mail.<YOUR_DOMAIN>` | No, but recommended for deliverability |
 | DMARC | TXT | `_dmarc.<YOUR_DOMAIN>` | No, but recommended for deliverability |
 | DKIM | CNAME (more than one) | `<TOKEN>._domainkey.<YOUR_DOMAIN>` | Yes |
@@ -342,7 +345,7 @@ The table has these records:
 
 <Steps>
   <Step title="Copy each record">
-    For each row, copy the **Host/Name** and the **Value/Content**.
+    For each row, click the copy icon next to the **Host/Name** and next to the **Value/Content**. The tooltip on the icon is "Copy to clipboard".
   </Step>
   <Step title="Add the records at your domain provider">
     In your DNS settings, add each record with the given **Record Type**.
