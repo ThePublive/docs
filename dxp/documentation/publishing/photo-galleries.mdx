@@ -1,0 +1,112 @@
+---
+title: "Photo galleries"
+description: "Create a gallery post from a set of images, give each slide a caption, title, and description, and set the slide order."
+---
+
+import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
+
+A **Photo Gallery** is a post type that is made of a set of images. Each image is a slide. Each slide has its own caption, title, and description.
+
+A gallery has the same post fields as an article, for example **Title**, **Summary**, categories, and **Tags**. The body is different. A gallery has no text editor for the body. You build the gallery one slide at a time.
+
+## Availability
+
+<CustomEnterprise />
+
+## Before you begin
+
+- You need write access to the **Gallery** content type. If you cannot open the gallery editor, ask a workspace admin to check your role. See [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies).
+- The images that you want to use can be in the [Media Library](/dxp/documentation/concepts-features/media-library) already, or you can upload them while you add slides.
+
+## Create a gallery
+
+<Steps>
+  <Step title="Open the gallery editor">
+    Click the **Quick Create** (+) icon in the top header, then select **Photo Gallery**.
+  </Step>
+  <Step title="Fill in the post fields">
+    Enter the **Title**, **Summary**, and the other post fields. See [Post fields](#post-fields).
+  </Step>
+  <Step title="Add the first slides">
+    Click **Add Slide**. The Media Library opens and shows images only. Select one or more images, then click **Insert Media**. To add a new image, click **Upload Media** first. Each image that you select becomes one slide, in the order of your selection.
+  </Step>
+  <Step title="Complete each slide">
+    Add a caption, a **Title**, and a **Description** to each slide. All three are optional. See [Slide fields](#slide-fields).
+  </Step>
+  <Step title="Put the slides in order">
+    Move the slides until the order is correct. See [Reorder slides](#reorder-slides).
+  </Step>
+  <Step title="Preview and publish">
+    Click **Preview** to see the gallery on your site. Then click **Publish**.
+  </Step>
+</Steps>
+
+**Preview** becomes available after the gallery is saved for the first time. The editor saves your changes automatically.
+
+{/* SCREENSHOT: photo-galleries-empty-editor.png | /v2/posts/gallery/create → Quick Create (+) icon in the top header → Photo Gallery | show: post fields and the empty gallery area with the Add Slide button */}
+
+## Post fields
+
+A gallery uses the standard post fields. The fields that you see depend on how your workspace configures the **Gallery** content type.
+
+| Field | What it does |
+|---|---|
+| **Title** | The headline of the gallery. |
+| **English Title ( Permalink )** | The English title that the post URL is made from. Maximum 250 characters. You cannot change it after the gallery is first published. |
+| **Summary** | A short summary of the gallery. |
+| **Meta Description** | The description that search engines show. |
+| **Featured Image** | The main image of the gallery. Listing pages use it as the thumbnail. |
+| **Hide Featured Image** | Hides the featured image on the gallery page. Listing pages continue to use it as the thumbnail. |
+| **Banner Description** | The caption of the featured image. Optional. |
+| **Primary Category** | The main category of the gallery. |
+| **Additional Category (Optional)** | More categories for the gallery. |
+| **Tags** | The tags of the gallery. |
+| **Credits** | The members who get credit for the gallery. |
+| **Focus Keyphrase** | The keyphrase that the SEO checks use. Maximum 1,000 characters. |
+
+## Slide fields
+
+Each slide is a card with a number, the image, and the fields below.
+
+| Field | What it does |
+|---|---|
+| Image | The slide image. Point to the image and click **Replace** to select a different image from the Media Library. Click **Preview** to see the image at full size. |
+| Caption | A short caption for the image. Optional. When you add an image, the caption fills in from the image's caption in the Media Library. You can change it on the slide. When you click **Replace**, the caption of the new image replaces the slide caption. A caption that you typed is lost. |
+| **Title** | The heading of the slide. Optional. |
+| **Description** | The text of the slide. Optional. The description uses a light rich-text editor, so you can apply basic text formatting. |
+
+The slide has no alt text field. Sites that Publive hosts get the alt text from the image in the Media Library when they show the gallery. If the image has no alt text, they use the slide title. If the slide has no title, they use the gallery title. To change the alt text on a hosted site, edit the image in the Media Library.
+
+The Content Delivery API returns a copy of the alt text that the slide saved when you added the image. To update that copy, replace the image on the slide. Replace also refills the caption.
+
+{/* SCREENSHOT: photo-galleries-slide-card.png | /v2/posts/gallery/<ID> → open a gallery with 3 or more slides | show: one slide card with its number, Move Up, Move Down and Remove controls, image, caption, Title and Description */}
+
+## Add more slides
+
+Below the last slide, click **Add Slide**. Select the images, then click **Insert Media**. The editor adds the new slides at the end of the gallery.
+
+## Reorder slides
+
+You can change the slide order in two ways:
+
+- **Drag a thumbnail.** The thumbnail strip next to the slides shows each slide's number and image. Drag a thumbnail by its handle to a new position.
+- **Move one position at a time.** On a slide, click **Move Up** or **Move Down**.
+
+To go to a slide, click its thumbnail in the strip. The editor scrolls to that slide.
+
+{/* SCREENSHOT: photo-galleries-reorder.png | /v2/posts/gallery/<ID> → open a gallery with 5 or more slides → drag a thumbnail | show: thumbnail strip with drag handles and slide numbers */}
+
+## Remove a slide
+
+On the slide, click **Remove**. The editor removes the slide and renumbers the slides after it.
+
+## How a gallery appears
+
+- **Sites that Publive hosts:** the gallery page shows the slides in your order. Each slide shows its image, the caption, the slide number out of the total (for example, 3/12), the slide title, and the description.
+- **Content Delivery API:** a gallery post has the type `Gallery`. Its content holds the slides in your order. Each slide includes the image URL, caption, title, description, and alt text. See [Post details](/dxp/api-reference/content-delivery/post-details).
+
+## Related
+
+- [Media Library](/dxp/documentation/concepts-features/media-library)
+- [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies)
+- [Content Management API: Posts](/dxp/api-reference/content-management/posts)
