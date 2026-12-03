@@ -1,0 +1,119 @@
+---
+title: "Featured posts"
+description: "Choose the published posts that your site shows first, and set the order they appear in."
+---
+
+import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
+
+**Featured Posts** is an ordered list of the published posts that your workspace shows first. On a Publive-hosted site, these posts show in the first fold of the homepage. Editors use the list to select the top stories and set their order.
+
+## Availability
+
+<CustomEnterprise />
+
+## Before you begin
+
+- To set a post as featured, you need permission to publish posts.
+- To reorder or remove featured posts, you need permission to manage featured posts. Members with view permission only see a read-only list.
+- Members with the **Content Writer** or **Contributor** role cannot change featured posts.
+
+## How featured posts work
+
+```mermaid
+flowchart LR
+  A[Published post with a featured image] -->|Set as Featured| B[Added to the end of the list]
+  B --> C[Reorder or remove on Featured Posts]
+  C -->|Save| D[Site shows the posts in this order]
+```
+
+- Only published posts can be featured.
+- A post must have a featured image. Custom content entries cannot be featured.
+- The list holds a maximum of **20** posts.
+- A new featured post goes to the end of the list. Change its position on the **Featured Posts** page.
+- If you delete a post, it is removed from the list.
+
+## The Featured Posts page
+
+To open it, go to **Content Creation** > **Featured Posts** in the sidebar. The page title is **Featured**. Hover over the information icon next to the title to see where the posts appear.
+
+{/* SCREENSHOT: featured-posts-list.png | /v2/posts/featured → open from the sidebar | show: the Featured header with the info icon, three or more numbered rows with drag handles, and the Save button */}
+
+Each row shows one featured post. The number before the title is the post's position in the list.
+
+| Column | What it shows |
+|---|---|
+| **Title** | The position number and the post title. If you can manage the list, a drag handle shows before the title. |
+| **Post Type** | The type of the post, for example an article. |
+| **Categories** | The categories of the post. |
+| **Published at** | The date and time when the post was last published. |
+| **Action** | **View** opens the live post in a new tab. If you can manage the list, a delete icon removes the post from the list. |
+
+## Set posts as featured
+
+<Steps>
+  <Step title="Open the published posts">
+    In the sidebar, click **Posts**. Open the list of published posts.
+  </Step>
+  <Step title="Select the posts">
+    Select the checkbox of each post that you want to feature. A bar shows the number of selected posts and the available actions.
+  </Step>
+  <Step title="Set them as featured">
+    Click **Set as Featured**. The posts go to the end of the featured list.
+  </Step>
+  <Step title="Confirm excluded posts (if shown)">
+    If a selected post has no featured image or is a custom content entry, the **Set as featured** dialog lists it. Click **Proceed without them** to feature the other posts. Click **Cancel** to stop.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: featured-posts-set-as-featured.png | /v2/posts/published → select two published posts | show: the selection bar with the Set as Featured button */}
+
+{/* SCREENSHOT: featured-posts-excluded-dialog.png | /v2/posts/published → select a post with no featured image → Set as Featured | show: the Set as featured dialog with the excluded post and the Proceed without them button */}
+
+In the published posts list, a star icon shows next to the title of each featured post.
+
+The list holds a maximum of 20 posts. If your selection has more posts than the free positions, only some of them are added, up to the limit. Check the list after you add many posts. If the list is already full, the dashboard shows the error **Maximum number of featured posts is 20**. Remove a post from the list first, then try again.
+
+A post that is already in the list is not added again.
+
+## Reorder featured posts
+
+<Steps>
+  <Step title="Open Featured Posts">
+    Go to **Content Creation** > **Featured Posts**.
+  </Step>
+  <Step title="Drag the posts">
+    Drag a row by its handle to a new position. Do this for each post that you want to move.
+  </Step>
+  <Step title="Save">
+    Click **Save**. Your site uses the new order.
+  </Step>
+</Steps>
+
+<Warning>
+Your changes are not saved until you click **Save**. If you leave the page before you save, the dashboard asks you to confirm. If you confirm, your changes are lost.
+</Warning>
+
+## Remove a post from the list
+
+<Steps>
+  <Step title="Remove the row">
+    On **Featured Posts**, click the delete icon in the **Action** column of the post. The row is removed from the list on the page.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The post is no longer featured. The post itself stays published.
+  </Step>
+</Steps>
+
+To clear the list, remove all the rows and click **Save**.
+
+## Where featured posts appear
+
+- **Homepage**: On a Publive-hosted site, the featured posts show in the first fold of the homepage, in the order of the list. A featured post with no featured image is not shown. If the list is empty, the site shows the latest posts there instead.
+- **RSS feed**: A Publive-hosted site has a feed of the featured posts at `https://<YOUR_DOMAIN>/rss/featured`.
+- **Content Delivery API**: The featured posts endpoint is deprecated. See [Featured Posts (deprecated)](/dxp/api-reference/deprecated/featured-posts) and its migration notes.
+
+## Related
+
+- [Media Library](/dxp/documentation/concepts-features/media-library)
+- [Audit logs](/dxp/documentation/concepts-features/audit-logs)
+- [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies)
