@@ -49,7 +49,8 @@
                 "pages": [
                   "dxp/documentation/concepts-features/custom-entities",
                   "dxp/documentation/concepts-features/forms",
-                  "dxp/documentation/concepts-features/media-library"
+                  "dxp/documentation/concepts-features/media-library",
+                  "dxp/documentation/concepts-features/tags"
                 ]
               },
               {
