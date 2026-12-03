@@ -1,0 +1,372 @@
+---
+title: "Newsletters"
+description: "Send your posts to subscribers by email, manage newsletter groups and templates, and track how each campaign performs."
+---
+
+**Newsletters** let you send your published posts to readers by email. You can send one post or a set of posts, send now or at a scheduled time, and see delivery, open, bounce, and click data for each campaign. You also use it to manage newsletter groups, email templates, and the sender domain.
+
+## Availability
+
+All plans include newsletters. Your plan sets a monthly limit on email sends and a limit on newsletter groups. To check your limits, contact [support@thepublive.com](mailto:support@thepublive.com).
+
+## How newsletters work
+
+A newsletter is a send of one or more published posts to a list of recipients. Each send is a **campaign**.
+
+```mermaid
+flowchart LR
+    A[Sender email and domain verified] --> B[Publish a post]
+    B --> C[Send Newsletter]
+    C --> D{Send now or schedule?}
+    D -->|Send now| E[Sent Campaigns]
+    D -->|Schedule| F[Scheduled Campaigns]
+    F -->|At the scheduled time| E
+    E --> G[Newsletter Analytics]
+```
+
+- You can send **Article**, **Video**, and **Newsletter** posts. Other post types cannot go in a newsletter.
+- A post must be published before you can send it.
+- When you publish a post, no email goes out. To send a post, use **Send Newsletter**. See [Send a newsletter](#send-a-newsletter).
+
+## Before you begin
+
+- Your workspace must have a sender email. The newsletter pages show in the dashboard only after the sender email is set. See [Sender email and domain verification](#sender-email-and-domain-verification).
+- The DKIM records for the sender domain must show **Verified**. Until then, you cannot send.
+- Your role must allow you to manage newsletters. Other roles can see the newsletter pages but cannot send. For roles, see [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies).
+
+## Where to find it
+
+| Area | Where | Use it to |
+|---|---|---|
+| Newsletter module | Sidebar: **Content distribution** > **Newsletter**. Or **Configurations** > **Newsletter**. | See analytics, manage groups and templates |
+| Newsletter post | The **Create** menu > **Content Types** > **Newsletter** | Write a post that exists only to go out by email |
+| Sender setup | **Configurations** > **Integrations** > **Newsletter** > **Manage** | See the sender email and the DNS records for the domain |
+
+The newsletter module has three tabs: **Newsletter Analytics**, **Newsletter Groups**, and **Newsletter Custom Template**. You see the **Newsletter Custom Template** tab only if your role can view newsletter templates.
+
+{/* SCREENSHOT: newsletters-module-tabs.png | /v2/configurations/newsletter → open the page | show: the three tabs, the View Reader Details button, and the usage bar */}
+
+## Write a newsletter post
+
+A **Newsletter** post is a post type for content that you write only for email, such as a weekly digest. You write it in the post editor, the same as an article.
+
+<Steps>
+  <Step title="Create the post">
+    Open the **Create** menu. Under **Content Types**, click **Newsletter**.
+  </Step>
+  <Step title="Write the content">
+    Add the title and the body. To see the post before you publish it, click **Preview**.
+  </Step>
+  <Step title="Publish the post">
+    Click **Publish**. The post goes to your published posts. Publishing does not send an email.
+  </Step>
+  <Step title="Send the post">
+    In the published posts list, find the post and click the **Send Newsletter** icon. Then follow [Send a newsletter](#send-a-newsletter).
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: newsletters-post-editor.png | /v2/posts/news-letter/create → open the create menu → Newsletter | show: the newsletter post editor with title, body, Preview and Publish */}
+
+## Send a newsletter
+
+You can send one post or many posts in one email.
+
+### Send one post
+
+<Steps>
+  <Step title="Open the send dialog">
+    In the published posts list, find the post:
+    - For an **Article** or **Video** post, open the row actions and click **Send NewsLetter**.
+    - For a **Newsletter** post, click the **Send Newsletter** icon in the row.
+
+    The **Send Newsletter** dialog opens.
+  </Step>
+  <Step title="Choose the template">
+    In **Newsletter Template**, select a template. The default template is selected for you. See [Templates](#templates).
+  </Step>
+  <Step title="Choose teaser or full post">
+    Turn on **Send as Teaser** to send a teaser version of the post. Keep it off to send the full post.
+  </Step>
+  <Step title="Choose the recipients">
+    Use one of the three recipient options. See [Recipient options](#recipient-options).
+  </Step>
+  <Step title="Test the email">
+    Click **Send Test Email** to send the email to up to 10 addresses. A test email cannot be scheduled.
+  </Step>
+  <Step title="Send or schedule">
+    Click **Send Newsletter** to send now. To send later, click **Schedule**, pick a date and time, and click **Save**.
+  </Step>
+</Steps>
+
+The email subject is the post title.
+
+{/* SCREENSHOT: newsletters-send-single.png | /v2/posts/published → row actions → Send NewsLetter | show: the Send Newsletter dialog with Newsletter Template, Send as Teaser, the three recipient options, Send Test Email, Schedule, and Send Newsletter */}
+
+### Send many posts in one email
+
+<Steps>
+  <Step title="Select the posts">
+    In the published posts list, select two or more **Article**, **Video**, or **Newsletter** posts. You can select up to 20 posts.
+  </Step>
+  <Step title="Open the distribution dialog">
+    Click **Distribute Post**. In **Distribute Your Content**, choose **Send Newsletter**.
+  </Step>
+  <Step title="Enter the newsletter details">
+    Enter a **Subject**. This field is required. You can also add a **Message**. Select a template in **Select Template**. To add more posts, click **Add More Posts**. Click **Next**.
+  </Step>
+  <Step title="Choose the recipients">
+    Use one of the three recipient options. See [Recipient options](#recipient-options).
+  </Step>
+  <Step title="Send or schedule">
+    Click **Send** to send now. To send later, click **Schedule** and pick a date and time.
+  </Step>
+</Steps>
+
+The **Message** can have a maximum of 1,200 characters.
+
+{/* SCREENSHOT: newsletters-send-multi.png | /v2/posts/published → select 3 posts → Distribute Post → Send Newsletter | show: the multi-post Send Newsletter dialog with Subject, Message, Select Template, and the selected posts */}
+
+### Recipient options
+
+Choose one option for each send. When you use one option, the other two options become unavailable.
+
+| Option | Who gets the email |
+|---|---|
+| **All Subscribers** | All readers in your subscriber list |
+| **Select Recipient List** | The newsletter groups or segments that you select. Newsletter groups are readers who subscribed on your website. Segments are audiences that you define. |
+| **Specify Emails (Comma Separated)** | The addresses that you type. Only addresses that are in your subscriber list get the email. To send to any address, use **Send Test Email**. |
+
+### Rules for sending
+
+- You cannot schedule a send for a time in the past.
+- You cannot start the same send again while it is still in progress.
+- If none of the recipients is in your subscriber list, the send fails with the message "Subscribers don't exist".
+
+## Newsletter Analytics
+
+The **Newsletter Analytics** tab shows how your campaigns performed.
+
+- By default, the tab shows data for the last 7 days. Use the date picker to choose a different range of up to 30 days. Presets are **Last 7 Days**, **Last 14 Days**, and **Last 30 Days**.
+- Use the **All Campaigns** selector to see the data for one campaign. You can also click a campaign name in the table.
+- **View Reader Details** opens your readers list. This list shows all readers, also readers who are not in a newsletter group.
+
+### Metrics
+
+| Card | What it shows |
+|---|---|
+| **Total Sent** | The number of emails sent to subscribers |
+| **Delivered** | The percentage and number of emails that arrived |
+| **Open Rate** | The percentage and number of emails that subscribers opened |
+| **Permanent Bounce** | The percentage and number of emails that did not arrive because the address is not valid |
+| **Transient Bounce** | The percentage and number of emails that the subscriber's mail server did not accept |
+| **Clicked Rate** | The percentage and number of emails in which subscribers clicked a link |
+
+If the permanent bounce rate is more than 2.5%, the tab shows a warning. The **Permanent Bounce** card then shows **Download Data**. Use it to download the list of bounced addresses.
+
+{/* SCREENSHOT: newsletters-analytics.png | /v2/configurations/newsletter → Newsletter Analytics | show: the date range, the All Campaigns selector, and the six metric cards */}
+
+### Campaign History
+
+**Campaign History** lists your past and scheduled sends in two tabs.
+
+| Tab | Columns | Actions |
+|---|---|---|
+| **Sent Campaigns** | **Campaign Name**, **Sent by**, **Campaign Type**, **Recipients**, **Sent Date** | View the newsletter |
+| **Scheduled Campaigns** | **Campaign Name**, **Scheduled by**, **Campaign Type**, **Recipients**, **Scheduled Date** | View, change the scheduled time, or cancel |
+
+An icon next to a sent campaign name shows its status:
+
+| Status | Meaning |
+|---|---|
+| Sending in progress. | The send has started and is not complete. |
+| Sending failed. Please try again later. | No email went out. |
+| Partially sent. | Some recipients did not get the email. The tooltip shows how many. |
+
+To cancel a scheduled campaign, click the cancel icon and then click **Cancel** in the **Cancel Campaign** dialog. You cannot undo this.
+
+### Usage bar
+
+If your role can manage newsletters, the **Newsletter Analytics** tab shows the **Newsletter sends this month** bar. The bar shows the sends used this month against your monthly limit. The count resets on the first day of each month (UTC).
+
+| Bar colour | Usage |
+|---|---|
+| Green | Less than 50% |
+| Amber | 50% to 74% |
+| Orange | 75% to 89% |
+| Red | 90% or more |
+
+- When usage is 50% or more, the bar also shows in the send dialog.
+- Publive sends an email alert to the **Owner** and **Admin** members of your workspace at 50%, 75%, 90%, and 100% of the limit.
+- Sending does not stop at 100%. To change your limit, contact [support@thepublive.com](mailto:support@thepublive.com).
+- If no limit is set for your workspace, the bar shows "Usage limit not configured."
+
+## Newsletter Groups
+
+A newsletter group is a list of readers who subscribed to one topic, for example "Daily briefing". Readers choose groups when they subscribe on your website. You can send to one or more groups with **Select Recipient List**.
+
+The **Newsletter Groups** tab shows the number of readers in your workspace, and how many of them subscribed to at least one group.
+
+| Column | What it shows |
+|---|---|
+| **Newsletter Group Name** | The group name |
+| **Active subscribers** | The number of active subscribers in the group |
+| **Total Campaigns** | The number of campaigns sent to the group |
+| **Date Of Creation** | The date the group was made |
+
+### Create a newsletter group
+
+<Steps>
+  <Step title="Open the dialog">
+    Click **Create Newsletter Group**. If you have no groups yet, click **Create**.
+  </Step>
+  <Step title="Fill in the fields">
+    Add a **Logo**, a **Name**, and an optional description.
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
+
+| Field | What it does |
+|---|---|
+| **Logo** | An image for the group |
+| **Name** | Required. Maximum 60 characters. |
+| **Description (Optional)** | Maximum 150 characters |
+
+To change a group, click **Edit group**. To delete a group, click **Delete group** and then **Delete**. Only roles that can manage newsletters can delete a group.
+
+{/* SCREENSHOT: newsletters-group-create.png | /v2/configurations/newsletter → Newsletter Groups → Create Newsletter Group | show: the Create Newsletter Group dialog with Logo, Name, and Description (Optional) */}
+
+### How readers subscribe
+
+- Your website has a subscribe page at `https://<YOUR_DOMAIN>/newsletter/subscribe`. You can also turn on **Show Newsletter** in the footer settings to show a subscribe form in the footer.
+- If you build your own frontend, use the [Newsletter API](/dxp/api-reference/content-management/newsletter/README) to subscribe and unsubscribe readers. To list your groups, use the [Newsletter Groups](/dxp/api-reference/content-delivery/newsletter-groups) Content Delivery API.
+
+## Templates
+
+A template sets the HTML layout of the email. There are two types, each on its own tab in **Newsletter Custom Template**:
+
+- **Single Story**: for a newsletter with one post.
+- **Multi Story**: for a newsletter with many posts.
+
+Each tab lists a **Default template** from Publive and your own templates. You cannot edit or turn off the Publive **Default template**.
+
+| Column | What it shows |
+|---|---|
+| **Template Name** | The template name. The default template shows a **Default** label. |
+| **Create By** | The member who last changed the template |
+| **Date Of Update** | The date of the last change |
+| **Status** | A switch to make the template active or inactive |
+| **Actions** | Preview, edit, delete, **Set as Default**, and **Copy Template** |
+
+The default template is selected for you in the send dialog. To make a template the default, click **Set as Default**, and then click **Confirm**.
+
+### Create a template
+
+<Steps>
+  <Step title="Choose the type">
+    Open the **Single Story** or **Multi Story** tab.
+  </Step>
+  <Step title="Open the editor">
+    Click **Create New Template**.
+  </Step>
+  <Step title="Name the template">
+    Enter a **Template Name**. Use only letters, numbers, hyphens (-), and underscores (_). The maximum is 60 characters.
+  </Step>
+  <Step title="Write the HTML">
+    In **HTML and inline css**, type or paste your HTML. Use inline CSS for styles. To add post or workspace data, select a value in **Insert Placeholder**.
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: newsletters-template-editor.png | /v2/configurations/newsletter → Newsletter Custom Template → Single Story → Create New Template | show: Template Name, the HTML and inline css editor, and the Insert Placeholder list */}
+
+### Placeholders
+
+Placeholders use double curly braces. When the email is sent, Publive replaces each placeholder with the real value. The **Insert Placeholder** list shows all placeholders for the template type. Some common ones are:
+
+| Placeholder | Value |
+|---|---|
+| `{{publisher_name}}` | Your workspace name |
+| `{{publisher_logo}}` | Your workspace logo |
+| `{{publisher_website_url}}` | Your website URL |
+| `{{email_subject}}` | The email subject |
+| `{{unsubscribe_link}}` | The link that a reader uses to unsubscribe |
+| `{{post_title}}` | The post title (**Single Story**) |
+| `{{post_summary}}` | The post summary (**Single Story**) |
+| `{{post_content}}` | The post body (**Single Story**) |
+| `{{post_link}}` | The post URL (**Single Story**) |
+| `{{message}}` | The message from the send dialog (**Multi Story**) |
+| `{{post_1.post_title}}` | The title of the first post (**Multi Story**). Use `post_2`, `post_3`, and so on for the next posts. |
+
+Some placeholders are conditional blocks, for example `{{#if post_banner}} ... {{/if}}`. The content in the block shows only when the value exists.
+
+<Tip>
+  Always include `{{unsubscribe_link}}` in your templates, so that readers can unsubscribe.
+</Tip>
+
+## Sender email and domain verification
+
+Newsletters go out from your workspace's sender email. Before you can send, you must prove that you own the domain of that email. To do this, add DNS records at your domain provider.
+
+To see the setup, go to **Configurations** > **Integrations**. Under **Distribution**, find **Newsletter** and click **Manage**.
+
+- **Email Configuration** shows the **Sender email**. To set or change the sender email, contact [support@thepublive.com](mailto:support@thepublive.com).
+- **Domain Verification** lists the DNS records to add.
+
+{/* SCREENSHOT: newsletters-sender-setup.png | /v2/configurations/integrations/newsletter-setup → open the page | show: Email Configuration with Sender email, the verification alert, and the Domain Verification table */}
+
+### Domain Verification records
+
+| Column | What it shows |
+|---|---|
+| **DNS Entry** | The record purpose group: TXT, SPF, DMARC, or DKIM |
+| **Record Type** | The DNS record type: TXT, MX, or CNAME |
+| **Host/Name** | The host name of the record. Click **Copy to clipboard** to copy it. |
+| **Value/Content** | The value of the record. Click **Copy to clipboard** to copy it. |
+| **Purpose** | What the record is for, for example **Domain Ownership Verification** or **SPF Authentication** |
+| **Status** | **Pending** or **Verified** |
+
+The table has these records:
+
+| DNS Entry | Record type | Host | Required to send |
+|---|---|---|---|
+| TXT | TXT | Your domain | Proves that you own the domain |
+| SPF | TXT and MX | `mail.<YOUR_DOMAIN>` | No, but recommended for deliverability |
+| DMARC | TXT | `_dmarc.<YOUR_DOMAIN>` | No, but recommended for deliverability |
+| DKIM | CNAME (more than one) | `<TOKEN>._domainkey.<YOUR_DOMAIN>` | Yes |
+
+### Verify your domain
+
+<Steps>
+  <Step title="Copy each record">
+    For each row, copy the **Host/Name** and the **Value/Content**.
+  </Step>
+  <Step title="Add the records at your domain provider">
+    In your DNS settings, add each record with the given **Record Type**.
+  </Step>
+  <Step title="Check the status">
+    Open the page again. Each time you open it, Publive checks the records that show **Pending**. A record changes to **Verified** when Publive finds it. DNS changes can take time to show.
+  </Step>
+</Steps>
+
+The page, the **Newsletter Analytics** tab, and the send dialog show an alert until the domain is verified:
+
+- An error alert shows when the DKIM records are not verified. You cannot send until they are.
+- A warning alert shows when DKIM is verified but SPF or DMARC is not. You can send, but more emails can go to spam.
+- A success alert shows when all records are verified.
+
+If your role can manage newsletters, the alert has a **Check Details** button that opens the setup page.
+
+<Note>
+  The records change only when the domain changes, for example from `example.com` to `news.example.com`. If you change only the part before the `@`, the records stay the same.
+</Note>
+
+## Related
+
+- [Newsletter API](/dxp/api-reference/content-management/newsletter/README): subscribe, unsubscribe, and verify readers from your own frontend
+- [Newsletter Groups API](/dxp/api-reference/content-delivery/newsletter-groups): list your newsletter groups
+- [Third-party integrations](/dxp/documentation/webhooks-integrations/third-party): sync newsletter group data with other email services
+- [Changelog](/dxp/changelog): recent newsletter changes
