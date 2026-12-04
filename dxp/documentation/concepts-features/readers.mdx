@@ -1,0 +1,243 @@
+---
+title: "Readers and segments"
+sidebarTitle: "Readers and segments"
+description: "View, add, import, and export the readers of your workspace, group them into segments, and set up the reader sign-in screen."
+---
+
+import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
+
+**Readers** lists the people who sign in to your site, subscribe to your newsletters, or you add yourself. Use it to find a reader, add readers one by one or from a CSV file, and export your reader data. Use **Segments** to put readers into named groups.
+
+## Availability
+
+<CustomEnterprise />
+
+The **Reader** page opens only when reader login or newsletter email is on for your workspace. If you cannot find it, contact [support@thepublive.com](mailto:support@thepublive.com).
+
+## Before you begin
+
+Your role controls what you can do on this page.
+
+| You want to | You need |
+|---|---|
+| Open the page and see readers and segments | Permission to view readers |
+| Add, edit, or delete readers and segments, or use **Download Data** | Permission to manage readers |
+| Import readers from a CSV file | Permission to manage readers and a separate bulk-actions permission for readers. Without it, **Upload a List** is unavailable. |
+| Open the **Configuration** tab | Permission to manage the reader configuration |
+
+If you can view readers but not manage them, the **Actions** column shows **Not Allowed**.
+
+## Open the page
+
+Go to **Configurations** > **Publive Modules** > **Reader**. The page has these tabs:
+
+| Tab | What it does |
+|---|---|
+| **Readers** | Lists every reader. You can search, filter, add, edit, delete, and export readers. |
+| **Segments** | Lists your segments. You can create, edit, and delete segments. |
+| **Configuration** | Sets up the reader sign-in screen. Only members with the permission to manage the reader configuration see this tab. |
+
+{/* SCREENSHOT: readers-list.png | /v2/configurations/readers → open the Readers tab | show: the Total Readers count, Download Data, the search box, the filter button, the table columns, and the Create button */}
+
+## Readers tab
+
+The top of the tab shows **Total Readers** and the **Download Data** button. The table shows 10 readers per page.
+
+| Column | What it shows |
+|---|---|
+| **Name** | The name of the reader. |
+| **Email** | The email address of the reader. |
+| **Source** | How the reader came to your workspace. See the source table below. Select a source tag to filter the list by that source. |
+| **Segments** | The segments the reader belongs to. |
+| **Last Activity** | The latest activity of the reader. Select it to open the **Time Line** drawer, which shows the activity history of the reader. |
+| **Created date** | The date the reader was created. |
+| **Actions** | Edit and delete buttons. |
+
+### Source values
+
+| Source | Meaning |
+|---|---|
+| **Newsletter Subscriber** | The reader subscribed to a newsletter. |
+| **Login** | The reader signed in to your site. |
+| **Admin Added** | A member added the reader as an individual reader. |
+| **List upload** | A member added the reader in a CSV import. |
+| **Paid** | The reader has a paid subscription. |
+
+### Search and filter readers
+
+- To search, type in **Search by name or email**.
+- To filter, open the filter drawer (**Apply Filter**). You can choose one or more values in **Source** and in **Segments**. The drawer shows how many filters are active.
+
+## Add readers
+
+<Steps>
+  <Step title="Open the Add Readers dialog">
+    On the **Readers** tab, click **Create**. The **Add Readers** dialog asks **How would you like to add Readers?**
+  </Step>
+  <Step title="Choose a method">
+    Select **Upload a List** (Import readers from a CSV file.) or **Add an Individual Reader** (Enter each reader Information Manually). Click **Next**.
+  </Step>
+  <Step title="Enter the reader details">
+    Follow the steps in [Add an individual reader](#add-an-individual-reader) or [Import readers from a CSV file](#import-readers-from-a-csv-file).
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: readers-add-dialog.png | /v2/configurations/readers → Readers tab → Create | show: the Add Readers dialog with both options, Upload a List and Add an Individual Reader */}
+
+### Add an individual reader
+
+Fill in these fields, and then click **Done**.
+
+| Field | What it does |
+|---|---|
+| **Email Address** | Required. Must be a valid email address. |
+| **Name** | Required. Must have at least 3 characters. |
+| **Select Segment** | Optional. Choose the segments for the reader. To make a new segment, click **Create New Segment**. |
+
+When the reader is added, the **Reader added** dialog opens. Click **Add Another Reader** to add the next reader. The change can take a few moments to show.
+
+An email address can exist only once in a workspace. If you add an email address that already exists, the dashboard shows the error **Email already exists**.
+
+### Import readers from a CSV file
+
+<Steps>
+  <Step title="Prepare the file">
+    Make a CSV file that follows the [file format](#csv-file-format). To see a sample, click **Download A Sample CSV File** in the dialog.
+  </Step>
+  <Step title="Upload the file">
+    In the **Upload Readers List** dialog, drop the file in the **Upload CSV File** area, or click the area to choose the file. Only `.csv` files are accepted.
+  </Step>
+  <Step title="Choose segments (optional)">
+    In **Select Segment**, choose the segments for the imported readers. If you choose none, the readers go to the default **Logged in readers** segment.
+  </Step>
+  <Step title="Start the import">
+    Click **Done**. The import runs in the background and can take some time. The page does not show a progress bar.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: readers-upload-csv.png | /v2/configurations/readers → Readers tab → Create → Upload a List → Next | show: Download A Sample CSV File link, the Upload CSV File area, and Select Segment */}
+
+#### CSV file format
+
+| Rule | Detail |
+|---|---|
+| Header row | The first row must contain the column names. Names are not case sensitive. |
+| `email` column | Required. |
+| `name` column | Optional. |
+| Other columns | Ignored. |
+| Empty email | The importer skips rows with an empty email. |
+| Email case | Publive DXP stores email addresses in lowercase. |
+| Existing readers | The importer does not create a duplicate for an email that already exists. It uses the existing reader. |
+
+Example:
+
+```csv
+email,name
+reader1@example.com,Sample Reader One
+reader2@example.com,Sample Reader Two
+```
+
+<Warning>
+If the file has no `email` column, the importer adds no readers. The dashboard does not show an error for this. Check the header row before you upload.
+</Warning>
+
+## Edit or delete a reader
+
+- To edit a reader, click the edit button in the **Actions** column. Change the details and save.
+- To delete a reader, click the delete button. The **Delete Readers** dialog warns that this removes the reader from all segments and newsletters, and that you cannot undo it.
+
+## Segments tab
+
+A segment is a named group of readers. You decide which readers are in a segment. You assign a reader to a segment when you add or edit the reader, or when you import a list. A segment has no rules that add readers to it automatically.
+
+Publive DXP also creates default segments, for example **Logged in readers** and **Newsletter subscribers**.
+
+The table shows these columns:
+
+| Column | What it shows |
+|---|---|
+| **Name** | The name of the segment. |
+| **Readers** | The number of readers in the segment. |
+| **Created By** | The member who last saved the segment. |
+| **Created At** | The date the segment was created. |
+| **Updated At** | The date the segment was last changed. |
+| **Actions** | Edit and delete buttons. |
+
+To search for a segment, use **Search by name or email**.
+
+{/* SCREENSHOT: readers-segments.png | /v2/configurations/readers → Segments tab | show: the segment table with all columns and the Create Segment button */}
+
+### Create or edit a segment
+
+<Steps>
+  <Step title="Open the dialog">
+    On the **Segments** tab, click **Create Segment**. To change a segment, click its edit button instead.
+  </Step>
+  <Step title="Enter the details">
+    Enter a **Segment Name**. This field is required. You can also enter a **Description**.
+  </Step>
+  <Step title="Save">
+    Click **Create Segment**. When you edit a segment, click **Update Segment**.
+  </Step>
+</Steps>
+
+You can also create a segment from the **Add Readers** dialog with **Create New Segment**.
+
+### Delete a segment
+
+Click the delete button in the **Actions** column, and then confirm in the **Delete this segment?** dialog. The segment is removed from your site. The readers in the segment are not deleted.
+
+## Configuration tab
+
+Use the **Configuration** tab to set up the sign-in and sign-up screen that readers see on your site. The tab has the title **Sign In Screen Customisation** and a live preview.
+
+| Field | What it does |
+|---|---|
+| **Select Social Network** | Select the sign-in methods to offer: **Google**, **Facebook**, and **Email**. |
+| **Customise Login Screen Consent message** | A rich-text message that shows on the sign-in screen, for example a link to your terms. |
+
+The preview, **Sign up / sign in Preview**, shows how the screen looks to readers, with the heading **Join** and the name of your workspace.
+
+<Steps>
+  <Step title="Change the settings">
+    Select the sign-in methods and edit the consent message.
+  </Step>
+  <Step title="Check the preview">
+    Click **Update Preview** to refresh the preview. This does not save your changes.
+  </Step>
+  <Step title="Save">
+    Click **Save** at the top of the page. The dashboard shows **Reader Configuration updated successfully!**
+  </Step>
+</Steps>
+
+If you cannot change the site settings, the fields and buttons are disabled.
+
+{/* SCREENSHOT: readers-configuration.png | /v2/configurations/readers → Configuration tab | show: the Select Social Network checkboxes, the consent message editor, and the Sign up / sign in Preview */}
+
+## Download reader data
+
+Click **Download Data** on the **Readers** tab. Publive DXP starts an export and shows the message: "Export started. This usually takes about 5 minutes, but can take up to 2 hours for larger datasets. We'll email you the file when it's ready."
+
+The email goes to the member who clicked the button. It has a link to a CSV file with these columns:
+
+| Column | What it contains |
+|---|---|
+| `name` | The name of the reader. |
+| `email` | The email address of the reader. |
+| `source` | How the reader came to your workspace. |
+| `segments` | The names of the segments of the reader, separated by commas. |
+| `user_date_joined` | The date the reader signed up on your site. |
+| `newsletter_date_joined` | The date the reader subscribed to a newsletter. |
+| `subscription_start_at` | The start date of the active paid subscription of the reader. |
+
+Dates use the time zone of your workspace. The export covers all readers, not only the readers that match your current search or filters. If your workspace has no readers, you receive no email.
+
+<Note>
+The export file contains personal data. Share it only with people who need it.
+</Note>
+
+## Related
+
+- [Forms](/dxp/documentation/concepts-features/forms)
+- [Audit logs](/dxp/documentation/concepts-features/audit-logs)
+- [Reader API overview](/dxp/api-reference/content-management/reader/README)
