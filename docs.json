@@ -78,6 +78,12 @@
                 ]
               },
               {
+                "group": "Site settings",
+                "pages": [
+                  "dxp/documentation/site-settings/general"
+                ]
+              },
+              {
                 "group": "Account security",
                 "pages": [
                   {
