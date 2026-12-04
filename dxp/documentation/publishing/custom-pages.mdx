@@ -1,0 +1,102 @@
+---
+title: "Custom Content"
+description: "Create pages from a template or from your own code, and serve them from your site in the format you choose."
+---
+
+import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
+
+**Custom Content** lets you create pages that do not follow the article layout. You choose one of two page types. A **Template Page** has a structure that the system defines. A **Blank Canvas** page holds code that you write, and your site returns that code in the format you choose, such as HTML, JSON, or XML. Editors and developers use Custom Content for landing pages, feeds, and other single-purpose pages.
+
+## Availability
+
+<CustomEnterprise />
+
+## Before you begin
+
+- Your role must have write permission for the Custom Page content type. Without it, the create and edit screens show a permission error.
+- To publish a page, your role must also have publish permission. A member without publish permission sees **Send For Approval** instead of **Publish**.
+
+For how roles and permissions work, see [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies).
+
+## Choose a page type
+
+In the sidebar, click **Custom Content**. A menu shows two options. On a small screen, the **Choose a Custom Content Type** dialog opens instead and shows the same two options.
+
+| Option | What it is |
+|---|---|
+| **Template Page** | Pages with system-defined structures for streamlined content creation. |
+| **Blank Canvas** | Unstructured pages created with custom code in different response formats. |
+
+{/* SCREENSHOT: custom-content-choose-type.png | /v2/posts/published → desktop width, open the **Custom Content** menu in the sidebar | show: the menu with the Template Page and Blank Canvas options */}
+
+## Blank Canvas pages
+
+A Blank Canvas page returns exactly the code you enter. Publive does not add a site header, footer, or template around it. The editor header reads **Blank page**.
+
+{/* SCREENSHOT: custom-content-blank-page-editor.png | /v2/posts/custom-page/blank-page/create → click **Custom Content** > **Blank Canvas** | show: Title, English Title (Permalink), Response Type, the Content code editor, and the Information panel */}
+
+### Fields
+
+| Field | What it does |
+|---|---|
+| **Title** | The name of the page in your dashboard. Required. The limit is 5000 characters. A warning shows when the title has fewer than 10 or more than 70 characters. You can still save. |
+| **English Title ( Permalink )** | The text that forms the page address. Required. The limit is 250 characters. You cannot change it after the first publish. |
+| **Response Type** | The format that your site returns. Required. The default is **HTML**. You cannot change it after the first publish. |
+| **Content** | A code editor. Its syntax highlighting follows the **Response Type** you select. |
+
+The **Information** panel at the side of the page shows when the page was created, when it was last updated, and which member updated it.
+
+### Response Type options
+
+| Option | Your site returns the page as |
+|---|---|
+| **HTML** | `text/html` |
+| **JSON** | `application/json` |
+| **XML** | `application/xml` |
+| **Plain Text** | `text/plain` |
+| **Javascript** | `application/javascript` |
+
+## Create a Blank Canvas page
+
+<Steps>
+  <Step title="Open the editor">
+    In the sidebar, open the **Custom Content** menu, then select **Blank Canvas**. On a small screen, select **Blank Canvas** in the dialog.
+  </Step>
+  <Step title="Enter the page details">
+    Enter a **Title** and an **English Title ( Permalink )**. Select a **Response Type**.
+  </Step>
+  <Step title="Write the content">
+    Enter your code in **Content**.
+  </Step>
+  <Step title="Check the result">
+    Click **Preview**. The page opens in a new tab on your site.
+  </Step>
+  <Step title="Publish the page">
+    Click **Publish**. To publish later, use the **Schedule** option in the menu at the top of the page.
+  </Step>
+</Steps>
+
+<Note>
+The editor saves your changes as you type. The header shows **Saving...** while it saves. **Preview** stays disabled until the page has been saved for the first time.
+</Note>
+
+## Edit a published page
+
+Open the page from the list of published Custom Content pages. Change the **Title** or **Content**, then click **Update**. The page address stays the same.
+
+After the first publish, the full page address shows below **English Title ( Permalink )**. Click **Copy Post link** to copy it.
+
+{/* SCREENSHOT: custom-content-blank-page-published.png | /v2/posts/custom-page/blank-page/<ID> → open a published Blank Canvas page | show: the Update button, the page address under English Title, the Copy Post link control, and the disabled Response Type field */}
+
+## Limits and behaviour
+
+- **Draft pages:** a draft page is served without caching, so **Preview** shows your latest save.
+- **Category:** Publive files each Blank Canvas page in a category named **Pages**. It creates the category if your workspace does not have one. Each time a member saves the page, Publive sets that member as its contributor. The contributor is the member who last saved the page.
+- **Version History:** it is not available for Blank Canvas pages.
+- **Editing by two members:** if another member is editing a page, you cannot open it. A message tells you that the page is being edited, and you return to the list.
+- **Content Delivery API:** a Blank Canvas page has the post type `BlankPage`. For the list of post types, see [Core concepts](/dxp/documentation/getting-started/core-concepts).
+
+## Related
+
+- [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies)
+- [Core concepts](/dxp/documentation/getting-started/core-concepts)

@@ -78,6 +78,12 @@
                 ]
               },
               {
+                "group": "Publishing",
+                "pages": [
+                  "dxp/documentation/publishing/custom-pages"
+                ]
+              },
+              {
                 "group": "Account security",
                 "pages": [
                   {
