@@ -95,7 +95,7 @@ Use the **Content Type Builder** to create content types and components, add fie
 
 | Task | Permission your role needs |
 |---|---|
-| Open the Content Type Builder and see the lists | View, edit, or delete content types (any one) |
+| Open the Content Type Builder and see the **Custom Content Type** list | View, edit, or delete content types (any one) |
 | Create, edit, duplicate, and save | Edit content types |
 | Delete a content type or a component | Delete content types |
 
@@ -154,7 +154,7 @@ To start from an existing content type, open the more-actions menu (three dots) 
     Enter a **Display Name**. Optionally, enter a **Description** (up to 100 characters) and choose an **Avatar** image from the media library.
   </Step>
   <Step title="Continue">
-    Click **Continue**. The component is created and its editor opens. A component has no slug.
+    Click **Continue**. The component is created and its editor opens. You do not enter a slug for a component. Publive sets it.
   </Step>
 </Steps>
 
@@ -214,7 +214,7 @@ Each field dialog has two tabs, **Basic Settings** and **Advance Settings**.
 | Setting | What it does |
 |---|---|
 | **Display Name** | The label that editors see. Required. |
-| **Name (Slug)** | The identifier of the field. The dashboard fills it in from the **Display Name** until you edit it. Use only lowercase letters `a-z`, numbers, and the underscore. Do not end it with a special character. Use up to 50 characters. It must be new in the content type. You cannot change it after you save the field. |
+| **Name (Slug)** | The identifier of the field. The dashboard fills it in from the **Display Name** until you edit it. Use only lowercase letters `a-z`, numbers, and the underscore. Do not end it with a special character. Use up to 50 characters. It must be new in the content type. You can change it until you save the schema with the header **Save**. After that, it is locked. |
 | **Placeholder** | Hint text in the empty input. Only some field types have it. |
 
 Some field types add more settings to this tab:
@@ -224,7 +224,7 @@ Some field types add more settings to this tab:
 | **Text** | The text length: short or long. |
 | **Numbers** | **Type**: **Number** or **Decimal**. |
 | **Date And Time** | **Type**: **Date Picker** or **Date Time Picker**. The display format: DD-MM-YYYY, DD/MM/YYYY, DD/MM/YYYY HH:MM, DD MMM YYYY, or DD MMM YYYY HH:MM. |
-| **Links** | **URL Type**: **Absolute**, **Relative**, or **Both**. You cannot change it after you save the field. |
+| **Links** | **URL Type**: **Absolute**, **Relative**, or **Both**. After you save the schema, it is locked. |
 | **Media** | **Allow Image**, **Allow Videos**, and **Allow Files**. |
 | **Relation** | **One Reference** or **Many References**, and the content type to link to. |
 | **Component** | **Single Component** or **Repeatable Component**, and the component to use. |
@@ -247,7 +247,7 @@ The **Advance Settings** tab holds the optional rules for the field.
 
 ### Edit, delete, and save fields
 
-- To edit a field, click the pencil button in its row. You can change every setting except the **Name (Slug)** and, for **Links**, the **URL Type**.
+- To edit a field, click the pencil button in its row. Some settings lock once the field is saved in the schema: the **Name (Slug)**, the **URL Type** of a **Links** field, and the content type picker of a **Relation** or **Dynamic List** field. You can change every other setting.
 - To delete a field, click the trash button in its row, then click **Delete** in the confirmation dialog.
 - The page keeps your changes until you click **Save** in the header. **Save** stays off until you change something. **Cancel** discards your changes. If you leave the page with unsaved changes, the dashboard warns you.
 - After you save a new or duplicated content type, you return to the **Custom Content Type** tab.
