@@ -51,7 +51,7 @@ This setting chooses the structured-data type that your site gives to posts that
 
 ## SEO Meta tab
 
-The **SEO Meta** tab has one section, **Fallback Meta Patterns**. Use it to set meta tags for pages that do not have their own value. It has one group of fields for each page type:
+The **SEO Meta** tab has one section, **Fallback Meta Patterns**. Use it to set last-resort meta tags. A pattern is used only when the page has no value from its own meta tags or from the source listed in [Limits and behaviour](#limits-and-behaviour). It has one group of fields for each page type:
 
 | Group | Pages it applies to |
 |---|---|
@@ -82,12 +82,14 @@ Every group has these fields.
 
 ### Placeholders
 
-In a pattern field, you can type fixed text and placeholders. The site replaces each placeholder with the real value for the page. To add a placeholder, click **Insert Placeholder** above the field and choose a value. The value goes at the end of the text in the field.
+In a pattern field, you can type fixed text and placeholders. The site tries to replace each placeholder with a value from the page. A placeholder that has no text value becomes empty. To add a placeholder, click **Insert Placeholder** above the field and choose a value. The value goes at the end of the text in the field.
 
 | Group | Placeholders |
 |---|---|
 | **For HomePage** | `{{publisher.name}}` |
-| **For All Posts** | `{{post.primary_category.name}}`, `{{post.author.name}}`, `{{post.published_date}}`, `{{publisher.name}}` |
+| **For All Posts** | `{{post.primary_category.name}}`, `{{post.author.name}}` (the first author of the post), `{{post.published_date}}`, `{{publisher.name}}` |
+
+The `{{post.published_date}}` placeholder is a date, not text. It most likely becomes empty, so do not rely on it.
 | **For All Category** | `{{category.name}}`, `{{category.english_name}}`, `{{publisher.name}}` |
 | **For All Tag** | `{{tag.name}}`, `{{tag.english_name}}`, `{{publisher.name}}` |
 | **For All Author** | `{{author.name}}`, `{{author.description}}`, `{{publisher.name}}` |
@@ -111,7 +113,17 @@ In a pattern field, you can type fixed text and placeholders. The site replaces 
 
 ## Limits and behaviour
 
-- A fallback applies only when a page has no value of its own for that field.
+- A pattern is a last resort. The site first uses the page's own meta value for the field. It then uses the source in the table below. It uses the pattern only if both are empty.
+- A pattern never replaces a title. A post that has a title never uses a title pattern.
+
+| Page type | Used before the pattern |
+|---|---|
+| **For HomePage** | Titles: the page title. Descriptions: the page description. Images: the image set on the page. |
+| **For All Posts** | Titles: the post title. Descriptions: the post short description. Images: the post banner. |
+| **For All Category** | Titles and descriptions: the meta title and meta description of the category (OG and Twitter fields use these too). Images: the category image. |
+| **For All Tag** | Titles and images: only the value set on the tag. Descriptions: the meta description of the tag. |
+| **For All Author** | Titles and descriptions: the meta title and meta description of the author (OG and Twitter fields use these too). Images: the author avatar. |
+
 - Each section and group saves on its own. A change in one does not save a change in another.
 - If your role does not let you manage site settings, you can read the values but not change them.
 
