@@ -55,7 +55,7 @@ See [Notifications and audit trail](/dxp/documentation/content-workflows/notific
 
 To open the page, go to **Configurations** > **General** > **Activity Logs**. You can also click **Check Log Activity** in the quick actions on the Home page.
 
-You need the site read or site manage permission to see the page. Members without it see an access-denied message. Only members with the site manage permission can add custom activities.
+To see the page, your role must allow you to view workspace settings. Members without this permission see an access-denied message. Only members whose role allows them to manage workspace settings can add custom activities.
 
 {/* SCREENSHOT: activity-logs-list.png | /configurations/activity-logs → Configurations > General > Activity Logs | show: log table with User, Activity, Date, and Actions columns, the search box, Filters, and Export Logs */}
 
@@ -66,13 +66,13 @@ The list shows 10 entries per page. Each entry has these columns:
 | Column | What it shows |
 |---|---|
 | **User** | The member who did the action, with their role |
-| **Activity** | Badges for the resource, the action (for example **Create**, **Update**, **Delete**, **Unpublish**, **Login**, **Logout**, **Login Failed**, or **Custom**), and any extra tags |
+| **Activity** | Badges for the resource, the action (**Create**, **Update**, **Delete**, **Export**, **Login**, **Logout**, **Login Failed**, or **Custom**), and any extra tags |
 | **Date** | When the action happened |
 | **Actions** | An eye icon that opens the entry details |
 
 ### Search the log
 
-Type in **Search by user or activity** to find entries. The search checks the member's email and name, the resource ID, and the activity summary.
+Type in **Search by user or activity** to find entries. The search checks the member's email, the resource ID, and the activity summary.
 
 ### Filter the log
 
@@ -82,8 +82,8 @@ Click **Filters** to open **Apply Filters**. A badge on the button shows how man
 |---|---|
 | **User** | Show only the actions of the selected members |
 | **Resource** | Show only the selected resource types, such as **Post**, **Category**, **Tag**, **Member**, **Role**, or **Webhook** |
-| **Activity** | Show only the selected action types |
-| **Date Range** | Show only entries between a **Start date** and an **End date**. You cannot select a future date. |
+| **Activity** | Show only the selected action types: **Create**, **Update**, **Delete**, **Login**, **Logout**, **Login Failed**, **Custom**, or **Unpublish** |
+| **Date Range** | Show only entries between a **Start date** and an **End date**. You cannot select a future date. The range applies only when you set both dates. |
 
 Click **Clear All** to remove all filters.
 
@@ -95,7 +95,7 @@ Click the eye icon in the **Actions** column to open **Activity Details**. It sh
 
 - **Description**: a summary of the action.
 - **IP Address**: the address the action came from. Click the copy icon to copy it.
-- **JSON Payload**: the recorded details of the change. Click the copy icon to copy it.
+- **JSON Payload**: the full recorded entry as JSON, including the changes. Click the copy icon to copy it.
 
 ## Export logs
 
@@ -107,27 +107,27 @@ Click the eye icon in the **Actions** column to open **Activity Details**. It sh
     Click **Export Logs**. The dashboard shows a message that the export started.
   </Step>
   <Step title="Open the email">
-    Publive emails you the file when it is ready. This usually takes about 5 minutes. It can take up to 2 hours for large amounts of data.
+    Publive emails you a download link when the file is ready. This usually takes about 5 minutes. It can take up to 2 hours for large amounts of data.
   </Step>
 </Steps>
 
-The export is a CSV file. It uses your current search and filters. If you do not set a date range, the export includes only the last 30 days.
+The export is a CSV file. It uses your current search and filters. If you do not set both a **Start date** and an **End date**, the export includes only the last 30 days.
 
-Each row contains the time in UTC and in your workspace time zone, the action, the source of the event, tags, the member's email and name, the resource type and ID, the IP address, device details, a summary, and a severity.
+Each row contains the time in UTC and in your workspace time zone, the action, the source of the event, tags, the member's email, an actor label (the email for members, **System** for system jobs), the user type, the resource type and ID, the IP address, device details, a summary, and a severity.
 
 ## Add a custom activity
 
-Use a custom activity to record an action, a note, or a compliance event that Publive does not log by itself. You need the site manage permission.
+Use a custom activity to record an action, a note, or a compliance event that Publive does not log by itself. Your role must allow you to manage workspace settings.
 
 <Steps>
   <Step title="Open the form">
     Click **Add Custom Activity**.
   </Step>
   <Step title="Fill in the fields">
-    Enter at least one **Tag** (type it and press Enter), set the **Date**, and enter a **Description**. All three fields are required.
+    Enter at least one **Tag** (type it and press Enter), set the **Date** (date and time, up to now), and enter a **Description**. All three fields are required.
   </Step>
   <Step title="Save">
-    Click **Add**. The entry appears in the list with the **Custom** badge.
+    Click **Add**. Publive adds the **Custom** tag to the entry automatically. The entry can take a moment to appear in the list.
   </Step>
 </Steps>
 
@@ -135,7 +135,7 @@ Use a custom activity to record an action, a note, or a compliance event that Pu
   You cannot edit or delete a custom activity after you add it. Check the details before you save.
 </Warning>
 
-## Related
+## Next steps
 
 - [Notifications and audit trail](/dxp/documentation/content-workflows/notifications-and-audit-trail)
 - [Content Workflows](/dxp/documentation/content-workflows/overview)
