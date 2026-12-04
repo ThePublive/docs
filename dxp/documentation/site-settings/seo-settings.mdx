@@ -1,0 +1,132 @@
+---
+title: "SEO settings"
+sidebarTitle: "SEO settings"
+description: "Control how search engines crawl and index your site, and set fallback meta tags for pages that have none."
+---
+
+**SEO settings** let you control how search engines treat your site. You set crawl rules, turn site-level indexing on or off, choose a default structured-data type, and define fallback meta tags. Workspace admins and SEO leads use these settings.
+
+The settings are on the **Misc** page of the dashboard. The page has two tabs: **Configurations** and **SEO Meta**.
+
+## Before you begin
+
+- You need permission to view site settings to open the **Misc** page.
+- You need permission to manage site settings to change a value. Without it, the controls are disabled.
+
+To open the page, go to **Configurations** > **Advanced SEO Modules** > **Misc**.
+
+{/* SCREENSHOT: seo-settings-configurations-tab.png | /v2/configurations/misc → open Configurations tab | show: the Robots.txt, Ads.txt, Site level indexing and Site level default schema sections */}
+
+## Configurations tab
+
+Each section on this tab saves on its own. Open a section, make your change, and click **Save**. Click **Cancel** to close the section without a change.
+
+| Section | What it does |
+|---|---|
+| **Robots.txt** | Edit the content of the robots.txt file of your site. Use it to control how search engines crawl your site. |
+| **Ads.txt** | Edit the content of the ads.txt file of your site. Use it to list the sellers that can sell ad space on your site. |
+| **Site level indexing** | Turn indexing of the whole site on or off. See [Site level indexing](#site-level-indexing). |
+| **Site level default schema** | Choose the default structured-data type for your posts. See [Site level default schema](#site-level-default-schema). |
+
+### Site level indexing
+
+**Site level indexing** is a switch. When you turn it off, your site tells search engines not to index its pages. Your site then becomes invisible to search engines. Keep the switch on for normal search visibility.
+
+When you turn the switch off, the dashboard asks you to confirm in the **Disable Site Level Indexing?** dialog. Click **Disable** to confirm or **Cancel** to keep indexing on.
+
+{/* SCREENSHOT: seo-settings-disable-indexing-dialog.png | /v2/configurations/misc → Configurations tab → turn off the Site level indexing switch | show: the Disable Site Level Indexing? dialog with Cancel and Disable buttons */}
+
+<Warning>
+  Turn this switch off only if you are sure. A site that search engines cannot index does not appear in search results.
+</Warning>
+
+### Site level default schema
+
+This setting chooses the structured-data type that your site gives to posts that do not have their own type. A post that has its own value keeps it.
+
+| Option | Description |
+|---|---|
+| **News Article Schema** | Marks posts as news articles for search engines. This is the default. |
+| **Article Schema** | Marks posts as general articles for search engines. |
+
+## SEO Meta tab
+
+The **SEO Meta** tab has one section, **Fallback Meta Patterns**. Use it to set last-resort meta tags. A pattern is used only when the page has no value from its own meta tags or from the source listed in [Limits and behaviour](#limits-and-behaviour). It has one group of fields for each page type:
+
+| Group | Pages it applies to |
+|---|---|
+| **For HomePage** | The home page |
+| **For All Posts** | All posts |
+| **For All Category** | All category pages |
+| **For All Tag** | All tag pages |
+| **For All Author** | All author pages |
+
+Each group saves on its own. Open a group, fill in the fields, and click **Save**.
+
+{/* SCREENSHOT: seo-settings-seo-meta-tab.png | /v2/configurations/misc → SEO Meta tab → open For All Posts | show: the Fallback Meta Patterns section with the fields of one group open and the Insert Placeholder list */}
+
+### Fields
+
+Every group has these fields.
+
+| Field | What it does |
+|---|---|
+| **Meta Title Pattern** | Fallback text for the page meta title. |
+| **Meta Description Pattern** | Fallback text for the page meta description. |
+| **OG Title Pattern** | Fallback title for sharing on social platforms that use Open Graph. |
+| **OG Description Pattern** | Fallback description for Open Graph sharing. |
+| **Twitter Title Pattern** | Fallback title for sharing on Twitter. |
+| **Twitter Description Pattern** | Fallback description for sharing on Twitter. |
+| **OG Image** | Fallback image for Open Graph sharing. Choose it from the media library. |
+| **Twitter Image** | Fallback image for sharing on Twitter. Choose it from the media library. |
+
+### Placeholders
+
+In a pattern field, you can type fixed text and placeholders. The site tries to replace each placeholder with a value from the page. A placeholder that has no text value becomes empty. To add a placeholder, click **Insert Placeholder** above the field and choose a value. The value goes at the end of the text in the field.
+
+| Group | Placeholders |
+|---|---|
+| **For HomePage** | `{{publisher.name}}` |
+| **For All Posts** | `{{post.primary_category.name}}`, `{{post.author.name}}` (the first author of the post), `{{post.published_date}}`, `{{publisher.name}}` |
+
+The `{{post.published_date}}` placeholder is a date, not text. It most likely becomes empty, so do not rely on it.
+| **For All Category** | `{{category.name}}`, `{{category.english_name}}`, `{{publisher.name}}` |
+| **For All Tag** | `{{tag.name}}`, `{{tag.english_name}}`, `{{publisher.name}}` |
+| **For All Author** | `{{author.name}}`, `{{author.description}}`, `{{publisher.name}}` |
+
+## Set fallback meta tags
+
+<Steps>
+  <Step title="Open the SEO Meta tab">
+    Go to **Configurations** > **Advanced SEO Modules** > **Misc**, then click **SEO Meta**.
+  </Step>
+  <Step title="Open a group">
+    Open the group for the page type, for example **For All Posts**.
+  </Step>
+  <Step title="Enter the patterns">
+    Type text in the pattern fields. Use **Insert Placeholder** to add values. Choose images for **OG Image** and **Twitter Image** if you want them.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The dashboard shows "Fallback meta patterns updated successfully".
+  </Step>
+</Steps>
+
+## Limits and behaviour
+
+- A pattern is a last resort. The site first uses the page's own meta value for the field. It then uses the source in the table below. It uses the pattern only if both are empty.
+- A pattern never replaces a title. A post that has a title never uses a title pattern.
+
+| Page type | Used before the pattern |
+|---|---|
+| **For HomePage** | Titles: the page title. Descriptions: the page description. Images: the image set on the page. |
+| **For All Posts** | Titles: the post title. Descriptions: the post short description. Images: the post banner. |
+| **For All Category** | Titles and descriptions: the meta title and meta description of the category (OG and Twitter fields use these too). Images: the category image. |
+| **For All Tag** | Titles and images: only the value set on the tag. Descriptions: the meta description of the tag. |
+| **For All Author** | Titles and descriptions: the meta title and meta description of the author (OG and Twitter fields use these too). Images: the author avatar. |
+
+- Each section and group saves on its own. A change in one does not save a change in another.
+- If your role does not let you manage site settings, you can read the values but not change them.
+
+## Related
+
+- [Audit logs](/dxp/documentation/concepts-features/audit-logs)
