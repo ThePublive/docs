@@ -3,20 +3,27 @@ title: "Content Distribution"
 description: "Share published posts on social channels, push notifications, newsletters, and sister sites, and review everything your workspace has distributed."
 ---
 
+import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
+
 **Content Distribution** is the page where you send a published post to another channel and review what your workspace has already sent. Editors and workspace admins use it to find out who distributed a post, where, and when. They also use it to manage scheduled sends.
+
+## Availability
+
+<CustomEnterprise />
 
 To open it, go to **CONTENT DISTRIBUTION** > **All** in the dashboard sidebar.
 
 {/* SCREENSHOT: content-distribution-log.png | /v2/content-distribution → click CONTENT DISTRIBUTION > All | show: the log table with the Title, Channel & Platform, Distributed By, Date of Distribution, Status, and Actions columns, the date range, the + Distribute Content button, and the filters */}
 
 <Note>
-  Automated **Distribute to X** no longer works. See [Changes to X (Twitter) distribution](/dxp/documentation/distribution/x-distribution-change).
+  Automated **Distribute to X** no longer works, so X (Twitter) may not be offered in your distribution dialog. See [Changes to X (Twitter) distribution](/dxp/documentation/distribution/x-distribution-change).
 </Note>
 
 ## Before you begin
 
 - You need permission to view Content Distribution to open the page. Without it, the page shows an access error.
 - You need permission to manage Content Distribution to see the **+ Distribute Content** button.
+- Some channels also need their own manage permission. Newsletter needs Newsletter manage rights, and Push Notification needs Push Notification manage rights. The other channels need Content Distribution manage rights. Without the matching permission, a channel can be unavailable or disabled.
 - A channel appears in the distribution dialog only if your workspace has it set up. See [Distribution channels](#distribution-channels).
 
 ## Distribution channels
@@ -27,12 +34,11 @@ The distribution dialog groups channels in two sections.
 |---|---|---|
 | **Distribute On Social Media** | **Share On Facebook** | You connected Facebook as an integration for the workspace. |
 | **Distribute On Social Media** | **Share On LinkedIn** | You connected LinkedIn as an integration for the workspace. |
-| **Distribute On Social Media** | **Share On X (Twitter)** | You connected X as an integration, and X distribution is not turned off for the workspace. |
-| **Distribute On Other Platforms** | **Send to Sister Site** | Sister site distribution is enabled for the workspace. |
-| **Distribute On Other Platforms** | **Send Push Notification** | A push notification provider is set up for the workspace. |
+| **Distribute On Other Platforms** | **Send to Sister Site** | Publive enabled sister site distribution for the workspace. To enable it, contact [support@thepublive.com](mailto:support@thepublive.com). |
+| **Distribute On Other Platforms** | **Send Push Notification** | Publive enabled a push notification provider for the workspace. To enable it, contact [support@thepublive.com](mailto:support@thepublive.com). |
 | **Distribute On Other Platforms** | **Send Newsletter** | Newsletter email is set up for the workspace. |
 
-If no social channel is available, the **Distribute On Social Media** section does not show.
+If no social channel is available, the **Distribute On Social Media** section does not show. X (Twitter) may not be offered. See [Changes to X (Twitter) distribution](/dxp/documentation/distribution/x-distribution-change).
 
 ## Review the distribution log
 
@@ -51,10 +57,10 @@ The log keeps rows for channels that are no longer available. For example, earli
 
 ### Search, date range, and filters
 
-- **Search**: enter text to find distributions by title.
+- **Search box**: enter text to find distributions by title.
 - **Start date** and **End date**: pick a date range in the page header. The range applies to the **Date of Distribution** value. The range applies only when you set both dates. Clear the dates to remove the range.
-- **All Status** and **All Type**: choose one or more values to filter the table by **Status** or by channel.
-- **Filter**: click **Filter** to open **Apply Filter**. It has three fields: **Status**, **Channel & Platform**, and **Distributed by**. Use **Distributed by** to show only the distributions that selected members started. A number on the **Filter** button shows how many filters are active.
+- **Status and type dropdowns**: above the table, choose one or more values to filter by status or by channel.
+- **Filter**: click **Filter** to open **Apply Filter**. It has three fields: **Status**, **Channel & Platform**, and **Distributed by**. Each field shows its own placeholder text until you choose a value. Use **Distributed by** to show only the distributions that selected members started. A number on the **Filter** button shows how many filters are active.
 
 By default, the log hides **Cancelled** rows. To see them, select **Cancelled** in the status filter.
 
@@ -62,12 +68,12 @@ By default, the log hides **Cancelled** rows. To see them, select **Cancelled** 
 
 ### Preferences
 
-Click the **Preferences** icon above the table to open **Customise Table columns**. Select which columns to show, or drag them into a different order. Your browser stores this choice, so it applies only to you on that browser.
+Click the **Preferences** icon (a settings icon with a **Preferences** tooltip) above the table to open **Customise Table columns**. Select which columns to show, or drag them into a different order. Your browser stores this choice, so it applies only to you on that browser.
 
 ### Preview, reschedule, or cancel a distribution
 
-- To see what you sent, click the preview icon in the **Actions** column. The preview dialog shows the content and settings in read-only form.
-- For a row with the **Scheduled** status, you can also change the planned send time or cancel the send. If you cancel, a **Cancel Campaign** dialog asks you to confirm. Click **Cancel** to confirm, or **Go Back** to keep the send. A cancelled send cannot be restored.
+- To see what you sent, click the eye icon in the **Actions** column. The **Actions** buttons are icons without text. The preview dialog shows the content and settings in read-only form.
+- For a row with the **Scheduled** status, you can also use the scheduler icon to change the planned send time, or the cancel icon (a ban symbol) to cancel the send. If you cancel, a **Cancel Campaign** dialog asks you to confirm. Click **Cancel** to confirm, or **Go Back** to keep the send. A cancelled send cannot be restored.
 
 ## Distribute a post
 
@@ -76,7 +82,7 @@ Click the **Preferences** icon above the table to open **Customise Table columns
     Click **+ Distribute Content**. The **Distribute Your Content** dialog opens.
   </Step>
   <Step title="Select the post">
-    In **Selected Post**, paste the URL of a published post from your workspace domain. Press Enter. The post shows in the dialog. If the URL does not belong to your domain, the dialog shows **This link does not belong to your domain!**. The channel options stay disabled until you select a valid post.
+    In the **Enter Post Url** box under **Selected Post**, paste the URL of a published post from your workspace domain. Press Enter. The post shows in the dialog. If the URL does not belong to your domain, the dialog shows **This link does not belong to your domain!**. The channel options stay disabled until you select a valid post.
   </Step>
   <Step title="Choose a channel">
     Click the channel that you want. The dialog for that channel opens.
@@ -91,18 +97,18 @@ Click the **Preferences** icon above the table to open **Customise Table columns
 
 {/* SCREENSHOT: content-distribution-dialog.png | /v2/content-distribution → click + Distribute Content, then enter a post URL | show: the Distribute Your Content dialog with the selected post and the channel options */}
 
-You can also start a distribution from a post. In the published posts list, use the **Distribute Post** action on a post. This opens the same dialog with the post already selected.
+You can also start a distribution from a post. In the published posts list, use the **Distribute Post** action on a post. This opens the same dialog with the post already selected. The action shows only if you have Content Distribution manage rights, at least one channel is set up, and the post is not a custom entity. If you select several posts in the list, only Sister Site and Newsletter are available.
 
 ### Channel dialogs
 
 | Channel | Main fields and buttons |
 |---|---|
-| **Share On Facebook**, **Share On LinkedIn** | **Your Post** (the text to share), **Tags**, and a **Preview**. The Facebook dialog also has a **Feature Image** field. Click **Distribute On Facebook** or **Distribute On LinkedIn**. |
+| **Share On Facebook**, **Share On LinkedIn** | **Your Post** (the text to share), **Tags**, and a **Preview**. The Facebook dialog also has a **Feature Image** field. Click the distribute button at the bottom of the dialog. |
 | **Send Push Notification** | **Your Post** (the notification text), **Feature Image**, and a **Preview**. Click **Distribute Push Notification**. |
 | **Send to Sister Site** | **Select Website**, and for some sites **Select Language To Translate In To**. Click **Distribute On Sister Site**. |
 | **Send Newsletter** | **Newsletter Template**, **Choose Recipients**, **Send Test Email**, and **Schedule**. Click **Send Newsletter**. If you set a schedule, the button changes to **Save**. |
 
-Each dialog has a **Back** button.
+Most dialogs have a **Back** button. The newsletter dialog has a back arrow icon instead.
 
 <Info>
   For **Send to Sister Site**, the distribution is not instant. Publive translates and creates the post on the other site in the background. This can take up to 5 minutes.
@@ -112,7 +118,6 @@ Each dialog has a **Back** button.
 
 - The **Scheduled** status and the reschedule and cancel actions apply to scheduled newsletters.
 - The log lists distributions for your workspace only.
-- The **Sent** status filter also includes rows that have no status set.
 
 ## Related
 
