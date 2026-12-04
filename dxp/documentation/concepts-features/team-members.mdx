@@ -1,0 +1,191 @@
+---
+title: "Team members"
+description: "Invite members to your workspace, edit their details, assign roles, and remove their access."
+---
+
+**Team members** lets you manage the people who use your workspace dashboard. Workspace admins use it to invite new members, assign roles, and remove access. Editors use it to update their own profile.
+
+## Open the Team Members page
+
+Go to **Team** in the sidebar. The **Team Members** page has two tabs:
+
+| Tab | What it shows |
+|---|---|
+| **Members** | The list of members in your workspace. |
+| **Roles and Permission** | The roles you can assign. This tab shows only to members who can view roles. |
+
+Members with the read or manage permission for members can open this page. For role details, see [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies).
+
+<Frame>
+  <img src="/images/dxp/team-members-enforce-mfa.png" alt="Team Members page with the Members and Roles and Permission tabs, an Enforce MFA banner, search and filter controls, and a table of members with role and MFA status" style={{ borderRadius: '0.5rem' }} />
+</Frame>
+
+## The member list
+
+The page header shows the number of members as **N Members Listed**. The table has these columns:
+
+| Column | What it shows |
+|---|---|
+| **ID** | The row number on the current page. |
+| **Name** | The member name. A tag can show next to the name (see [Member status tags](#member-status-tags)). |
+| **Email** | The member email address. |
+| **Role** | The role assigned to the member. |
+| **MFA Status** | **Enabled** or **Disabled**. |
+| **Updated At** | The date and time of the last change to the member. |
+| **Actions** | Edit and delete icons. Shows **Not Allowed** if you cannot change that member. |
+
+The table shows 10 members on each page.
+
+API users do not show in this list.
+
+### Member status tags
+
+| Tag | What it means |
+|---|---|
+| **Invite In Progress** | The member has not logged in yet. |
+| **Login Disabled** | The member has the **Contributor** role. Their login is disabled. |
+
+### Search and filter
+
+- **Search here...** finds members by name or email address.
+- **Select MFA** filters the list by MFA status: **Enabled** or **Disabled**. You can select both.
+- **All Roles** filters the list by role. You can select more than one role.
+
+Each filter returns you to page 1 of the results.
+
+## Add a member
+
+<Steps>
+  <Step title="Open the form">
+    On the **Members** tab, click **Add Team Member**. Only members with the manage permission for members see this button.
+  </Step>
+  <Step title="Enter the details">
+    Fill in **Email**, **Name**, **Role**, and **Slug**. These fields are required. Optionally, upload a profile picture. See [Member fields](#member-fields).
+  </Step>
+  <Step title="Save">
+    Click **Save**. The dashboard sends the new member an email. Tell the member to check their email and log in.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: team-members-add-member.png | /v2/team-members/create → Team > Add Team Member | show: the Email, Name, Role and Slug fields and the Cancel and Save buttons */}
+
+If the email address already belongs to an account, that account is added to your workspace with the role you choose.
+
+## Member fields
+
+| Field | What it does |
+|---|---|
+| **Upload a profile picture** | The member photo. You can remove it after you upload it. |
+| **Email** | The address the member uses to log in and where the dashboard sends invites. It must be a valid email address. After you save a member, only members with the email manage permission can change it. |
+| **Name** | The member display name. Required. |
+| **Role** | The role that sets what the member can do. Required. You cannot select a disabled role. Only members with the role assign permission can change this field. |
+| **Slug** | A unique, URL-friendly identifier for the member. It is part of the member's author page address on your website. |
+
+On the add form, the dashboard fills **Slug** from the part of the email address before the `@`. You can edit it. Each slug must be unique in your workspace. If the slug is in use, the dashboard shows the error **Slug already exists**.
+
+The edit form also has an **Additional Details** section and a **Security** section. **Additional Details** holds the search metadata, the author display settings, a description, and social profile links. **Security** lets members who can manage members set a password and turn MFA on or off for the member. For MFA, see [Multi-Factor Authentication (MFA)](/dxp/documentation/getting-started/mfa).
+
+## Edit a member
+
+<Steps>
+  <Step title="Open the member">
+    On the **Members** tab, click the edit icon in the **Actions** column for the member.
+  </Step>
+  <Step title="Change the details">
+    Update the fields you need.
+  </Step>
+  <Step title="Save">
+    Click **Save**. To leave without a change, click **Cancel**.
+  </Step>
+</Steps>
+
+You can always edit your own profile. To edit other members, you need the manage permission for members.
+
+## Assign a role
+
+Each member has one role. To assign a role to one member, change **Role** on the edit form and click **Save**. To change the role of many members at the same time, use a bulk update.
+
+### Change roles in bulk
+
+<Steps>
+  <Step title="Select the members">
+    On the **Members** tab, select the checkbox for each member. To select all members on the page, select the checkbox in the table header. A toolbar shows the number of members you selected.
+  </Step>
+  <Step title="Choose a role">
+    In **Bulk update member roles to**, select a role.
+  </Step>
+  <Step title="Update">
+    Click **Update**. In the **Confirm Bulk Role Update** dialog, check the numbers. Then click **Update**.
+  </Step>
+</Steps>
+
+To clear your selection, click **Deselect all**.
+
+Bulk update has these limits:
+
+- The checkboxes show only to members who can administer roles.
+- You cannot change your own role in a bulk update.
+- You cannot change the role of a member who has the **Owner** role. The **Owner** role is not available as a target role.
+- Members who already have the target role are counted in the dialog and are not changed.
+
+## Remove a member's access
+
+You can remove a member from your workspace, or only disable their login.
+
+### Disable a member's login
+
+<Steps>
+  <Step title="Open the member">
+    Click the edit icon for the member.
+  </Step>
+  <Step title="Turn on Disable Login">
+    Turn on **Disable Login**. The member loses access to the dashboard, and their role changes to **Contributor**. The row then shows the **Login Disabled** tag.
+  </Step>
+</Steps>
+
+**Disable Login** does not show when you edit your own profile, or for a member who already has the **Contributor** role.
+
+### Delete a member
+
+<Steps>
+  <Step title="Open the delete dialog">
+    Click the delete icon in the **Actions** column for the member.
+  </Step>
+  <Step title="Confirm">
+    In the **Delete Member** dialog, click **Delete**. To cancel, click **Keep Member**.
+  </Step>
+</Steps>
+
+Deleting a member removes their access to your workspace. These limits apply:
+
+- You cannot delete a member who has posts in your workspace. The dashboard shows an error that says deletion is not possible because the member has posts.
+- Only an owner can delete a member who has the **Owner** role.
+
+## Resend an invite
+
+If a member has not logged in yet, you can send the invite email again.
+
+<Steps>
+  <Step title="Open the member">
+    Click the edit icon for a member who has the **Invite In Progress** tag.
+  </Step>
+  <Step title="Resend">
+    Click **Resend Invite**. The dashboard shows a message that it sent the invite again.
+  </Step>
+</Steps>
+
+You can resend an invite to the same member once every 10 minutes. If you try sooner, the dashboard shows an error and asks you to try again in a few minutes. **Resend Invite** needs the manage permission for members, and it does not show after the member has logged in.
+
+{/* SCREENSHOT: team-members-resend-invite.png | /v2/team-members/edit/:id → Team > edit icon for a member with the Invite In Progress tag | show: the Disable Login switch and the Resend Invite button in the edit page header */}
+
+## Enforce MFA for all members
+
+When some members have MFA turned off, a banner shows above the list with an **Enforce MFA** button. Click it, then confirm in the dialog. The change signs out all active sessions, and every member must set up MFA at the next login. You cannot undo it for all members at the same time. To turn MFA off, edit each member. For details, see [Multi-Factor Authentication (MFA)](/dxp/documentation/getting-started/mfa).
+
+Only members with the manage permission for members see this banner.
+
+## Related
+
+- [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies)
+- [Multi-Factor Authentication (MFA)](/dxp/documentation/getting-started/mfa)
+- [Audit Logs](/dxp/documentation/concepts-features/audit-logs)
