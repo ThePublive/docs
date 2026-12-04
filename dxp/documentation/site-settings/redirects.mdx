@@ -1,0 +1,167 @@
+---
+title: "Redirects"
+description: "Send visitors and search engines from an old URL to a new URL, with exact-match, pattern-based, and automatic redirects."
+---
+
+**Redirects** let you send visitors and search engines from an old URL on your site to a new URL. Use them when you move a page, rename a section, or retire content. Members with access to site settings manage redirects in the dashboard, and your website applies them when a visitor opens the old URL.
+
+The page has three tabs. Each tab holds one kind of redirect.
+
+| Tab | What it holds |
+|---|---|
+| **Redirect** | One old URL that points to one new URL. You create these yourself. |
+| **Regex Redirects** | One regular expression that matches many old URLs. You create these yourself. |
+| **Guess Redirects** | Redirects that the platform creates for you when it finds a close match for a broken URL. You cannot add these by hand. |
+
+## Before you begin
+
+- You need permission to view site settings to open the page.
+- The tabs you see depend on your role. Each tab has its own read permission. A member without the permission for a tab does not see that tab.
+- To add, edit, delete, or switch redirects on and off, you need permission to manage site settings.
+
+## Open the page
+
+Go to **Configurations** > **Advanced SEO Modules** > **Redirects**.
+
+{/* SCREENSHOT: redirects-list.png | /v2/configurations/redirects → open Configurations, then Advanced SEO Modules, then Redirects | show: the three tabs, the Search box, the Add Redirect button, and a table with a few rows */}
+
+Each tab shows a table. A table shows 10 redirects per page, newest first.
+
+| Column | What it shows |
+|---|---|
+| **Old Url** | The URL that visitors open. |
+| **New Url** | The URL that visitors go to. |
+| **Redirect Type** | The type of the redirect. |
+| **Created At** | When the redirect was created. |
+| **Updated At** | When the redirect last changed. |
+| **Created By** | The member who last saved the redirect. This column is hidden by default. Use the column settings to show it. |
+| **Status** | A switch. **Active** redirects work. **Inactive** redirects stay in the list but do nothing. |
+| **Actions** | Buttons to edit or delete the redirect. |
+
+To find a redirect, enter text in **Search**. The search checks both the old and the new URL, ignores case, and matches part of a URL. Exact matches appear first.
+
+If a tab has no redirects, you see an empty state with an **Add Redirect** button.
+
+## Add a redirect
+
+<Steps>
+  <Step title="Open the dialog">
+    On the **Redirect** tab, click **Add Redirect**.
+  </Step>
+  <Step title="Choose the type">
+    Keep **Select Redirect Type** set to **Permanently Redirect**. See [Redirect types](#redirect-types).
+  </Step>
+  <Step title="Enter the old URL">
+    In **Old URL**, enter the full URL on your site that you want to redirect. For example, `https://www.example.com/about-us`.
+  </Step>
+  <Step title="Enter the new URL">
+    In **New URL**, enter the full URL where visitors must go. For example, `https://www.example.com/about-us-page`.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The redirect is **Active** at once.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: redirects-add-dialog.png | /v2/configurations/redirects → click Add Redirect | show: the Add Redirect dialog with Select Redirect Type, Old URL, New URL, and the performance warning */}
+
+The dialog shows this warning: "Creating an irrelevant URL redirect may affect the performance of your website." Redirect only to a page that is relevant to the old one.
+
+### Rules for manual redirects
+
+- **Old URL** must be a full URL (`http://` or `https://`) on your workspace domain. A message tells you if the domain is wrong.
+- **Old URL** cannot end in a file extension such as `.jpg`, `.png`, `.pdf`, or `.mp4`.
+- **New URL** must be a full URL. It can point to your site or to an external site. For an external URL, the dialog warns you to make sure it is valid and accessible.
+- **Old URL** and **New URL** cannot be the same.
+- When the URL is on your own domain, the platform removes the domain and stores only the path. For example, it stores `/about-us`.
+- Each URL can be at most 1,000 characters.
+
+## Add a regex redirect
+
+A regex redirect uses one regular expression to match many old URLs. For example, you can send every URL under an old blog path to a new path.
+
+<Steps>
+  <Step title="Open the dialog">
+    Open the **Regex Redirects** tab and click **Add Regex Redirect**.
+  </Step>
+  <Step title="Enter the expression">
+    In **Regular Expression**, enter a pattern. For example, `^/blog/([0-9]+)/.*$`. Do not enter a full URL. A value that starts with `http://` or `https://` is not accepted.
+  </Step>
+  <Step title="Enter the new URL">
+    In **Regular Expression / New URL**, enter the full destination URL. To reuse a part of the old URL, add `$1`, `$2`, and so on. For example, `https://www.example.com/new-blog/$1`.
+  </Step>
+  <Step title="Save and confirm">
+    Click **Save**. Check the pattern and the destination in the confirmation dialog. Click **Confirm** to create the redirect, or **Undo** to go back and change it.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: redirects-regex-dialog.png | /v2/configurations/redirects?tab=regex → click Add Regex Redirect | show: the Add Regex Redirect dialog with Regular Expression and Regular Expression / New URL filled in */}
+
+The confirmation dialog warns: "Regex Redirects can affect multiple URLs. Make sure your pattern is correct to avoid unintended redirects."
+
+### How patterns match
+
+- The platform checks the pattern against the URL path only. It adds a leading `/` if the path has none. For example, `/blog/123/my-story`.
+- The platform checks the pattern from the start of the path. A pattern such as `/blog/` matches `/blog/123/my-story` even without `.*` at the end. Add `$` to the end of the pattern if the whole path must match.
+- The pattern uses Python regular expression syntax. A pattern that Python cannot compile is rejected with the message "Invalid regex pattern".
+- In the new URL, `$1` is replaced with the first capture group, `$2` with the second, and so on. If the pattern has no capture groups, the new URL is used as you typed it.
+
+## Guess redirects
+
+Guess redirects are redirects that the platform creates for you. When a visitor opens a URL that does not exist, the platform can look for the published post whose URL is most similar. If it finds one that is similar enough, it saves a redirect from the broken URL to that post.
+
+- The platform looks for a post with a similar URL. A match must score above a similarity threshold. The default threshold is 0.7. A workspace can also use a prefix match.
+- It skips some requests, such as URLs for files, known bad bots, very long URLs, and URLs with many path segments.
+- A guess redirect appears on the **Guess Redirects** tab. You can switch it off, edit it, or delete it. The tab has no **Add Redirect** button.
+- Guess redirects use the same URL lookup as manual redirects. An **Active** guess redirect works like a manual one.
+
+Guessing is a workspace setting. You cannot turn it on or off from the **Redirects** page.
+
+## Edit, switch off, or delete a redirect
+
+- **Edit:** In the **Actions** column, click the pencil button. Change the fields in the dialog and click **Save**.
+- **Switch off:** Use the switch in the **Status** column to set the redirect to **Inactive**. The redirect stays in the list. Switch it on again to restore it.
+- **Delete:** In the **Actions** column, click the bin button. In the **Delete this redirect ?** dialog, click **Delete**. For an **Active** redirect, the dialog warns that people may see an error message when they go to the old URL.
+
+A change applies to the website after the platform clears its cached copy of the redirect. This happens automatically when you save.
+
+## Redirect types
+
+| Option | Status |
+|---|---|
+| **Permanently Redirect** | Available. This is the default. |
+| **Temporarily Redirect** | Shown in the list but disabled. You cannot select it. |
+
+Your website always answers a redirect with an HTTP 301 (permanent) status. Search engines treat the new URL as the replacement for the old URL.
+
+## How your website applies redirects
+
+When a visitor opens a URL, the website checks it in this order:
+
+```mermaid
+flowchart TD
+    A[Visitor opens a URL] --> B{Manual redirect for this path?}
+    B -->|Yes| R[301 to the new URL]
+    B -->|No| C{Regex redirect matches?}
+    C -->|Yes| R
+    C -->|No| D{Existing content at this URL?}
+    D -->|Yes| E[Show the content]
+    D -->|No| F{Guessing finds a close match?}
+    F -->|Yes| R
+    F -->|No| G[404 page]
+```
+
+- Manual and regex redirects run before the website looks for content. A redirect on the URL of a live post, category, tag, or author page replaces that page.
+- Manual redirects run before regex redirects. A manual redirect needs an exact match on the path.
+- Only **Active** redirects that you have not deleted apply.
+- The website matches on the URL path. It ignores the query string (the part after `?`) when it looks for a redirect.
+- Guess redirects that exist already are part of the manual lookup. Guessing for a new broken URL runs last, only when no content matches.
+
+## Limits and behaviour
+
+- There is no bulk import or export for redirects. You add each redirect in the dashboard.
+- Deleting a redirect removes it from the list and from your website.
+- Each activity on a redirect (create, update, delete) is recorded in your [Audit Logs](/dxp/documentation/concepts-features/audit-logs).
+
+## Related
+
+- [Audit Logs](/dxp/documentation/concepts-features/audit-logs)
