@@ -1,0 +1,163 @@
+---
+title: "Export data"
+description: "Export your content, reader, and form submission data as CSV files. Publive DXP emails you a link to download each file."
+---
+
+import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
+
+**Export Data** lets you download your workspace data as CSV files. You can export content data, reader data, and form submission data. Workspace admins use it for reporting, audits, and backups outside the dashboard.
+
+## Availability
+
+<CustomEnterprise />
+
+## Before you begin
+
+Your role decides which exports you see on the page.
+
+| Export | What you need |
+|---|---|
+| **Content Data** | The export permission. |
+| **Reader Data** | The permission to view readers. Reader login must be turned on for your workspace. |
+| **Form Data** | The permission to view forms. |
+
+To open the page, you need the export permission or the permission to manage readers. If you have neither, the page shows an access error. If you have only one of the permissions in the table, you see only the matching card.
+
+## Open the Export Data page
+
+Go to **Configurations** > **Publive Modules** > **Export Data**.
+
+The page shows one card for each export type that you can use. Each card has an **Export Data** button.
+
+{/* SCREENSHOT: export-data-page.png | /v2/configurations/export-data → open Configurations > Publive Modules > Export Data | show: the Content Data, Reader Data, and Form Data cards, each with an Export Data button */}
+
+## How exports are delivered
+
+Exports run in the background. The dashboard does not download the file directly. When you start an export, you see a confirmation message. Publive DXP then emails you a link to download the CSV file.
+
+- Your email arrives in about 5 minutes. For large data sets it can take up to 2 hours.
+- The email goes to the member who started the export.
+
+<Note>
+If you do not get the email, check your spam folder first. Then contact [support@thepublive.com](mailto:support@thepublive.com).
+</Note>
+
+## Export content data
+
+Use **Content Data** to export your articles, videos, web stories, and other content as a CSV file.
+
+<Steps>
+  <Step title="Open the export dialog">
+    On the **Content Data** card, click **Export Data**. The **Export Data** dialog opens.
+  </Step>
+  <Step title="Select the time frame">
+    Under **Select Time Frame**, choose a start date and an end date. The default range is the last 30 days. You can pick a preset or choose your own dates.
+  </Step>
+  <Step title="Select the content types">
+    Under **Content Type**, select one or more types. Leave the field empty to export all content types.
+  </Step>
+  <Step title="Start the export">
+    Click **Export Post**. Publive DXP shows a confirmation message and emails you a link to download the CSV file.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: export-data-content-dialog.png | /v2/configurations/export-data → click Export Data on the Content Data card | show: Select Time Frame, Content Type, the summary sentence, and the Cancel and Export Post buttons */}
+
+The dialog shows a sentence under the fields. It tells you the date range and content types that the export will include.
+
+### Content types
+
+You can select these content types.
+
+| Content type |
+|---|
+| Article |
+| Video |
+| Web Story |
+| Gallery |
+| Custom Page |
+| Live Blog |
+| Newsletter |
+
+### What the content file contains
+
+The CSV file has one row for each post in your selected range and content types. Each row has these columns.
+
+| Column | What it holds |
+|---|---|
+| `title` | The post title. |
+| `legacy_url` | The legacy URL of the post. |
+| `primary_category` | The primary category. |
+| `type` | The content type. |
+| `categories` | The categories of the post. |
+| `member` | The author. |
+| `contributors` | The contributors. |
+| `page_views` | The page views of the post. |
+| `average_time_spent` | The average time that readers spend on the post. |
+| `word_count` | The word count. |
+| `seo_score` | The SEO score. |
+| `first_published_at_datetime` | The date and time of the first publication. |
+| `custom_published_at` | The custom publish date, if you set one. |
+| `published_at_datetime` | The date and time of the latest publication. |
+
+### Content export limits
+
+- The time frame cannot be longer than 30 days. To export a longer period, run more than one export.
+- The end date cannot be in the future.
+
+## Export reader data
+
+Use **Reader Data** to export the readers of your workspace as a CSV file. This card shows only when reader login is turned on.
+
+<Steps>
+  <Step title="Start the export">
+    On the **Reader Data** card, click **Export Data**. Publive DXP starts the export at once. There is no dialog and no filter.
+  </Step>
+  <Step title="Wait for the email">
+    Publive DXP emails you a link to download the CSV file.
+  </Step>
+</Steps>
+
+The CSV file has one row for each reader. Each row has these columns.
+
+| Column | What it holds |
+|---|---|
+| `name` | The reader name. |
+| `email` | The reader email address. |
+| `source` | How the reader signed up. |
+| `segments` | The segments that the reader belongs to. |
+| `user_date_joined` | When the reader created an account. |
+| `newsletter_date_joined` | When the reader subscribed to the newsletter. |
+| `subscription_start_at` | When the reader subscription started. |
+
+Dates use the timezone of your workspace.
+
+## Export form data
+
+Use **Form Data** to export the submissions of one form as a CSV file.
+
+<Steps>
+  <Step title="Open the export dialog">
+    On the **Form Data** card, click **Export Data**. The **Export Data** dialog opens.
+  </Step>
+  <Step title="Select the time frame">
+    Under **Select Time Frame**, choose a start date and an end date. You can pick **Last 7 Days**, **Last 14 Days**, or **Last 30 Days**, or choose your own dates.
+  </Step>
+  <Step title="Select the form">
+    Under **Form Name**, select the form. You can search by name. The **Export Data** button stays off until you select a form.
+  </Step>
+  <Step title="Start the export">
+    Click **Export Data**. Publive DXP shows a confirmation message and emails you a link to download the CSV file.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: export-data-form-dialog.png | /v2/configurations/export-data → click Export Data on the Form Data card | show: Select Time Frame, Form Name with a form selected, and the Cancel and Export Data buttons */}
+
+The CSV file has one row for each submission in the range. The first two columns are **Submission Date** and **Submitted By**. Each field of the form then has its own column. Fields that you deleted from the form are not included. For media fields, the cell holds a link to the file.
+
+The range starts at the beginning of the start date and ends at the end of the end date, in your workspace timezone.
+
+## Related
+
+- [Forms](/dxp/documentation/concepts-features/forms)
+- [Audit logs](/dxp/documentation/concepts-features/audit-logs)
