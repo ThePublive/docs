@@ -23,20 +23,20 @@ Use this guide to learn the layout of the Publive DXP dashboard. At the end, you
 
 ## How the dashboard is organized
 
-Every dashboard page has three areas.
+Every dashboard page has a sidebar and a header. The page area shows the page that you open.
 
 ```mermaid
 flowchart LR
-  A["Sidebar: go to a feature"] --> D["Page area: work on content or settings"]
-  B["Header: switch workspace, Quick Create, profile"] --> D
-  C["Home: start page with shortcuts and news"] --> D
+  A["Sidebar: go to a feature"] --> C["Page area: the page you open"]
+  B["Header: switch workspace, Quick Create, profile"] --> C
+  C --> D["Home: the page you land on"]
 ```
 
 | Area | What it holds |
 | ---- | ------------- |
 | Sidebar | Links to every feature you can use, in groups. |
 | Header | The workspace name, **Quick Create**, the Configuration shortcut (owners and admins), and your profile menu. |
-| Home | The page you see when you sign in. It has shortcuts and product news. |
+| Page area | The page that you open. After you sign in, it shows Home, with shortcuts and product news. |
 
 <Note>
 The dashboard shows each member only the items that their role allows. Some items also depend on workspace settings. You can see which items depend on what in the sections below.
@@ -65,11 +65,11 @@ The dashboard shows each member only the items that their role allows. Some item
     When your role allows none of these tasks, the section does not show.
   </Step>
   <Step title="Check the news tabs">
-    The lower part of Home has three tabs: **Announcements**, **Product Updates**, and **Resources**. A badge on a tab shows how many new items it has. If a tab has no items, it shows a short "No ... here" message.
+    The lower part of Home has three tabs: **announcements**, **product updates**, and **resources**. A badge on a tab shows how many new items it has. If a tab has no items, it shows a message such as "No announcements here".
   </Step>
 </Steps>
 
-{/* SCREENSHOT: dashboard-home.png | /home → sign in and stay on Home | show: greeting, Content Velocity and Average Time To Publish cards, Quick Actions, and the Announcements, Product Updates, and Resources tabs */}
+{/* SCREENSHOT: dashboard-home.png | /home → sign in and stay on Home | show: greeting, Content Velocity and Average Time To Publish cards, Quick Actions, and the announcements, product updates, and resources tabs */}
 
 ## Choose your workspace
 
@@ -206,7 +206,7 @@ Select your avatar in the header. The menu shows your name and email address, an
 
 ## Next steps
 
-- [Core Concepts](/dxp/documentation/getting-started/core-concepts): learn about posts, categories, tags, and content types.
+- [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies): control what each role can do.
 - [Media Library](/dxp/documentation/concepts-features/media-library): manage images and files.
 - [Content Workflows](/dxp/documentation/content-workflows/overview): set up review stages for content.
 - [Custom Entities](/dxp/documentation/concepts-features/custom-entities): define your own content types.
