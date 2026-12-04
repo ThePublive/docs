@@ -41,7 +41,8 @@
               {
                 "group": "Overview",
                 "pages": [
-                  "dxp/index"
+                  "dxp/index",
+                  "dxp/documentation/getting-started/dashboard-overview"
                 ]
               },
               {
