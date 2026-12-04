@@ -1,0 +1,212 @@
+---
+title: "Find your way around the dashboard"
+sidebarTitle: "Dashboard overview"
+description: "Learn where things are in the Publive DXP dashboard: Home, the sidebar, Quick Create, and Configuration."
+---
+
+Use this guide to learn the layout of the Publive DXP dashboard. At the end, you can:
+
+- Find the main areas of the dashboard and say what each one is for.
+- Open the content types, categories, tags, and team pages from the sidebar.
+- Create content and other items from anywhere with **Quick Create**.
+- Find workspace settings on the **Configurations** page.
+- Explain why a colleague sees a menu item that you do not see.
+
+**Who this is for:** new members of a workspace, such as editors and workspace admins.
+
+**Time:** about 10 minutes.
+
+## Prerequisites
+
+- A member account in a workspace, and a way to sign in.
+- Optional: a second member account with a different role, if you want to compare what each role sees.
+
+## How the dashboard is organized
+
+Every dashboard page has a sidebar and a header. The page area shows the page that you open.
+
+```mermaid
+flowchart LR
+  A["Sidebar: go to a feature"] --> C["Page area: the page you open"]
+  B["Header: switch workspace, Quick Create, profile"] --> C
+  C --> D["Home: the page you land on"]
+```
+
+| Area | What it holds |
+| ---- | ------------- |
+| Sidebar | Links to every feature you can use, in groups. |
+| Header | The workspace name, **Quick Create**, the Configuration shortcut (owners and admins), and your profile menu. |
+| Page area | The page that you open. After you sign in, it shows Home, with shortcuts and product news. |
+
+<Note>
+The dashboard shows each member only the items that their role allows. Some items also depend on workspace settings. You can see which items depend on what in the sections below.
+</Note>
+
+## Start from Home
+
+<Steps>
+  <Step title="Open Home">
+    Select **Home** at the top of the sidebar, or select the Publive logo. Home opens with a greeting and the date.
+  </Step>
+  <Step title="Read the content metrics">
+    When your workspace has data, Home shows **Content Velocity** and **Average Time To Publish**. These cards are hidden when there is no data to show.
+  </Step>
+  <Step title="Use the Quick Actions">
+    The **Quick Actions** section shows shortcuts to common tasks. You see only the shortcuts that your role allows.
+
+    | Shortcut | Opens |
+    | -------- | ----- |
+    | **Manage Team Members** | The team list |
+    | **Add Team Member** | The form to add a member |
+    | **Create Category** | The form to add a category |
+    | **Create Tag** | The form to add a tag |
+    | **Check Log Activity** | The Activity Logs page. For details, refer to [Audit logs](/dxp/documentation/concepts-features/audit-logs). |
+
+    When your role allows none of these tasks, the section does not show.
+  </Step>
+  <Step title="Check the news tabs">
+    The lower part of Home has three tabs: **announcements**, **product updates**, and **resources**. A badge on a tab shows how many new items it has. If a tab has no items, it shows a message such as "No announcements here".
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: dashboard-home.png | /home → sign in and stay on Home | show: greeting, Content Velocity and Average Time To Publish cards, Quick Actions, and the announcements, product updates, and resources tabs */}
+
+## Choose your workspace
+
+The workspace name shows in the header, on the right side. A workspace is one publication with its own content, members, and settings.
+
+<Steps>
+  <Step title="Look for the arrow">
+    If you belong to more than one workspace, an arrow shows next to the workspace name. If you belong to one workspace, there is no arrow.
+  </Step>
+  <Step title="Open the list">
+    Select the workspace name. A panel called **My organisations** opens. The current workspace is first in the list and has a check mark.
+  </Step>
+  <Step title="Switch">
+    Search for a workspace, or select one from the list. The dashboard reloads with the content and permissions of that workspace.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: dashboard-workspace-switcher.png | /home → select the workspace name in the header, on an account with more than one workspace | show: the My organisations panel with the search field and the current workspace marked */}
+
+<Note>
+Your role can be different in each workspace. If a menu item is missing after you switch, check your role in that workspace.
+</Note>
+
+## Use the sidebar
+
+The sidebar groups the features by task. The group names show in capital letters.
+
+<Steps>
+  <Step title="Find the Content Creation group">
+    This group has the pages where you write and organize content. Select **Posts** to open a panel next to the sidebar. The panel has:
+
+    - **All Posts** and **Created by me**, which filter the list of posts.
+    - A **Content Type** list: **Article**, **Video**, **Web Story**, **Photo Gallery**, **Live Blog**, **Custom Content** (with **Template Page** and **Blank Canvas**), and **Newsletter**.
+    - Your workspace's own content types, listed by name below the standard types.
+
+    The other items in this group are **Featured Posts**, **Media Library**, **Categories**, **Tags**, **Banners**, **Pages**, and **Forms**.
+  </Step>
+  <Step title="Find the Content distribution group">
+    This group collapses and expands. It can have **All**, **Newsletter**, and **Push Notification**.
+  </Step>
+  <Step title="Find the Content analytics group">
+    This group collapses and expands. It has **Insights**. **Insights** opens in a new browser tab.
+  </Step>
+  <Step title="Find Team and Configuration">
+    At the bottom of the menu, **Team** opens the list of members. **Configuration** opens workspace settings.
+  </Step>
+  <Step title="Use the sidebar footer">
+    Select **View Website** to open your live website in a new tab. Use the arrow button next to it to collapse or expand the sidebar. On a small screen, use the menu button in the header to open the sidebar.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: dashboard-sidebar.png | /home → open Posts in the sidebar | show: the sidebar groups and the panel next to the sidebar with All Posts, Created by me, and the Content Type list */}
+
+### Items that depend on your role or workspace
+
+| Item | When you see it |
+| ---- | --------------- |
+| Any page in the sidebar | Your role allows you to read that feature. A group with no visible items is hidden. |
+| **Posts** and content types | Your role allows you to read that content type. |
+| **Live Blog** | Live blogs are turned on for the workspace. |
+| **Newsletter** (content type, distribution, and Configuration) | Newsletters are turned on for the workspace. |
+| **Push Notification** | A push notification provider is set up for the workspace. |
+| **Forms** | Forms are turned on for the workspace. |
+| **Banners** and **Pages** | The workspace has not retired these pages. |
+| **Team** | Your role allows you to read the member list. |
+| **Configuration** | Your role allows you to manage configuration. |
+| **Insights** | Your role allows you to read Insights. |
+
+For more about roles, refer to [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies).
+
+## Create content with Quick Create
+
+**Quick Create** lets you start a new item from any page, without going to its list first.
+
+<Steps>
+  <Step title="Open the menu">
+    In the header, select the plus-in-a-circle icon. It has no text label. Hold your pointer on it to see the tooltip **Quick Create**.
+  </Step>
+  <Step title="Pick an item">
+    The menu has two groups:
+
+    - **Content Types**: **Article**, **Video**, **Web Story**, **Photo Gallery**, **Live Blog**, and **Newsletter**. Your workspace's own content types show below these, by name.
+    - **Others**: **Member**, **Categories**, and **Tags**.
+
+    Select an item to open its create form.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: dashboard-quick-create.png | /home → select the plus-in-a-circle icon in the header | show: the Quick Create menu with the Content Types and Others groups */}
+
+**Quick Create** shows only the items that your role lets you create. **Live Blog** and **Newsletter** also follow the workspace settings in the table above. If your role cannot create anything in a group, the group does not show.
+
+## Find workspace settings
+
+Use **Configuration** for settings that apply to the whole workspace. Open it with the **Configuration** item in the sidebar. Owners and admins also see a gear icon in the header. The gear icon has no text label. Hold your pointer on it to see the tooltip **configurations**.
+
+The **Configurations** page shows cards in sections. A section and each card show only when your role allows it. Some cards also depend on workspace settings.
+
+| Section | Cards |
+| ------- | ----- |
+| **General** | **Title & Description**, **Site Timezone**, **Publication Language**, **Activity Logs** |
+| **Website** | **Navigation**, **Theme**, **Important links**, **Branding**, **Banners & Announcement** |
+| **Advanced SEO Modules** | **Redirects**, **Smart links**, **Misc** |
+| **Developer Tools** | **API Developer Hub** |
+| **Publive Modules** | **Newsletter**, **Reader**, **AI Modules**, **Push Notification**, **Google News Publication**, **Paywall Configuration** or **Access Wall Configuration**, **Webhook**, **Integrations**, **Content Type**, **Workflows**, **Export Data**, **Communication** |
+| **Account Details** | **Billing** |
+
+{/* SCREENSHOT: dashboard-configurations.png | /configurations → select Configuration in the sidebar | show: the Configurations page with the General, Website, and Advanced SEO Modules sections and their cards */}
+
+Some cards have their own documentation:
+
+- **Activity Logs**: refer to [Audit logs](/dxp/documentation/concepts-features/audit-logs).
+- **Content Type**: refer to [Custom Entities](/dxp/documentation/concepts-features/custom-entities).
+- **Workflows**: refer to [Content Workflows](/dxp/documentation/content-workflows/overview).
+- **Webhook**: refer to [Webhooks](/dxp/documentation/webhooks-integrations/webhooks).
+
+<Note>
+A card for a module that is not turned on for your workspace does not show. To turn on a module, contact [support@thepublive.com](mailto:support@thepublive.com).
+</Note>
+
+## Open your profile
+
+Select your avatar in the header. The menu shows your name and email address, and has two actions:
+
+- **Your Profile** opens your member profile so that you can edit it.
+- **Sign Out** ends your session.
+
+## How you know it worked
+
+- You can open **Posts** and name the content types that your role can use.
+- You can open **Quick Create** and see the items that your role can create.
+- You can open **Configuration** (or know that your role does not include it) and find the section for a setting.
+- You can explain why a colleague with another role sees different sidebar items.
+
+## Next steps
+
+- [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies): control what each role can do.
+- [Media Library](/dxp/documentation/concepts-features/media-library): manage images and files.
+- [Content Workflows](/dxp/documentation/content-workflows/overview): set up review stages for content.
+- [Custom Entities](/dxp/documentation/concepts-features/custom-entities): define your own content types.
