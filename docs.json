@@ -93,6 +93,7 @@
               {
                 "group": "Workspace administration",
                 "pages": [
+                  "dxp/documentation/concepts-features/roles-and-permissions",
                   "dxp/documentation/concepts-features/content-access-policies",
                   "dxp/documentation/concepts-features/audit-logs"
                 ]

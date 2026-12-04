@@ -1,0 +1,138 @@
+---
+title: "Roles and permissions"
+description: "Create custom roles that control what each member can do in the dashboard."
+---
+
+import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
+
+**Roles and permissions** let you control what each member of your workspace can do in the dashboard. A role is a named set of permissions. You give a role to a member, and the member gets the access that the role allows. Workspace admins use custom roles when the system roles do not match how their team works.
+
+## Availability
+
+<CustomEnterprise />
+
+## Before you begin
+
+Your access to roles has three levels:
+
+- **View the list:** members with role read access see the **Roles and Permission** tab and the roles list.
+- **Create, edit, and duplicate:** members with role write access can also create, edit, and duplicate roles. Without this access, the **Actions** column shows **Not Allowed**.
+- **Disable, enable, and delete:** only members with role administration access can do this.
+
+## Open the roles list
+
+To open the list, go to **Team** and select the **Roles and Permission** tab.
+
+{/* SCREENSHOT: roles-list.png | /v2/team-members → click the Roles and Permission tab | show: the roles table with Name, Description, Last updated by, Status, and Actions columns, and the Create Role button */}
+
+The table shows these columns for each role:
+
+| Column | What it shows |
+|---|---|
+| **Name** | The role title. |
+| **Description** | The role description. |
+| **Last updated by** | The member who last changed the role. |
+| **Status** | A switch that shows if the role is enabled or disabled. |
+| **Actions** | The **Edit Role**, **Duplicate Role**, and **Delete Role** buttons. |
+
+If you cannot change a role, the **Actions** column shows **Not Allowed**.
+
+## System roles
+
+System roles come with every workspace. They are the same for all workspaces, so you cannot change them.
+
+- You cannot edit a system role. The **Status** switch for a system role shows the message **System roles are not editable**.
+- You cannot disable or delete a system role.
+- You can duplicate a system role. Use this to start a custom role from a system role.
+
+## Create a role
+
+<Steps>
+  <Step title="Start a new role">
+    On the **Roles and Permission** tab, click **Create Role**.
+  </Step>
+  <Step title="Enter the role details">
+    In **Role Title**, enter a title. In **Role Description**, enter a short description.
+  </Step>
+  <Step title="Choose permissions">
+    Use the **System & Module Permissions** tab and the **Content Permissions** tab to choose what the role can do. To find a permission, use **Search**.
+  </Step>
+  <Step title="Save the role">
+    Click **Save**. To leave without saving, click **Cancel**.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: role-form.png | /v2/team-members/role/create → click Create Role | show: Role Details card with Role Title and Role Description, the Permissions card with Search and the two tabs, and the Cancel and Save buttons */}
+
+### Role form fields
+
+| Field | What it does |
+|---|---|
+| **Role Title** | The name of the role. This field is required. Use only letters, numbers, and single spaces between words. The title cannot start or end with a space. |
+| **Role Description** | A short description of the role. The description can have up to 500 characters. |
+| **Search** | Filters the permission list. |
+
+### Permission tabs
+
+| Tab | What it controls |
+|---|---|
+| **System & Module Permissions** | Access to the dashboard areas and settings. |
+| **Content Permissions** | Access to content types and their actions. For the Allow and Deny rules, see [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies). |
+
+### Save requirements
+
+A role must have at least one permission or one active content policy. If the role has none, the dashboard shows the **No Access Rules Assigned** dialog and does not save the role.
+
+If you leave the form with unsaved changes, the dashboard asks you to confirm.
+
+## Edit a role
+
+<Steps>
+  <Step title="Open the role">
+    On the **Roles and Permission** tab, click **Edit Role** for the role.
+  </Step>
+  <Step title="Change the role">
+    Change the title, the description, or the permissions.
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
+
+## Duplicate a role
+
+Use **Duplicate Role** to make a new role from an existing role.
+
+<Steps>
+  <Step title="Start the copy">
+    On the **Roles and Permission** tab, click **Duplicate Role** for the role you want to copy.
+  </Step>
+  <Step title="Change the copy">
+    Enter a new **Role Title**. Change the description and the permissions as you need.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The dashboard creates a new role. The original role does not change.
+  </Step>
+</Steps>
+
+## Disable and enable a role
+
+Use the **Status** switch to disable a role. A disabled role stays in the list.
+
+- When you add or edit a member, you cannot select a disabled role.
+- When you disable a role, the dashboard shows this message: "Role Disabled Successfully! Existing members are unaffected, but new members will not be assigned to this role."
+- To enable the role again, use the **Status** switch.
+
+## Delete a role
+
+To delete a role, click **Delete Role** and confirm in the **Delete Role** dialog.
+
+<Warning>
+You can only delete a role that no member has. If a member has the role, the dashboard does not delete it. Give those members a different role first, then delete the role. To stop new assignments without deleting the role, [disable it](#disable-and-enable-a-role).
+</Warning>
+
+## Related
+
+- [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies)
+- [Content Workflows](/dxp/documentation/content-workflows/overview)
+- [Audit logs](/dxp/documentation/concepts-features/audit-logs)
