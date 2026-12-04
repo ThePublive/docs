@@ -96,6 +96,12 @@
                   "dxp/documentation/concepts-features/content-access-policies",
                   "dxp/documentation/concepts-features/audit-logs"
                 ]
+              },
+              {
+                "group": "Site settings",
+                "pages": [
+                  "dxp/documentation/site-settings/banners"
+                ]
               }
             ]
           },

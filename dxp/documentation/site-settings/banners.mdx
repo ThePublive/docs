@@ -1,0 +1,146 @@
+---
+title: "Banners and announcements"
+sidebarTitle: "Banners and announcements"
+description: "Show banner images in fixed places on your website pages, and show one announcement bar at the top of your site."
+---
+
+import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
+
+**Banners** let you show an image, with an optional link and an optional end date, in a fixed place on the home, category, article, author, and tag pages of your website. An **announcement** is one line of text, with an optional link and end date, that shows as a bar at the top of your site. Editors and workspace admins use them for offers, campaigns, and notices.
+
+Banners and announcements apply to the website that Publive hosts for your workspace. They are not part of the [Content Delivery API](/dxp/api-reference/content-delivery/README) response for your content.
+
+## Availability
+
+<CustomEnterprise />
+
+## Before you begin
+
+- To see the **Banners** page, your role needs the banner view permission.
+- To change a banner or the announcement, your role needs the banner manage permission. Without it, the fields are read-only.
+- Add your banner images to the [Media Library](/dxp/documentation/concepts-features/media-library) or upload them when you add the banner.
+
+If **Banners** does not show in the sidebar, your role does not include the permission, or the page is turned off for your workspace. Contact [support@thepublive.com](mailto:support@thepublive.com) to check.
+
+## Banners page
+
+To open it, go to **Content Creation** > **Banners**.
+
+The page has three tabs:
+
+| Tab | What it controls |
+|---|---|
+| **Desktop** | Banners that show to readers on a desktop device |
+| **Mobile** | Banners that show to readers on a mobile device |
+| **Announcement** | The announcement bar |
+
+{/* SCREENSHOT: banners-desktop-tab.png | /v2/banners → open the Desktop tab, then the Home Page tab | show: the Left Column and Right Column cards, the size options, and the Save button */}
+
+The **Desktop** and **Mobile** tabs each have one tab for every page type: **Home Page**, **Category Page**, **Article Page**, **Author Page**, and **Tag Page**. Each page type has its own banners and its own **Save** button.
+
+## Banner slots
+
+Each page type has fixed banner slots. Each slot holds one banner.
+
+| Device | Page type | Slots |
+|---|---|---|
+| Desktop | Home, category, author, tag | **Left Column** and **Right Column** |
+| Desktop | Article | **Right Column** only |
+| Mobile | All page types | **Center** only |
+
+Each slot has a fixed width. You choose one of the heights for that width.
+
+| Slot | Width and height options |
+|---|---|
+| **Left Column** (desktop) | 728x90 (default) or 728x180 |
+| **Right Column** (desktop) | 300x50, 300x250 (default), or 300x600 |
+| **Center** (mobile) | 300x50 (default), 300x250, or 300x600 |
+
+The website shows the image at the size you choose. The exact place of each slot on the page depends on the theme of your website.
+
+## Fields
+
+Each slot has these fields:
+
+| Field | What it does |
+|---|---|
+| **Add Banner Image** | Opens the media picker. Choose or upload the banner image. To remove the image, use the delete control on the image. This also clears the URL and expiry date of the slot. |
+| **Banner URL (Optional)** | The link that opens when a reader selects the banner. If you enter an address without `http`, the website adds `https://`. If you leave this field empty, the banner is not a link. |
+| **Set Expiry date (Optional)** | The last day the banner shows. You can only choose a date after today. If you leave this field empty, the banner has no end date. |
+| Size options | The height of the banner. The width is fixed for each slot. |
+
+## Add or change a banner
+
+<Steps>
+  <Step title="Open the page type">
+    Go to **Content Creation** > **Banners**. Open the **Desktop** or **Mobile** tab, then open the tab for the page type, for example **Home Page**.
+  </Step>
+  <Step title="Add the image">
+    In the slot, click **Add Banner Image**. Choose an image from the Media Library or upload a new one.
+  </Step>
+  <Step title="Choose the size">
+    Select one of the size options for the slot.
+  </Step>
+  <Step title="Add a link and an end date (optional)">
+    In **Banner URL (Optional)**, enter the link (**Enter URL**). In **Set Expiry date (Optional)**, choose the last day the banner must show.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The page shows a success message.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: banners-slot-filled.png | /v2/banners → Desktop > Home Page, add an image, a URL, and an expiry date | show: the banner image, the Enter URL field, the date picker, and the selected size */}
+
+Click **Save** on each page type tab that you change. **Save** on one tab does not save changes on another tab.
+
+## Add or change the announcement
+
+<Steps>
+  <Step title="Open the Announcement tab">
+    Go to **Content Creation** > **Banners**, then open the **Announcement** tab.
+  </Step>
+  <Step title="Enter the text">
+    In the **Notification Text** field, enter your message. The field shows a character count and the recommended length is 65 characters.
+  </Step>
+  <Step title="Add a link and an end date (optional)">
+    In **Banner URL (Optional)**, enter the link. In **Set Expiry date (Optional)**, choose the last day the announcement must show.
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: banners-announcement-tab.png | /v2/banners → open the Announcement tab, enter text | show: the Notification Text field with the character count, the URL field, and the date picker */}
+
+Your workspace has one announcement. When you save a new text, it replaces the previous text. The announcement shows as a bar at the top of your website. If you add a link, the bar opens the link in a new browser tab when a reader selects it. If you add no text, no bar shows.
+
+## When a banner stops showing
+
+Your website shows a banner or an announcement until its expiry date has passed. After that date, the website no longer shows it. The saved image and text stay on the **Banners** page, so you can set a new expiry date or replace the content.
+
+## Banner slots in Configurations
+
+The **Configurations** area has a second page that uses the name **Banners & Announcement**. To open it, go to **Configurations** > **Website** > **Banners & Announcement**.
+
+This page does not show the image banners and announcement from the **Banners** page. It lists the content slots of your website theme, which you can fill with an image, rich text, or custom code.
+
+The list has these columns:
+
+| Column | What it shows |
+|---|---|
+| **Position** | The place of the slot on the page |
+| **Banner slot Name** | The name of the slot |
+| **Status** | A switch that makes the slot active or inactive |
+| **Slot Type** | **Image**, **RichTextSnippet**, or **CustomCodeSnippet** |
+| **Updated On** | The date of the last change |
+| **Updated By** | The member who made the last change |
+| **Actions** | An edit control to open the slot |
+
+To find a slot, enter text in **Search here...**. The list shows 10 slots on each page. If you have the banner manage permission, you can change the **Status** switch and edit a slot. Each slot can also have override rules that show different content for chosen categories, tags, or authors.
+
+{/* SCREENSHOT: banner-slots-list.png | /v2/configurations/banner → open the page | show: the Search here... field, the table columns, and the Status switches */}
+
+## Related
+
+- [Media Library](/dxp/documentation/concepts-features/media-library)
+- [Core concepts](/dxp/documentation/getting-started/core-concepts)
