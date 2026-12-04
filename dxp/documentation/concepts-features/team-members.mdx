@@ -63,13 +63,13 @@ Each filter returns you to page 1 of the results.
     Fill in **Email**, **Name**, **Role**, and **Slug**. These fields are required. Optionally, upload a profile picture. See [Member fields](#member-fields).
   </Step>
   <Step title="Save">
-    Click **Save**. The dashboard sends the new member an email. Tell the member to check their email and log in.
+    Click **Save**. If the role is not **Contributor**, the dashboard sends the new member an email. Tell the member to check their email and log in.
   </Step>
 </Steps>
 
 {/* SCREENSHOT: team-members-add-member.png | /v2/team-members/create → Team > Add Team Member | show: the Email, Name, Role and Slug fields and the Cancel and Save buttons */}
 
-If the email address already belongs to an account, that account is added to your workspace with the role you choose.
+If the email address already belongs to an account, that account is added to your workspace with the role you choose. If that account is active in another workspace, the member gets an email that says they were added to your workspace, not an invite. A member who has the **Contributor** role gets no email.
 
 ## Member fields
 
