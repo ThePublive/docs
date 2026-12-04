@@ -26,7 +26,7 @@ Publive saves these settings for your workspace. Publive-hosted websites read th
 | Branding | Applied by the site. | Returned in [Publisher Data](/dxp/api-reference/content-delivery/publisher-data). Your frontend must use the logos, colors, and fonts. |
 
 <Note>
-The Navbar endpoint returns a not-found error until you save at least one navigation tab. The Footer endpoint returns a not-found error until you save a footer.
+The Navbar endpoint returns a not-found error until you save at least one navigation tab. The Footer endpoint returns a not-found error while the workspace has no footer set up.
 </Note>
 
 To learn how headless sites use these endpoints, see [Decoupled Frontend Infrastructure](/dxp/documentation/guides/decoupled-frontend/decoupled-frontend-infra).
@@ -59,7 +59,7 @@ Publive rejects a link that points to a `publive.io` address.
 
 #### Limits and behavior
 
-- A menu can have two levels only: a tab and its child tabs. If a move would create a third level, the dashboard shows an error and does not move the tab.
+- The menu supports two levels: a tab and its child tabs. If you edit a tab so that it lands on a third level, the dashboard shows an error.
 - Your changes stay in the dashboard until you click **Save**. Leaving the page with unsaved changes shows a browser warning.
 - Changes to the navbar show at once on critical pages. Other pages update when their cache clears.
 - When you delete a tab that has child tabs, you can click **Keep Links Delete Dropdown**. This removes the tab but keeps its links.
@@ -105,7 +105,7 @@ The **Footer** tab edits the site footer. Each area is a panel that you expand. 
 {/* SCREENSHOT: website-navigation-footer.png | /v2/configurations/navigation → open the Footer tab | show: the footer panels and the Preview and Save buttons */}
 
 <Note>
-The **Footer** tab shows only for workspaces that have the current footer format. If you do not see the tab, contact [support@thepublive.com](mailto:support@thepublive.com).
+The **Footer** tab opens empty until a footer has been set up for the workspace. If it is empty and you need a footer, you can contact [support@thepublive.com](mailto:support@thepublive.com).
 </Note>
 
 ## Theme
@@ -150,7 +150,7 @@ Open **Accent Colour**.
 
 ### Fonts
 
-Open **Font Family**. Choose a **Heading Font** and a **Body Font** from a list of Google fonts. The default for both is Poppins. Click a font in **Most Used fonts** to apply it to both.
+Open **Font Family**. Choose a font in **Choose Heading Font** and in **Choose Body Font** from a list of Google fonts. The default for both is Poppins. Click a font in **Most Used fonts** to apply it to both.
 
 ### Social links
 
