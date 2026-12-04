@@ -1,0 +1,104 @@
+---
+title: "Billing"
+description: "View your workspace invoices, download them, and set the email addresses that receive invoice emails."
+---
+
+The **Billing** page shows the invoices for your workspace and the email addresses that receive invoice emails. Owners and Admins use it to check what is paid and what is due.
+
+You cannot pay an invoice on this page. The page has no payment button.
+
+## Before you begin
+
+- Your workspace must be linked to a billing account. If it is not, the page shows an error. Contact [support@thepublive.com](mailto:support@thepublive.com) to fix this.
+- Your member role must be **Owner** or **Admin**. Billing data does not load for other roles.
+- Your role must also have a billing permission. Members without it see an access error when they open the page.
+- To save recipients or download invoices, your role needs the highest billing permission level (manage). Members with a lower level can see the page but cannot change or download anything.
+
+## Open the Billing page
+
+Go to **Configurations** > **Account Details** > **Billing**.
+
+{/* SCREENSHOT: billing-overview.png | /v2/configurations/billing → Configurations > Account Details > Billing | show: recipients box, Cancel and Save buttons, invoice table, Show All Invoices link */}
+
+The page has three parts:
+
+- The recipients box at the top.
+- The invoice table.
+- The **Show All Invoices** link below the table.
+
+## Invoice table
+
+The table lists the invoices that are not yet fully paid and up to five paid invoices. It does not list every invoice. To see the full history, use [Show all invoices](#show-all-invoices).
+
+Invoice data can take up to 10 minutes to update after a change in the billing system.
+
+| Column | What it shows |
+|---|---|
+| **Invoice Date** | The date of the invoice. |
+| **Invoice Id** | The invoice number. |
+| **Total amount** | The full amount of the invoice. |
+| **Partial paid amount** | The total minus the remaining balance. Shows `-` when the invoice balance is zero or empty. |
+| **Due Date** | The date by which you must pay. |
+| **Date Paid** | The date of the last payment. Shows `-` when there is none. |
+| **Status** | The payment status of the invoice. See the next table. |
+| **Due Days** | The number of due days that the billing system reports for the invoice. Shows `-` when there is none. |
+| **Download** | A link that opens the invoice in a new browser tab. |
+
+### Invoice status
+
+The table lists partially paid invoices, unpaid invoices, and up to five paid invoices. The **Status** column has a badge for only three statuses.
+
+| Badge | Meaning |
+|---|---|
+| **Paid** | The billing system reports the invoice as paid. |
+| **Over Due** | The billing system reports the invoice as overdue. |
+| **Failed** | The billing system reports the invoice as failed. |
+
+<Note>
+Other open invoices, for example an unpaid invoice that is not yet due or a partially paid invoice, can show no badge. For these rows, the **Status** cell can be empty.
+</Note>
+
+## Download an invoice
+
+Click **Download** in the row of the invoice. The invoice opens in a new browser tab.
+
+Only members with the manage billing permission see the **Download** link. For other members, the column shows `-`.
+
+## Set the invoice email recipients
+
+The recipients box shows the email addresses on your workspace billing account. The field label is **Specify Recipients (separate by ,)**.
+
+<Steps>
+  <Step title="Open the recipients box">
+    Go to **Configurations** > **Account Details** > **Billing**.
+  </Step>
+  <Step title="Add the addresses">
+    Type one or more email addresses in the box. Separate each address with a comma.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The page shows the message "Email saved successfully!".
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: billing-recipients.png | /v2/configurations/billing → type a new address in the recipients box | show: recipients box with a comma-separated list and the enabled Save button */}
+
+Keep these points in mind:
+
+- **Cancel** appears next to **Save** for members with manage access. It does not change anything on this page. It does not reset the box.
+- **Save** stays disabled until you change the text in the box.
+- **Save** adds only the new addresses. It does not remove an address that you delete from the box.
+- The page does not validate addresses before it saves them. Check each address for typing errors.
+- If the save fails, the page shows an error and the list does not change.
+
+To remove an address from the billing account, contact [support@thepublive.com](mailto:support@thepublive.com).
+
+## Show all invoices
+
+Click **Show All Invoices** below the table. The link opens the Publive invoice portal in a new browser tab. Use it when you need an invoice that is not in the table.
+
+Every member who can open the Billing page can see this link.
+
+## Related
+
+- [Audit logs](/dxp/documentation/concepts-features/audit-logs)
+- [Content access policies](/dxp/documentation/concepts-features/content-access-policies)
