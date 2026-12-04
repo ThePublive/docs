@@ -37,7 +37,7 @@ Invoice data can take up to 10 minutes to update after a change in the billing s
 | **Invoice Date** | The date of the invoice. |
 | **Invoice Id** | The invoice number. |
 | **Total amount** | The full amount of the invoice. |
-| **Partial paid amount** | The part of the total that you already paid. Shows `-` when nothing is paid. |
+| **Partial paid amount** | The total minus the remaining balance. Shows `-` when the invoice balance is zero or empty. |
 | **Due Date** | The date by which you must pay. |
 | **Date Paid** | The date of the last payment. Shows `-` when there is none. |
 | **Status** | The payment status of the invoice. See the next table. |
@@ -46,14 +46,16 @@ Invoice data can take up to 10 minutes to update after a change in the billing s
 
 ### Invoice status
 
-| Status | Meaning |
+The table lists partially paid invoices, unpaid invoices, and up to five paid invoices. The **Status** column has a badge for only three statuses.
+
+| Badge | Meaning |
 |---|---|
-| **Paid** | You paid the invoice in full. |
-| **Over Due** | The due date passed and the invoice is not paid. |
-| **Failed** | The invoice shows a failed state. |
+| **Paid** | The billing system reports the invoice as paid. |
+| **Over Due** | The billing system reports the invoice as overdue. |
+| **Failed** | The billing system reports the invoice as failed. |
 
 <Note>
-The page only labels these three statuses. An invoice with any other status can show an empty **Status** badge.
+Other open invoices, for example an unpaid invoice that is not yet due or a partially paid invoice, can show no badge. For these rows, the **Status** cell can be empty.
 </Note>
 
 ## Download an invoice
@@ -82,6 +84,7 @@ The recipients box shows the email addresses on your workspace billing account. 
 
 Keep these points in mind:
 
+- **Cancel** appears next to **Save** for members with manage access. It does not change anything on this page. It does not reset the box.
 - **Save** stays disabled until you change the text in the box.
 - **Save** adds only the new addresses. It does not remove an address that you delete from the box.
 - The page does not validate addresses before it saves them. Check each address for typing errors.
