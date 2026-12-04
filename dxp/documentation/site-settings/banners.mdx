@@ -6,7 +6,7 @@ description: "Show banner images in fixed places on your website pages, and show
 
 import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
 
-**Banners** let you show an image, with an optional link and an optional end date, in a fixed place on the home, category, article, author, and tag pages of your website. An **announcement** is one line of text, with an optional link and end date, that shows as a bar at the top of your site. Editors and workspace admins use them for offers, campaigns, and notices.
+**Banners** let you show an image, with an optional link and an optional end date, in a fixed place on the home, category, article, author, and tag pages of your website. An **announcement** is one line of text, with an optional link and end date, that shows as a bar at the top of your site.
 
 Banners and announcements apply to the website that Publive hosts for your workspace. They are not part of the [Content Delivery API](/dxp/api-reference/content-delivery/README) response for your content.
 
@@ -34,7 +34,7 @@ The page has three tabs:
 | **Mobile** | Banners that show to readers on a mobile device |
 | **Announcement** | The announcement bar |
 
-{/* SCREENSHOT: banners-desktop-tab.png | /v2/banners → open the Desktop tab, then the Home Page tab | show: the Left Column and Right Column cards, the size options, and the Save button */}
+{/* SCREENSHOT: banners-desktop-tab.png | /v2/banners → open the Desktop tab, then the Home Page tab | show: the Left Column and Right Column cards, the size options, and the Save button on the Desktop tab */}
 
 The **Desktop** and **Mobile** tabs each have one tab for every page type: **Home Page**, **Category Page**, **Article Page**, **Author Page**, and **Tag Page**. Each page type has its own banners and its own **Save** button.
 
@@ -64,8 +64,8 @@ Each slot has these fields:
 
 | Field | What it does |
 |---|---|
-| **Add Banner Image** | Opens the media picker. Choose or upload the banner image. To remove the image, use the delete control on the image. This also clears the URL and expiry date of the slot. |
-| **Banner URL (Optional)** | The link that opens when a reader selects the banner. If you enter an address without `http`, the website adds `https://`. If you leave this field empty, the banner is not a link. |
+| **Add Banner Image** | Opens the media picker. Choose or upload the banner image. To remove the image, use the delete control on the image. This also clears the URL and expiry date in the form. Then click **Save**. |
+| **Banner URL (Optional)** | The link that opens when a reader selects the banner. Enter the full address, starting with `https://`. If the address has no `http` in it, the website adds `https://` for you. If you leave this field empty, the banner is not a link. |
 | **Set Expiry date (Optional)** | The last day the banner shows. You can only choose a date after today. If you leave this field empty, the banner has no end date. |
 | Size options | The height of the banner. The width is fixed for each slot. |
 
@@ -82,14 +82,16 @@ Each slot has these fields:
     Select one of the size options for the slot.
   </Step>
   <Step title="Add a link and an end date (optional)">
-    In **Banner URL (Optional)**, enter the link (**Enter URL**). In **Set Expiry date (Optional)**, choose the last day the banner must show.
+    In **Banner URL (Optional)**, enter the link in the field with the placeholder **Enter URL**. In **Set Expiry date (Optional)**, choose the last day the banner must show.
   </Step>
   <Step title="Save">
     Click **Save**. The page shows a success message.
   </Step>
 </Steps>
 
-{/* SCREENSHOT: banners-slot-filled.png | /v2/banners → Desktop > Home Page, add an image, a URL, and an expiry date | show: the banner image, the Enter URL field, the date picker, and the selected size */}
+{/* SCREENSHOT: banners-slot-filled.png | /v2/banners → Desktop > Home Page, add an image, a URL, and an expiry date | show: the banner image, the field with the Enter URL placeholder, the date picker, and the selected size */}
+
+{/* SCREENSHOT: banners-mobile-tab.png | /v2/banners → open the Mobile tab, then the Home Page tab | show: the Center slot card, the size options, and the Save button */}
 
 Click **Save** on each page type tab that you change. **Save** on one tab does not save changes on another tab.
 
@@ -100,7 +102,7 @@ Click **Save** on each page type tab that you change. **Save** on one tab does n
     Go to **Content Creation** > **Banners**, then open the **Announcement** tab.
   </Step>
   <Step title="Enter the text">
-    In the **Notification Text** field, enter your message. The field shows a character count and the recommended length is 65 characters.
+    In the text box (placeholder **Notification Text**), enter your message. The text box shows a character count and the recommended length is 65 characters.
   </Step>
   <Step title="Add a link and an end date (optional)">
     In **Banner URL (Optional)**, enter the link. In **Set Expiry date (Optional)**, choose the last day the announcement must show.
@@ -110,19 +112,21 @@ Click **Save** on each page type tab that you change. **Save** on one tab does n
   </Step>
 </Steps>
 
-{/* SCREENSHOT: banners-announcement-tab.png | /v2/banners → open the Announcement tab, enter text | show: the Notification Text field with the character count, the URL field, and the date picker */}
+{/* SCREENSHOT: banners-announcement-tab.png | /v2/banners → open the Announcement tab, enter text | show: the text box with the Notification Text placeholder and the character count, the URL field, and the date picker */}
 
 Your workspace has one announcement. When you save a new text, it replaces the previous text. The announcement shows as a bar at the top of your website. If you add a link, the bar opens the link in a new browser tab when a reader selects it. If you add no text, no bar shows.
 
 ## When a banner stops showing
 
-Your website shows a banner or an announcement until its expiry date has passed. After that date, the website no longer shows it. The saved image and text stay on the **Banners** page, so you can set a new expiry date or replace the content.
+Your website shows a banner or an announcement up to and including its expiry date. After that date, the website stops showing it. The website can take up to a day to update.
+
+After a banner expires, its saved image and link stay on the **Banners** page. You can set a new expiry date or replace the content. After the announcement expires, the **Announcement** tab is empty. Enter the text again to show a new announcement.
 
 ## Banner slots in Configurations
 
 The **Configurations** area has a second page that uses the name **Banners & Announcement**. To open it, go to **Configurations** > **Website** > **Banners & Announcement**.
 
-This page does not show the image banners and announcement from the **Banners** page. It lists the content slots of your website theme, which you can fill with an image, rich text, or custom code.
+This page does not show the image banners and announcement from the **Banners** page. It lists the content slots of your website theme, which hold an image, rich text, or custom code.
 
 The list has these columns:
 
@@ -131,7 +135,7 @@ The list has these columns:
 | **Position** | The place of the slot on the page |
 | **Banner slot Name** | The name of the slot |
 | **Status** | A switch that makes the slot active or inactive |
-| **Slot Type** | **Image**, **RichTextSnippet**, or **CustomCodeSnippet** |
+| **Slot Type** | **Image**, **RichTextSnippet**, or **CustomCodeSnippet** for new content. Older slots can also show **Video**. |
 | **Updated On** | The date of the last change |
 | **Updated By** | The member who made the last change |
 | **Actions** | An edit control to open the slot |
