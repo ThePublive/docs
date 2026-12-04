@@ -20,3 +20,56 @@ Publive includes AI features built directly into the editor to help content team
     Surfaces relevant tags from your workspace's tag library inside the Tags field — click the AI icon to get suggestions based on your post content.
   </Card>
 </CardGroup>
+
+## AI Internal Links
+
+The editor toolbar for the post **Content** field includes an **AI Internal Links** button. It suggests links to other posts in your workspace, based on the key phrases in your content.
+
+To get suggestions:
+
+<Steps>
+  <Step title="Save the post">
+    The post must have an ID, so save it first. If you click the button before then, the dashboard asks you to add a title.
+  </Step>
+  <Step title="Add content">
+    Write some content in the editor. If the **Content** field is empty, the dashboard asks you to add content.
+  </Step>
+  <Step title="Click AI Internal Links">
+    The dashboard shows **Fetching Internal links** while it looks for matches.
+  </Step>
+</Steps>
+
+The suggestions appear in the **AI Internal Linking** panel in the right column of the post page. Each group shows a key phrase and the posts you can link to it. If the dashboard finds no matches, it shows **No Internal Links found**.
+
+{/* SCREENSHOT: ai-internal-links-toolbar.png | /posts/create → open an article, write content, point at the toolbar | show: the AI Internal Links button in the editor toolbar */}
+{/* SCREENSHOT: ai-internal-links-panel.png | /posts/create → save an article with content, click AI Internal Links | show: the AI Internal Linking panel with key phrases and suggested links */}
+
+<Note>
+  The toolbar also has an **Internal Links** button. It does not use AI. It opens a dialog where you search for a post by title or URL and insert a link to it.
+</Note>
+
+The button appears in the **Content** field of the post editor. It does not appear in other rich-text fields, such as category descriptions.
+
+## AI Modules settings
+
+Workspace-level AI and content modules are in **Configuration** > **Publive Modules** > **AI Modules**. The card on the Configuration page reads "Enhance functionality with AI".
+
+The **AI Modules** page lists these modules:
+
+| Module | What it does | Settings |
+|--------|--------------|----------|
+| **Quick Stories** | Turns long articles into short Quick Stories for a faster reading experience. | **Enable Quick Stories** switch |
+| **Read Aloud** | Lets readers listen to spoken versions of your content. | **Read Aloud** switch and **Select Voice gender** (**Female** or **Male**) |
+
+Open a module to see its settings. Change the setting and confirm to save it. The dashboard then shows a message such as **Quick Stories Configuration updated successfully**.
+
+{/* SCREENSHOT: ai-modules-settings.png | /v2/configurations/ai-module | show: the Quick Stories and Read Aloud modules on the AI Modules page */}
+{/* SCREENSHOT: ai-modules-read-aloud.png | /v2/configurations/ai-module → open Read Aloud | show: the Read Aloud switch and the Select Voice gender field */}
+
+### Who can change these settings
+
+Access to the page depends on the permissions in your role. Members who can view AI Modules can open the page but cannot change anything. The switches and the voice field are disabled for them. Members who can manage AI Modules can change the settings.
+
+<Note>
+  This page does not list AI Copilot, AI Tag Suggestion, or AI Internal Links.
+</Note>
