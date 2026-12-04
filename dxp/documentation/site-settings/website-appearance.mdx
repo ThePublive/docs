@@ -1,0 +1,164 @@
+---
+title: "Navigation, theme and branding"
+sidebarTitle: "Navigation, theme and branding"
+description: "Set the menus, footer, reader options, logos, colors, and fonts that your workspace's website uses."
+---
+
+import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
+
+The **Website** settings control how your site looks and how readers move around it. Use **Navigation** for the top menu and the footer. Use **Theme** for reader options such as infinite scroll. Use **Branding** for logos, colors, fonts, and social links.
+
+Editors and workspace admins use these settings. Members with view access can open the pages. Members with manage access can change and save them.
+
+## Availability
+
+<CustomEnterprise />
+
+## Where the settings apply
+
+Publive saves these settings for your workspace. Publive-hosted websites read them and apply them. A headless website gets the same values from the Content Delivery API, but your frontend decides how to use them.
+
+| Setting | Publive-hosted website | Headless website |
+|---|---|---|
+| Navigation tabs | Rendered as the site menu. | Read from the [Navbar](/dxp/api-reference/content-delivery/navbar) endpoint. |
+| Footer | Rendered as the site footer. | Read from the [Footer](/dxp/api-reference/content-delivery/footer) endpoint. |
+| Theme options | Applied by the site. | Returned with the workspace settings in [Publisher Data](/dxp/api-reference/content-delivery/publisher-data). Your frontend must implement the behavior. |
+| Branding | Applied by the site. | Returned in [Publisher Data](/dxp/api-reference/content-delivery/publisher-data). Your frontend must use the logos, colors, and fonts. |
+
+<Note>
+The Navbar endpoint returns a not-found error until you save at least one navigation tab. The Footer endpoint returns a not-found error until you save a footer.
+</Note>
+
+To learn how headless sites use these endpoints, see [Decoupled Frontend Infrastructure](/dxp/documentation/guides/decoupled-frontend/decoupled-frontend-infra).
+
+## Navigation
+
+To open it, go to **Configurations** > **Website** > **Navigation**. The page has two tabs: **Navbar** and **Footer**.
+
+{/* SCREENSHOT: website-navigation-navbar.png | /v2/configurations/navigation → open Navigation, stay on the Navbar tab | show: the tab list with Tab Name and Link columns, the move up and down arrows, and the Add tab and Save buttons */}
+
+### Navbar
+
+The **Navbar** tab lists your top-menu tabs in the order that readers see them. A tab can have child tabs, which readers see as a dropdown.
+
+| Field | What it does |
+|---|---|
+| **Tab Name** | The label that readers see. Required. |
+| **Link ( Optional )** | The address the tab opens. |
+| **Select Parent Tab (Optional)** | Puts this tab under another tab as a dropdown item. |
+| **Open in New Tab (Optional)** | Opens the link in a new browser tab. Off by default. |
+
+#### What a tab can link to
+
+A link is free text. You cannot pick a category, tag, or page from a list. Enter one of these:
+
+- A full address that starts with `http`, for example `https://www.example.com/about`.
+- A path on your own site that starts with `/`, for example `/about`.
+
+Publive rejects a link that points to a `publive.io` address.
+
+#### Limits and behavior
+
+- A menu can have two levels only: a tab and its child tabs. If a move would create a third level, the dashboard shows an error and does not move the tab.
+- Your changes stay in the dashboard until you click **Save**. Leaving the page with unsaved changes shows a browser warning.
+- Changes to the navbar show at once on critical pages. Other pages update when their cache clears.
+- When you delete a tab that has child tabs, you can click **Keep Links Delete Dropdown**. This removes the tab but keeps its links.
+
+### Add a navigation tab
+
+<Steps>
+  <Step title="Open the Navbar tab">
+    Go to **Configurations** > **Website** > **Navigation**, then stay on **Navbar**.
+  </Step>
+  <Step title="Add the tab">
+    Click **Add tab**. In the **Add New Item** dialog, enter a **Tab Name**. Add a **Link ( Optional )**, a parent tab, or **Open in New Tab (Optional)** if you need them.
+  </Step>
+  <Step title="Create the tab">
+    Click **Create New Tab**.
+  </Step>
+  <Step title="Set the order">
+    Use the up and down arrows next to a tab name to move it.
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: website-navigation-add-item.png | /v2/configurations/navigation → click Add tab | show: the Add New Item dialog with Tab Name, Link, Select Parent Tab, and Open in New Tab fields */}
+
+### Footer
+
+The **Footer** tab edits the site footer. Each area is a panel that you expand. Most panels have an **Update Preview** button. Click **Preview** to scroll to the footer preview, and click **Save** to publish your changes.
+
+| Panel | What it does |
+|---|---|
+| **Add logo & Short Bio** | Sets a footer logo and a short bio of up to 150 characters. |
+| **Accent Colour** | Sets the footer **Accent Colour** and **Text Colour**. |
+| **Show Newsletter** | Toggles the newsletter in the footer. |
+| **Show Social Links** | Adds social links to the footer. |
+| **Show App Links** | Adds links to your Android and iOS apps. Each link must start with `http`. |
+| **Add Quick Links** | Groups links under menu titles. A link must start with `http` or `/`. |
+| **Show Latest stories** | Toggles the latest stories section. |
+| **Add Affiliate / Sister Websites** | Lists related websites. Each link must start with `http`. |
+| **Add copyright Text** | Sets the copyright line. |
+
+{/* SCREENSHOT: website-navigation-footer.png | /v2/configurations/navigation → open the Footer tab | show: the footer panels and the Preview and Save buttons */}
+
+<Note>
+The **Footer** tab shows only for workspaces that have the current footer format. If you do not see the tab, contact [support@thepublive.com](mailto:support@thepublive.com).
+</Note>
+
+## Theme
+
+To open it, go to **Configurations** > **Website** > **Theme**. Each option is a panel. Expand it, change the setting, and confirm to save.
+
+| Option | What it does |
+|---|---|
+| **Infinite Scroll** | Gives readers continuous browsing, so they do not click for the next page. |
+| **Allow Copy Content** | Lets readers copy text from articles. |
+| **In Article - Read More Button** | Shows a **Read More** button in articles. |
+| **Enable Ticker** | Shows the latest stories in a scrolling bar at the top of the site. This option shows only for some site templates. |
+| **Home Page Category Configuration** | Sets which categories appear on the home page, and in what order. Select categories, then reorder them. |
+
+{/* SCREENSHOT: website-theme.png | /v2/configurations/theme → open Theme | show: the option panels, with Infinite Scroll expanded */}
+
+## Branding
+
+To open it, go to **Configurations** > **Website** > **Branding**.
+
+{/* SCREENSHOT: website-branding.png | /v2/configurations/branding → open Branding | show: the Upload Logo, Accent Colour, Font Family, and Social Links panels */}
+
+### Logo and favicon
+
+Open **Upload Logo**.
+
+| Field | What it does |
+|---|---|
+| **Logo: Light Mode** | Your main logo. Required. |
+| **Logo: Dark Mode (Optional)** | A logo for dark backgrounds. |
+| **Favicon** | The small icon in the browser tab. Required. The recommended size is 64x64. |
+
+### Colors
+
+Open **Accent Colour**.
+
+| Field | What it does |
+|---|---|
+| **Accent Color** | Your brand color. The site uses it for buttons and links. |
+| **Dark Mode Accent Color (Optional)** | The brand color in dark mode. It shows only for some site templates. |
+| **Navbar Color** | The background color of the navigation bar. |
+
+### Fonts
+
+Open **Font Family**. Choose a **Heading Font** and a **Body Font** from a list of Google fonts. The default for both is Poppins. Click a font in **Most Used fonts** to apply it to both.
+
+### Social links
+
+Open **Social Links** to add links to your social profiles. A link must be a valid address of fewer than 255 characters. You cannot add the same link twice, and you cannot add a platform that Publive does not support. You can add links for Facebook, Instagram, Twitter (X), LinkedIn, YouTube, Reddit, Whatsapp, Thread, and Telegram.
+
+## Related
+
+- [Navbar endpoint](/dxp/api-reference/content-delivery/navbar)
+- [Footer endpoint](/dxp/api-reference/content-delivery/footer)
+- [Publisher Data endpoint](/dxp/api-reference/content-delivery/publisher-data)
+- [Decoupled Frontend Infrastructure](/dxp/documentation/guides/decoupled-frontend/decoupled-frontend-infra)
