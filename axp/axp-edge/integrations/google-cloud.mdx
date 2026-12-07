@@ -4,7 +4,7 @@ sidebarTitle: "Deploy on Google Cloud"
 description: "Route AI agent traffic to AXP Edge from the URL map of a Google Cloud external Application Load Balancer with Cloud CDN."
 ---
 
-This guide adds one backend service and two route rules to the global external Application Load Balancer that already serves your domain through Cloud CDN. The route rules check the user-agent and the preview header of each request. Requests from known AI agents (GPTBot, ClaudeBot, PerplexityBot, and similar) and preview requests go to the Publive CDS backend instead of your origin. All other requests (human visitors and SEO bots) go to your origin as before.
+This guide adds one backend service and two route rules to the global external Application Load Balancer that already serves your domain through Cloud CDN. The route rules check the user-agent and the preview header of each request. Requests from known AI agents (GPTBot, ClaudeBot, PerplexityBot, and similar) go to the Publive CDS backend. Preview requests also go to CDS. All other requests (human visitors and SEO bots) go to your origin as before.
 
 There is no code to deploy. The load balancer makes the routing decision with URL map rules, so there is no per-request compute cost.
 
@@ -54,7 +54,7 @@ graph LR
 A request goes to AXP Edge only when all of these conditions are true:
 
 - The hostname matches a host rule that uses the path matcher with the AXP Edge rules.
-- The method is not `POST`, `PUT`, `PATCH`, `DELETE`, or `OPTIONS`. In practice, this means `GET` or `HEAD`.
+- The method is not `POST`, `PUT`, `PATCH`, `DELETE`, or `OPTIONS`. This leaves `GET` and `HEAD` requests.
 - The path is not a static asset (`.js`, `.css`, images, fonts, and similar).
 - The request does not have the header `x-pl-skip: 1`.
 - The request does not have the header `x-pl-fetch` (the loop guard).
@@ -131,7 +131,7 @@ The load balancer overwrites a client header that has the same name as a custom 
       --global-network-endpoint-group
     ```
 
-    `{hostname}` is a load balancer variable. It sends the original `Host` header of the request, for example `www.example.com`, to CDS. You cannot change the `Host` header in the URL map for an internet NEG, so the backend service sets it to `cds.thepublive.com`.
+    `{hostname}` is a load balancer variable. It sends the original `Host` header of the request, for example `www.example.com`, to CDS. You cannot change the `Host` header in the URL map for an internet NEG. For this reason, the backend service sets it to `cds.thepublive.com`.
 
     <Warning>
       Do not turn on Cloud CDN for `axp-cds`. CDS caches agent views itself. With Cloud CDN off, the load balancer never stores an agent response in your cache.
@@ -349,7 +349,7 @@ curl -svo /dev/null https://www.example.com/pricing \
   --header "user-agent: ChatGPT-User"
 ```
 
-```
+```text
 < HTTP/2 200
 < x-pl-request-id: 50fce12d
 < via: 1.1 google
@@ -421,7 +421,7 @@ If you already use a global external Application Load Balancer, this integration
 
 These items show up on your bill:
 
-- **CDS page fetches.** When CDS builds or refreshes an agent view, it requests the page from your domain through your load balancer. It renders the page in a headless browser, which also loads the scripts, stylesheets, and images of the page. These are ordinary requests and egress on your load balancer and Cloud CDN. For pages that CDS can build, this happens one time for each page refresh, not for each agent visit. For pages that CDS cannot build (404 pages, non-HTML responses, timeouts), it happens on each agent visit. Exclude non-HTML paths (see the notes in step 4).
+- **CDS page fetches.** When CDS builds or refreshes an agent view, it requests the page from your domain through your load balancer. It renders the page in a headless browser, which also loads the scripts, stylesheets, and images of the page. These are ordinary requests and egress on your load balancer and Cloud CDN. For pages that CDS can build, this happens once for each page refresh, not for each agent visit. For pages that CDS cannot build (404 pages, non-HTML responses, timeouts), it happens on each agent visit. Exclude non-HTML paths (see the notes in step 4).
 - **Responses from CDS.** The agent view goes back to the AI agent through your load balancer, as load balancer data processing and egress. Cloud CDN does not cache it, so there is no cache fill.
 
 ## Limitations
@@ -447,7 +447,7 @@ The Cloudflare, CloudFront, and Akamai integrations catch a CDS error and serve 
 - An internet NEG does not support retry policies, health checks, or outlier detection.
 - A custom error response policy can only serve a fixed error object. It cannot send the original request to your origin.
 
-So the AI agent receives the CDS response. In practice:
+The AI agent receives the CDS response. This means:
 
 - If CDS is down or cannot be reached, the agent gets the error.
 - The first time CDS sees a page, it fetches it from your origin. If your origin returns anything other than a `200` HTML page, the agent gets a `424`. This includes real 404 pages and non-HTML responses at routed paths.
