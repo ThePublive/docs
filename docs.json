@@ -476,7 +476,8 @@
                   "axp/axp-edge/integrations/fastly",
                   "axp/axp-edge/integrations/akamai",
                   "axp/axp-edge/integrations/f5-xc",
-                  "axp/axp-edge/integrations/azure-front-door"
+                  "axp/axp-edge/integrations/azure-front-door",
+                  "axp/axp-edge/integrations/google-cloud"
                 ]
               },
               {

@@ -1,0 +1,482 @@
+---
+title: "Deploy AXP Edge with Google Cloud"
+sidebarTitle: "Deploy on Google Cloud"
+description: "Route AI agent traffic to AXP Edge from the URL map of a Google Cloud external Application Load Balancer with Cloud CDN."
+---
+
+This guide adds one backend service and two route rules to the global external Application Load Balancer that already serves your domain through Cloud CDN. The route rules check the user-agent and the preview header of each request. Requests from known AI agents (GPTBot, ClaudeBot, PerplexityBot, and similar) and preview requests go to the Publive CDS backend instead of your origin. All other requests (human visitors and SEO bots) go to your origin as before.
+
+There is no code to deploy. The load balancer makes the routing decision with URL map rules, so there is no per-request compute cost.
+
+<Note>
+  This guide targets the **global external Application Load Balancer**. The **classic** Application Load Balancer does not support regular expressions or path templates in URL maps, so it cannot run this setup. If you use the classic load balancer, [migrate to the global external Application Load Balancer](https://docs.cloud.google.com/load-balancing/docs/https/migrate-to-global) first. Google made regular-expression header matching generally available on the global external Application Load Balancer on October 12, 2026.
+</Note>
+
+<Note>
+  Make sure that `PubliveBot/1.0 (+https://axp.thepublive.com/bot)` is not blocked by your Cloud Armor security policies or your origin. CDS fetches your pages through your load balancer to build the agent view. If PubliveBot is blocked, nothing works.
+</Note>
+
+<Note>
+  Make sure that LLM user agents (GPTBot, ClaudeBot, PerplexityBot, and similar) are not blocked in your Cloud Armor policies, in `robots.txt`, or at your origin. Check the preconfigured WAF rules too, for example scanner detection. If Cloud Armor blocks a bot request, that request cannot go to AXP Edge.
+</Note>
+
+## Prerequisites
+
+- A global external Application Load Balancer (load balancing scheme `EXTERNAL_MANAGED`) that serves your domain, and permission to edit its URL map and create backend services and network endpoint groups (NEGs).
+- A URL map whose path matcher for your domain uses `routeRules`, or agreement from your team to convert its `pathRules` to `routeRules`. See [step 3](#set-up-the-integration).
+- No `regexMatch` or `regexRewrite` already in the URL map. A global external Application Load Balancer allows only one regular expression per URL map, and this integration uses it. See [Limitations](#limitations).
+- The [gcloud CLI](https://docs.cloud.google.com/sdk/docs/install), authenticated to the project of the load balancer.
+- Your Publive Edge CDS API key. Publive issues a key for each client. If you do not have one, [contact Publive](https://axp.thepublive.com/contact).
+
+## How routing works
+
+### Components
+
+```mermaid
+graph LR
+    Visitor["Visitor"] --> LB["Application Load Balancer<br/>+ Cloud CDN"]
+    LB -->|"AI agent"| CDS["Publive CDS"]
+    LB -->|"Everyone else"| Origin["Your origin"]
+
+    style CDS fill:#3B82F6,color:#fff
+    style Origin fill:#10B981,color:#fff
+```
+
+| Component | Role |
+| --- | --- |
+| **Application Load Balancer** | Your existing load balancer. Two route rules in its URL map send each request to CDS or to your origin. |
+| **`axp-cds` backend service** | A new backend service with an internet NEG that points to `cds.thepublive.com`. Cloud CDN is off on it. It adds the Publive headers to each request. |
+| **Your origin** | Serves humans and SEO bots exactly as today, with your existing Cloud CDN cache. |
+| **Publive CDS** | Serves AI agents an agent-optimized version of your page. It fetches the original page from your site (through your load balancer) when it builds or refreshes the agent view. |
+
+### Rule decision
+
+A request goes to AXP Edge only when all of these conditions are true:
+
+- The hostname matches a host rule that uses the path matcher with the AXP Edge rules.
+- The method is not `POST`, `PUT`, `PATCH`, `DELETE`, or `OPTIONS`. In practice, this means `GET` or `HEAD`.
+- The path is not a static asset (`.js`, `.css`, images, fonts, and similar).
+- The request does not have the header `x-pl-skip: 1`.
+- The request does not have the header `x-pl-fetch` (the loop guard).
+- The user-agent contains a known AI agent or PubliveBot, or the request has the header `x-pl-preview: 1`.
+
+All other requests go to your origin as before.
+
+URL map route rules use priorities. The rule with the lowest number that matches is the only rule that applies. This integration uses that order to express "not":
+
+```mermaid
+graph TD
+    Req["Request"] --> Bypass{"Priority 10:<br/>static asset or x-pl-skip: 1?"}
+    Bypass -->|"Yes"| Origin["Your origin"]
+    Bypass -->|"No"| Agent{"Priority 20:<br/>AI agent or x-pl-preview: 1,<br/>no x-pl-fetch, GET or HEAD?"}
+    Agent -->|"Yes"| CDS["Publive CDS"]
+    Agent -->|"No"| Origin
+
+    style CDS fill:#3B82F6,color:#fff
+    style Origin fill:#10B981,color:#fff
+```
+
+A preview request with `x-pl-skip: 1` goes to your origin, because the bypass rule has a lower priority number. Do not send both headers together.
+
+Every routed request goes to CDS at `/axp/view/` followed by the original path. A **URL rewrite** with `pathPrefixRewrite` adds the prefix, so `www.example.com/pricing` becomes `cds.thepublive.com/axp/view/pricing`. This matches the [Akamai](/axp/axp-edge/integrations/akamai) integration.
+
+<Warning>
+  Google Cloud has no per-request origin failover for an internet NEG. Unlike the Cloudflare, CloudFront, and Akamai integrations, a CDS error goes back to the AI agent. It does not fall back to your origin. Human visitors are never affected, because their requests never match these rules. See [Failover](#failover).
+</Warning>
+
+### Header reference
+
+| Header | Set by | Read by |
+| --- | --- | --- |
+| `x-pl-fetch` | CDS, when it fetches your pages | Route rule (loop guard, presence only) |
+| `x-pl-preview` | Client | Route rule (preview match) |
+| `x-pl-skip` | Client | Route rule (bypass) |
+| `x-pl-api-key`, `x-pl-host` | `axp-cds` backend service | CDS backend only |
+| `User-Agent` | AI agent (forwarded as-is by the load balancer) | Route rule, CDS backend |
+| `x-pl-request-id` | CDS backend | Nothing (output tag for verification) |
+
+The load balancer overwrites a client header that has the same name as a custom request header on the backend service. A client cannot spoof `x-pl-api-key` or `x-pl-host`.
+
+## Set up the integration
+
+<Steps>
+  <Step title="Create the CDS backend service">
+    Create a global internet NEG that points to CDS:
+
+    ```bash
+    gcloud compute network-endpoint-groups create axp-cds-neg \
+      --global \
+      --network-endpoint-type=internet-fqdn-port
+
+    gcloud compute network-endpoint-groups update axp-cds-neg \
+      --global \
+      --add-endpoint="fqdn=cds.thepublive.com,port=443"
+    ```
+
+    Create a backend service for it, with Cloud CDN off and the Publive headers:
+
+    ```bash
+    gcloud compute backend-services create axp-cds \
+      --global \
+      --load-balancing-scheme=EXTERNAL_MANAGED \
+      --protocol=HTTPS \
+      --no-enable-cdn \
+      --custom-request-header="Host: cds.thepublive.com" \
+      --custom-request-header="x-pl-api-key: <EDGE_CDS_API_KEY>" \
+      --custom-request-header="x-pl-host: {hostname}"
+
+    gcloud compute backend-services add-backend axp-cds \
+      --global \
+      --network-endpoint-group=axp-cds-neg \
+      --global-network-endpoint-group
+    ```
+
+    `{hostname}` is a load balancer variable. It sends the original `Host` header of the request, for example `www.example.com`, to CDS. You cannot change the `Host` header in the URL map for an internet NEG, so the backend service sets it to `cds.thepublive.com`.
+
+    <Warning>
+      Do not turn on Cloud CDN for `axp-cds`. CDS caches agent views itself. With Cloud CDN off, the load balancer never stores an agent response in your cache.
+    </Warning>
+
+    <Note>
+      The API key is stored in the backend service configuration. Anyone with read access to load balancing resources in your Google Cloud project can see it. Restrict access with IAM, and rotate the key through Publive if it is exposed.
+    </Note>
+  </Step>
+  <Step title="Export the URL map">
+    Find the URL map of your load balancer, then export it to a file:
+
+    ```bash
+    gcloud compute url-maps list
+
+    gcloud compute url-maps export <URL_MAP_NAME> \
+      --global \
+      --destination=url-map.yaml
+
+    cp url-map.yaml url-map-original.yaml
+    ```
+
+    Keep `url-map-original.yaml` unchanged. You use it for [Rollback](#rollback).
+
+    In `url-map.yaml`, find the `hostRules` entry for your domain, and the `pathMatchers` entry that it names. You add the AXP Edge rules to that path matcher.
+  </Step>
+  <Step title="Convert pathRules to routeRules (if needed)">
+    A path matcher can use `pathRules` or `routeRules`, but not both. If your path matcher has only a `defaultService`, or already uses `routeRules`, go to the next step.
+
+    If it uses `pathRules`, convert each path rule to a route rule. Give each one a priority number above `20`, so the AXP Edge rules come first. Use `prefixMatch` for a path that ends in `/*`, and `fullPathMatch` for an exact path:
+
+    ```yaml
+    # Before
+    pathRules:
+    - paths: ['/blog/*']
+      service: projects/<PROJECT_ID>/global/backendServices/blog
+
+    # After
+    routeRules:
+    - priority: 100
+      matchRules:
+      - prefixMatch: /blog/
+      service: projects/<PROJECT_ID>/global/backendServices/blog
+    ```
+
+    <Note>
+      Route rules apply the first match by priority. Path rules apply the longest matching path. If two of your path rules overlap, give the longer path the lower priority number.
+    </Note>
+  </Step>
+  <Step title="Add the AXP Edge route rules">
+    Add these two rules to the `routeRules` list of the path matcher. Replace `<PROJECT_ID>` and `<ORIGIN_BACKEND_SERVICE>`. The origin backend service is the `defaultService` of the path matcher.
+
+    ```yaml url-map.yaml expandable
+    routeRules:
+    # Static assets and x-pl-skip always go to the origin.
+    - priority: 10
+      matchRules:
+      - prefixMatch: /
+        headerMatches:
+        - headerName: x-pl-skip
+          exactMatch: "1"
+      - pathTemplateMatch: /**.js
+      - pathTemplateMatch: /**.css
+      - pathTemplateMatch: /**.map
+      - pathTemplateMatch: /**.json
+      - pathTemplateMatch: /**.xml
+      - pathTemplateMatch: /**.txt
+      - pathTemplateMatch: /**.rss
+      - pathTemplateMatch: /**.atom
+      - pathTemplateMatch: /**.webmanifest
+      - pathTemplateMatch: /**.ico
+      - pathTemplateMatch: /**.png
+      - pathTemplateMatch: /**.jpg
+      - pathTemplateMatch: /**.jpeg
+      - pathTemplateMatch: /**.gif
+      - pathTemplateMatch: /**.svg
+      - pathTemplateMatch: /**.webp
+      - pathTemplateMatch: /**.avif
+      - pathTemplateMatch: /**.woff
+      - pathTemplateMatch: /**.woff2
+      - pathTemplateMatch: /**.ttf
+      - pathTemplateMatch: /**.mp4
+      - pathTemplateMatch: /**.webm
+      - pathTemplateMatch: /**.mp3
+      - pathTemplateMatch: /**.pdf
+      - pathTemplateMatch: /**.zip
+      service: projects/<PROJECT_ID>/global/backendServices/<ORIGIN_BACKEND_SERVICE>
+
+    # AI agents and preview requests go to CDS.
+    - priority: 20
+      matchRules:
+      - prefixMatch: /
+        headerMatches:
+        - headerName: user-agent
+          regexMatch: '(?i).*(gptbot|oai-searchbot|chatgpt-user|claudebot|claude-user|claude-searchbot|anthropic-ai|perplexitybot|perplexity-user|publivebot).*'
+        - headerName: x-pl-fetch
+          presentMatch: true
+          invertMatch: true
+        - {headerName: ':method', exactMatch: POST, invertMatch: true}
+        - {headerName: ':method', exactMatch: PUT, invertMatch: true}
+        - {headerName: ':method', exactMatch: PATCH, invertMatch: true}
+        - {headerName: ':method', exactMatch: DELETE, invertMatch: true}
+        - {headerName: ':method', exactMatch: OPTIONS, invertMatch: true}
+      - prefixMatch: /
+        headerMatches:
+        - headerName: x-pl-preview
+          exactMatch: "1"
+        - headerName: x-pl-fetch
+          presentMatch: true
+          invertMatch: true
+        - {headerName: ':method', exactMatch: POST, invertMatch: true}
+        - {headerName: ':method', exactMatch: PUT, invertMatch: true}
+        - {headerName: ':method', exactMatch: PATCH, invertMatch: true}
+        - {headerName: ':method', exactMatch: DELETE, invertMatch: true}
+        - {headerName: ':method', exactMatch: OPTIONS, invertMatch: true}
+      service: projects/<PROJECT_ID>/global/backendServices/axp-cds
+      routeAction:
+        urlRewrite:
+          pathPrefixRewrite: /axp/view/
+    ```
+
+    Keep `publivebot` in the user-agent list. Publive's connection check identifies itself as PubliveBot, and the dashboard shows your CDN as connected only when that request gets to CDS. The `x-pl-fetch` condition stops CDS's own page fetches, which also use PubliveBot, from looping back into CDS.
+
+    <Note>
+      Several `matchRules` in one route rule are OR-ed. The conditions inside one match rule are AND-ed. This is why the two match rules of the priority 20 rule each repeat the loop guard and method conditions.
+    </Note>
+
+    <Note>
+      The method check excludes methods instead of allowing `GET` and `HEAD`, because the URL map has only one regular expression and the user-agent match uses it. The skip check is a separate bypass rule, so a request without an `x-pl-skip` header cannot affect the match.
+    </Note>
+
+    <Note>
+      Add or remove AI agents in the regular expression for each domain. Keep it to 250 characters or fewer. Path templates are case-sensitive, so `/**.jpg` does not match `photo.JPG`. If your site serves uppercase extensions, add them as separate templates. A path matcher allows at most 100 path templates.
+    </Note>
+
+    <Note>
+      If your site serves non-HTML content at paths without a file extension, such as `/feed/` or `/wp-json/`, add a `prefixMatch` for each one to the priority 10 rule. CDS only builds agent views of HTML pages. Other content returns an error to the agent (see [Failover](#failover)).
+    </Note>
+  </Step>
+  <Step title="Validate the URL map">
+    Add tests to the end of `url-map.yaml`, then validate the file before you apply it. Validation does not change your load balancer.
+
+    ```yaml url-map.yaml
+    tests:
+    - description: AI agent goes to CDS
+      host: www.example.com
+      path: /pricing
+      headers:
+      - {name: user-agent, value: 'Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)'}
+      service: projects/<PROJECT_ID>/global/backendServices/axp-cds
+      expectedOutputUrl: https://www.example.com/axp/view/pricing
+    - description: Static asset from an AI agent goes to origin
+      host: www.example.com
+      path: /app.js
+      headers:
+      - {name: user-agent, value: 'Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)'}
+      service: projects/<PROJECT_ID>/global/backendServices/<ORIGIN_BACKEND_SERVICE>
+    - description: Human goes to origin
+      host: www.example.com
+      path: /pricing
+      headers:
+      - {name: user-agent, value: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'}
+      service: projects/<PROJECT_ID>/global/backendServices/<ORIGIN_BACKEND_SERVICE>
+    ```
+
+    ```bash
+    gcloud compute url-maps validate \
+      --global \
+      --source=url-map.yaml \
+      --load-balancing-scheme=EXTERNAL_MANAGED
+    ```
+
+    Replace `www.example.com` with your domain. If a test fails, the output shows which rule matched. Fix the rules before you continue.
+
+    The `/app.js` test confirms that your load balancer accepts the `/**.js` suffix templates. If validation rejects them, [contact Publive](https://axp.thepublive.com/contact) before you continue.
+  </Step>
+  <Step title="Import the URL map">
+    Remove the `tests` section if you do not want to keep it, then apply the file:
+
+    ```bash
+    gcloud compute url-maps import <URL_MAP_NAME> \
+      --global \
+      --source=url-map.yaml
+    ```
+
+    URL map changes usually take a few minutes to propagate to all Google Front Ends.
+
+    <Tip>
+      If you have a staging load balancer, apply the change there first and run the checks in [Verify](#verify).
+    </Tip>
+  </Step>
+  <Step title="Check Cloud Armor">
+    Open **Network Security → Cloud Armor policies** and find the policies attached to your origin backend service. Make sure no rule blocks AI agent user-agents or PubliveBot. CDS fetches your pages through your origin backend service, so PubliveBot must pass its policy.
+
+    You do not have to attach a policy to `axp-cds`. If you attach one, make sure it allows the same user-agents.
+  </Step>
+</Steps>
+
+## Verify
+
+- **Bot traffic**: a request with an AI agent user-agent returns `x-pl-request-id`, which shows that CDS served it.
+- **Human traffic**: a normal browser request has no `x-pl-request-id`, and its content and response time do not change.
+- **Uppercase user-agent**: a request with `user-agent: GPTBOT` returns `x-pl-request-id`. This shows that the `(?i)` flag works.
+- **Preview**: a request with a normal browser user-agent and `x-pl-preview: 1` returns `x-pl-request-id`.
+- **HEAD requests**: a `HEAD` request with an AI agent user-agent returns `x-pl-request-id`.
+- **POST requests**: a `POST` request with an AI agent user-agent has no `x-pl-request-id`.
+- **Static asset**: a request for a `.js` or `.css` file with an AI agent user-agent has no `x-pl-request-id`.
+- **Skip**: a bot request with `x-pl-skip: 1` has no `x-pl-request-id`.
+- **Loop guard**: a bot request with `x-pl-fetch: 1` has no `x-pl-request-id`.
+- **Right page**: request two different page URLs with a bot user-agent and make sure you get two different pages. This shows that the URL rewrite keeps the original path.
+- **Encoded paths**: if your site has URLs with non-ASCII characters or spaces, request one with a bot user-agent and make sure you get that page, not a `424`.
+
+```bash
+curl -svo /dev/null https://www.example.com/pricing \
+  --header "user-agent: ChatGPT-User"
+```
+
+```
+< HTTP/2 200
+< x-pl-request-id: 50fce12d
+< via: 1.1 google
+```
+
+`via: 1.1 google` shows that the request went through the Google Cloud load balancer, not directly to your origin.
+
+For the other checks:
+
+```bash
+# Uppercase user-agent: expect x-pl-request-id
+curl -svo /dev/null https://www.example.com/pricing \
+  --header "user-agent: GPTBOT"
+
+# Preview: non-bot user-agent with the preview header
+curl -svo /dev/null https://www.example.com/pricing \
+  --header "user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" \
+  --header "x-pl-preview: 1"
+
+# HEAD: bot user-agent
+curl -sI https://www.example.com/pricing \
+  --header "user-agent: ChatGPT-User"
+
+# POST: expect no x-pl-request-id
+curl -svo /dev/null -X POST https://www.example.com/pricing \
+  --header "user-agent: ChatGPT-User"
+
+# Static asset: expect no x-pl-request-id
+curl -svo /dev/null https://www.example.com/<PATH_TO_A_JS_FILE> \
+  --header "user-agent: ChatGPT-User"
+
+# Skip: expect no x-pl-request-id
+curl -svo /dev/null https://www.example.com/pricing \
+  --header "user-agent: ChatGPT-User" \
+  --header "x-pl-skip: 1"
+
+# Loop guard: expect no x-pl-request-id
+curl -svo /dev/null https://www.example.com/pricing \
+  --header "user-agent: PubliveBot/1.0 (+https://axp.thepublive.com/bot)" \
+  --header "x-pl-fetch: 1"
+```
+
+Routing status also shows on the **Integrations** page of the AXP dashboard, in the **Configurations** group of the sidebar. It turns green when Publive's connection check, a PubliveBot request to the homepage of your registered domain, comes back with `x-pl-request-id`. The check follows redirects. Use only hostnames that are registered with Publive in the host rules for this path matcher. CDS returns `403` for any other hostname.
+
+## Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| Bot request not routed (no `x-pl-request-id`, origin response) | Wait a few minutes after the import. Make sure the host rule for your domain uses the path matcher with the AXP Edge rules. |
+| Lowercase bot user-agent routed, uppercase not | The `(?i)` flag is missing from the regular expression. |
+| URL map import fails with a regular expression error | The URL map already has a regular expression, or the load balancer is classic. See [Limitations](#limitations). |
+| URL map import fails with a `pathRules` error | The path matcher still has `pathRules`. Convert them in step 3. |
+| `403` from Google (`via: 1.1 google`, no `x-pl-request-id`) | A Cloud Armor policy blocks the user-agent. Allow AI agents and PubliveBot. |
+| `401` from CDS | Check the `x-pl-api-key` custom request header on `axp-cds`. |
+| `403` from CDS | Register the hostname with Publive, including any `www.` prefix. |
+| `424` from CDS | CDS could not fetch the page. Allow PubliveBot at your origin and in Cloud Armor, or exclude non-HTML paths. |
+| `502` on every bot request | The internet NEG endpoint or the `Host` custom request header on `axp-cds` is wrong. |
+| `404` on every bot request | The URL rewrite is missing, or it uses `pathTemplateRewrite` with a wrong template. Use `pathPrefixRewrite: /axp/view/`. |
+| Static assets go to CDS | A path template does not match the case of the extension. Add the uppercase form. |
+| Dashboard status not green | Add `publivebot` to the regular expression. |
+
+## Cost
+
+If you already use a global external Application Load Balancer, this integration adds no fixed cost:
+
+- URL map route rules, backend services, and internet NEGs have no separate charge. See [Cloud Load Balancing pricing](https://cloud.google.com/load-balancing/pricing).
+- There is no compute cost for the routing decision. The load balancer evaluates the rules as part of each request.
+- Agent requests already go through your load balancer. The routing adds only load balancer data processing and internet egress for the request to CDS. This is a very small amount for `GET` and `HEAD`. See [network pricing](https://cloud.google.com/vpc/network-pricing).
+
+These items show up on your bill:
+
+- **CDS page fetches.** When CDS builds or refreshes an agent view, it requests the page from your domain through your load balancer. It renders the page in a headless browser, which also loads the scripts, stylesheets, and images of the page. These are ordinary requests and egress on your load balancer and Cloud CDN. For pages that CDS can build, this happens one time for each page refresh, not for each agent visit. For pages that CDS cannot build (404 pages, non-HTML responses, timeouts), it happens on each agent visit. Exclude non-HTML paths (see the notes in step 4).
+- **Responses from CDS.** The agent view goes back to the AI agent through your load balancer, as load balancer data processing and egress. Cloud CDN does not cache it, so there is no cache fill.
+
+## Limitations
+
+- **One regular expression for each URL map.** A global external Application Load Balancer allows one regular expression in each URL map, with at most 250 characters, and Google cannot increase this limit. The user-agent match uses it. All hostnames that use AXP Edge must share the path matcher that holds the AXP Edge rules. If your URL map already uses a regular expression, see [Use an edge extension instead](#use-an-edge-extension-instead).
+- **One origin for the bypass rule.** The priority 10 rule sends static assets to one backend service. If your path matcher sends different paths to different backend services, copy those path-to-backend mappings into separate bypass rules with priorities below `20`.
+- **Case-sensitive path templates.** `/**.jpg` does not match `.JPG`. Add the uppercase forms that your site uses.
+- **Query strings are not used.** CDS builds one agent view for each path, so `/article?id=1` and `/article?id=2` get the same page. Do not route paths that select content by query string.
+- **Global external Application Load Balancer only.** The classic Application Load Balancer, Firebase Hosting rewrites, and Cloud Run services without a load balancer cannot run this setup. To use AXP Edge with them, put a global external Application Load Balancer in front of your site, or [contact Publive](https://axp.thepublive.com/contact).
+
+### Use an edge extension instead
+
+<Accordion title="If your URL map already uses its regular expression">
+  A [Service Extensions edge extension](https://docs.cloud.google.com/service-extensions/docs/lb-extensions-overview) can replace the regular expression. A small Wasm plugin runs before the URL map, checks the user-agent, and sets a header for AI agents, for example `x-pl-agent: 1`. The priority 20 rule then matches that header with `exactMatch` instead of the regular expression.
+
+  Google charges for plugin invocations. See [Service Extensions pricing](https://cloud.google.com/service-extensions/pricing). This option adds a Wasm build step and an Artifact Registry repository. Before you use it, [contact Publive](https://axp.thepublive.com/contact).
+</Accordion>
+
+## Failover
+
+The Cloudflare, CloudFront, and Akamai integrations catch a CDS error and serve the request from your origin. Google Cloud cannot do this for this setup:
+
+- An internet NEG does not support retry policies, health checks, or outlier detection.
+- A custom error response policy can only serve a fixed error object. It cannot send the original request to your origin.
+
+So the AI agent receives the CDS response. In practice:
+
+- If CDS is down or cannot be reached, the agent gets the error.
+- The first time CDS sees a page, it fetches it from your origin. If your origin returns anything other than a `200` HTML page, the agent gets a `424`. This includes real 404 pages and non-HTML responses at routed paths.
+- CDS follows redirects from your origin, so the agent receives the final page at the original URL.
+
+Human visitors are never affected. To take AXP Edge out of the path, follow [Rollback](#rollback).
+
+If your site needs per-request failover for agent traffic, [contact Publive](https://axp.thepublive.com/contact) before you go live.
+
+## Rollback
+
+Import the original URL map file that you saved when you [exported the URL map](#set-up-the-integration):
+
+```bash
+gcloud compute url-maps import <URL_MAP_NAME> \
+  --global \
+  --source=url-map-original.yaml
+```
+
+You can also delete the priority 10 and priority 20 rules from the current URL map and import it again. Traffic goes back to your origin when the change propagates, usually in a few minutes. There is no origin-side state to undo. You can keep the `axp-cds` backend service and the internet NEG. They have no effect when no rule uses them.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="AXP Edge dashboard" icon="gauge" href="/axp/axp-edge/dashboard">
+    Monitor agent traffic and manage optimization rules.
+  </Card>
+
+  <Card title="Keep AXP Edge in sync with your CDN" icon="arrows-rotate" href="/axp/axp-edge/integrations/cache-invalidation">
+    Purge the AXP Edge cache together with your Cloud CDN cache on every publish.
+  </Card>
+</CardGroup>
