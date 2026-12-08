@@ -548,7 +548,7 @@
                 "properties": {
                   "title": { "type": "string" },
                   "content": { "type": "string" },
-                  "status": { "type": "string", "enum": ["Draft", "Published", "Scheduled", "Approval Pending"] },
+                  "status": { "type": "string", "enum": ["Draft", "Published", "Scheduled", "Approval Pending", "Update"], "description": "`Published` publishes the post and sets the publish date to the current time. `Update` applies your changes to an already published post: the post stays `Published` and keeps its original publish date. If the post is not currently published (for example, a draft or an unpublished post), `Update` acts as `Published`." },
                   "custom_published_at": { "type": "string" },
                   "primary_category": { "type": "integer" },
                   "contributors": { "type": "string" },
