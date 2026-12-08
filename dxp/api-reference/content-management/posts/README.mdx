@@ -14,7 +14,7 @@ Posts are the primary content entity in Publive. They support multiple content t
 | `english_title` | string | No | Yes | English headline (for slug generation) |
 | `slug` | string | No | — | URL-friendly identifier (auto-generated) |
 | `type` | string | No | Yes | `Article`, `Video`, `Web Story`, `Gallery`, `LiveBlog`, `CustomPage`, `BlankPage` |
-| `status` | string | Yes | Yes | `Draft`, `Published`, `Scheduled`, `Approval Pending`. In a request, you can also send `Update`. Refer to [Status values](#status-values) |
+| `status` | string | Yes | Yes | `Draft`, `Published`, `Scheduled`, `Approval Pending`. In a request, you can also send `Update`. Refer to [Status values](#status-values). |
 | `primary_category` | integer | No | Yes | Category ID (mandatory for publishing) |
 | `contributors` | string | Yes | Yes | Comma-separated author IDs (e.g., `"12,15,27"`) |
 | `content` | string (HTML) | Yes | No | Post body content |
@@ -68,7 +68,7 @@ curl -X PATCH "https://cms.thepublive.com/publisher/<PUBLISHER_ID>/post/<POST_ID
 ```
 
 <Note>
-If the post was never published, `Update` acts as `Published`. The API publishes the post and sets the publish date to the current time. The same occurs when you send `Update` to create a post.
+If the post is not currently published (for example, a draft or an unpublished post), `Update` acts as `Published`. The API publishes the post and sets the publish date to the current time. The same occurs when you send `Update` to create a post.
 </Note>
 
 <Tip>
