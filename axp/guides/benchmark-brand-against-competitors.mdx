@@ -26,7 +26,7 @@ Use this guide to see how often AI assistants recommend your brand when buyers a
 flowchart LR
   A["Brand Profile<br/>and competitors"] --> B["Topics"]
   B --> C["Prompts<br/>(manual, CSV, suggestions)"]
-  C --> D["AXP runs prompts<br/>every 12 hours"]
+  C --> D["AXP runs prompts<br/>every 24 hours"]
   D --> E["Brand Visibility<br/>leaderboard and head-to-head"]
   E --> F["Weak topics"]
   F --> C
@@ -68,7 +68,7 @@ flowchart LR
     Each accepted prompt counts toward your [prompt limit](/axp/monitor/track-prompts#prompt-limit). Keep 5 to 15 prompts for each topic, so that each topic has enough responses to compare.
   </Step>
   <Step title="Wait for the first runs">
-    AXP sends each tracked prompt to ChatGPT and Gemini every 12 hours. After the first run, the metric columns on the **Tracking** tab show values.
+    AXP sends each tracked prompt to ChatGPT and Gemini every 24 hours. After the first run, the metric columns on the **Tracking** tab show values.
 
     Check for prompts that have no answered responses or a low **Web search** value. A low web search value means that the platform answers from its own knowledge. These prompts can change more slowly.
   </Step>
