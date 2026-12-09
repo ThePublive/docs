@@ -37,19 +37,19 @@ A task is not available to a member when the role does not have its tick. The da
 | **Topic** | **Create** | Add a topic. Rename a topic. | The buttons are hidden. |
 | **Topic** | **Delete** | Delete a topic. | **Delete** is not in the topic menu. |
 | **Brand Profile** | **Read** | Open **Brand Profile** as a read-only page. | **Brand Profile** is not in the sidebar. The page URL shows **Access Denied**. |
-| **Brand Profile** | **Create** | Save the profile, click **Generate Summary**, change the logo, and add, edit, and delete competitors. | The page is read-only. |
+| **Brand Profile** | **Create** | Save the profile, click **Generate Summary**, change the logo, and add, edit, and delete competitors. | The page does not let the member change anything. |
 | **Content Page** | **Read** | Open **AXP Edge** → **Content**. See the URL list and the before/after view. Download the list. | **AXP Edge** is not in the sidebar. The page URL shows **Access Denied**. |
 | **Content Page** | **Create** | Enable AXP Edge for a page that is not optimized yet, with the wand icon. | The wand icon is hidden. |
 | **Content Optimization** | **Read** | Open **Optimizations** and its review lists. | **Optimizations** is not in the sidebar. |
 | **Content Optimization** | **Create** | Edit a suggestion, with the pencil icon in the expanded row. | The pencil icon is hidden. |
 | **Content Optimization** | **Publish** | Apply and ignore suggestions. Select rows, and click **Apply N selected**. | The actions and the checkboxes are hidden. |
 | **Global Rules** | **Read** | Open the **Global Rules** tab and see **Default serving behaviour**. | The tab is hidden. The page URL shows **Access Denied**. |
-| **Global Rules** | **Create** | Change and save **Default serving behaviour**. | The options are disabled. |
+| **Global Rules** | **Create** | Change and save **Default serving behaviour**. | The options do not work. |
 | **URL Pattern Override** | **Read** | See the **URL pattern overrides** card on **Global Rules**. Download the list. | The card is hidden. |
-| **URL Pattern Override** | **Create** | Add, edit, and reorder URL patterns. Use the **Exclude** icon on the AXP Edge **Content** tab. | The buttons are hidden. The **Exclude** icon shows, but it is disabled. |
+| **URL Pattern Override** | **Create** | Add, edit, and reorder URL patterns. Use the **Exclude** icon on the AXP Edge **Content** tab. | The buttons are hidden. The **Exclude** icon shows, but it does not work. |
 | **URL Pattern Override** | **Delete** | Delete a URL pattern override. | **Delete** is hidden. |
 | **AXP Edge Configuration** | **Read** | Open **Integrations**. | **Integrations** is not in the sidebar. |
-| **AXP Edge Configuration** | **Create** | Turn on and off the six **Enable** switches on **Optimizations**. Change integration settings. | The switches are disabled. |
+| **AXP Edge Configuration** | **Create** | Turn on and off the six **Enable** switches on **Optimizations**. Change integration settings. | The switches do not work. |
 
 - **Delete** and **Publish** have no effect on **Brand Profile**, **Content Page**, and **Topic** (**Publish**). **Publish** also has no effect on **Global Rules** and **URL Pattern Override**.
 - **Connection Status** has no permission. Every member can open it.
@@ -81,9 +81,9 @@ A task is not available to a member when the role does not have its tick. The da
 ## Limits
 
 - Some pages show `Request failed with status code 403` when a member does not have a tick that the page needs.
-- Roles that already had the older AXP permissions keep them. The older permissions are `axp_prompt.manage`, `axp_content.manage`, `brand_profile.manage`, `axp_global_rules.view`, `axp_global_rules.manage`, `axp.configuration.read`, and `axp.configuration.manage`. They show only on the roles that already have them, and you can clear them. Use **Content Permissions** for new roles.
+- Roles that already had older AXP permissions keep them. The older permissions show only on the roles that have them, and you can clear them. Use **Content Permissions** for new roles.
 
-## Related pages
+## Next steps
 
 - [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies)
 - [AXP dashboard](/axp/axp-edge/dashboard)
