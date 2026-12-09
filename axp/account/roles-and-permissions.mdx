@@ -1,0 +1,89 @@
+---
+title: "Roles and permissions"
+description: "Choose the role ticks that give each member access to the AXP pages and tasks that they need."
+---
+
+Use roles to control who can see and change each part of Publive AXP. A member sees only the pages and buttons that their role allows. This page shows which tick gives access to which task.
+
+## Set permissions for a role
+
+1. In the dashboard, switch to **DXP**. Then open **Team** → **Roles and Permission**.
+2. Create a role, or click the pencil icon to edit a role.
+3. Under **System & Module Permissions**, open **AXP**. It has one tick: **Read AXP Analytics**.
+4. Under **Content Permissions**, open **Custom Content Type**. It has one row for each AXP area. Each row has **Create**, **Read**, **Delete**, and **Publish**.
+5. Click **Save**.
+
+<Note>
+  A member sees a change after they reload the page or sign in again.
+</Note>
+
+- The **Super Admin**, **Admin**, and **Owner** roles already have every tick on all 10 AXP areas.
+- When you tick **Read** or **Create**, the dashboard also ticks the field-level boxes of that area. Leave them as they are.
+- When you create a role, give it at least one **System & Module Permissions** tick. You can clear the tick after you save the role.
+- A member with no AXP ticks does not see the AXP switch.
+
+## What each tick gives
+
+A task is not available to a member when the role does not have its tick. The dashboard hides the button, or the page shows **Access Denied**.
+
+| Area | Tick | A member can | Without the tick |
+|---|---|---|---|
+| **System & Module** | **Read AXP Analytics** | See analytics on **Home**, on AXP Edge **Site Coverage**, and on the prompt analytics page. Open **Agent Analytics** and **Sources**. | **Home** shows only the greeting. **Agent Analytics** and **Sources** show **Access Denied**. **Site Coverage** shows 0 URLs optimized and error messages. |
+| **Prompt** | **Read** | Open **Prompts** (**Tracking**, **Suggested**, and **Paused**), the prompt analytics page, the responses, and the topics list. Download the data. | **Prompts** is not in the sidebar. The page URL shows **Access Denied**. |
+| **Prompt** | **Create** | Add a prompt. Edit, pause, and resume a prompt. Assign a topic, for one row or for many rows. | The buttons are hidden. |
+| **Prompt** | **Delete** | Delete a prompt, for one row or for many rows, on the **Tracking** and **Paused** tabs. | **Delete** is hidden. |
+| **Prompt** | **Publish** | Click **Suggest more** and **Import keywords**. Click **Suggest prompts for this URL** in the row menu on the AXP Edge **Content** tab. | The buttons are hidden. |
+| **Topic** | **Read** | Nothing on its own. **Prompt** → **Read** already shows the topics. | No change. |
+| **Topic** | **Create** | Add a topic. Rename a topic. | The buttons are hidden. |
+| **Topic** | **Delete** | Delete a topic. | **Delete** is not in the topic menu. |
+| **Brand Profile** | **Read** | Open **Brand Profile** as a read-only page. | **Brand Profile** is not in the sidebar. The page URL shows **Access Denied**. |
+| **Brand Profile** | **Create** | Save the profile, click **Generate Summary**, change the logo, and add, edit, and delete competitors. | The page is read-only. |
+| **Content Page** | **Read** | Open **AXP Edge** → **Content**. See the URL list and the before/after view. Download the list. | **AXP Edge** is not in the sidebar. The page URL shows **Access Denied**. |
+| **Content Page** | **Create** | Enable AXP Edge for a page that is not optimized yet, with the wand icon. | The wand icon is hidden. |
+| **Content Optimization** | **Read** | Open **Optimizations** and its review lists. | **Optimizations** is not in the sidebar. |
+| **Content Optimization** | **Create** | Edit a suggestion, with the pencil icon in the expanded row. | The pencil icon is hidden. |
+| **Content Optimization** | **Publish** | Apply and ignore suggestions. Select rows, and click **Apply N selected**. | The actions and the checkboxes are hidden. |
+| **Global Rules** | **Read** | Open the **Global Rules** tab and see **Default serving behaviour**. | The tab is hidden. The page URL shows **Access Denied**. |
+| **Global Rules** | **Create** | Change and save **Default serving behaviour**. | The options are disabled. |
+| **URL Pattern Override** | **Read** | See the **URL pattern overrides** card on **Global Rules**. Download the list. | The card is hidden. |
+| **URL Pattern Override** | **Create** | Add, edit, and reorder URL patterns. Use the **Exclude** icon on the AXP Edge **Content** tab. | The buttons are hidden. The **Exclude** icon shows, but it is disabled. |
+| **URL Pattern Override** | **Delete** | Delete a URL pattern override. | **Delete** is hidden. |
+| **AXP Edge Configuration** | **Read** | Open **Integrations**. | **Integrations** is not in the sidebar. |
+| **AXP Edge Configuration** | **Create** | Turn on and off the six **Enable** switches on **Optimizations**. Change integration settings. | The switches are disabled. |
+
+- **Delete** and **Publish** have no effect on **Brand Profile**, **Content Page**, and **Topic** (**Publish**). **Publish** also has no effect on **Global Rules** and **URL Pattern Override**.
+- **Connection Status** has no permission. Every member can open it.
+- **Bot Override** has the same **Read**, **Create**, and **Delete** ticks as **URL Pattern Override**. They have no effect while the AI agent overrides card is hidden.
+- The **Enable** switches on **Optimizations** change what AI agents get from your whole site. Give **AXP Edge Configuration** → **Create** only to members who must make that decision.
+- **ClaimGraph** and **Agents Hub** have no permission. Every member who opens AXP can see them.
+- Integration settings cannot be edited yet.
+
+## Pages that need more than one tick
+
+| Page or task | Ticks that you need |
+|---|---|
+| **Brand Visibility** | **Read AXP Analytics** and **Prompt** → **Read** |
+| **Sources** | **Read AXP Analytics** |
+| **Agent Analytics** | **Read AXP Analytics** |
+| **Global Rules** tab | **Global Rules** → **Read** and **Content Page** → **Read** |
+| Edit an FAQ suggestion | **Content Optimization** → **Create**. Without it, the member cannot select the FAQ questions. |
+
+## Common role setups
+
+| Role | Ticks to give |
+|---|---|
+| AXP viewer | **Read** on every area, and **Read AXP Analytics** |
+| Prompt manager | **Prompt**: **Read**, **Create**, **Delete**, **Publish**. **Topic**: **Read**, **Create**, **Delete**. **Read AXP Analytics**. |
+| Content editor | **Content Page**: **Read**, **Create**. **Content Optimization**: **Read**, **Create**, **Publish**. **Global Rules**: **Read**. **Read AXP Analytics**. |
+| Brand manager | **Brand Profile**: **Read**, **Create**. **Read AXP Analytics**. |
+| Edge admin | **Global Rules** and **URL Pattern Override**: **Read**, **Create**, **Delete**. **AXP Edge Configuration**: **Read**, **Create**. **Content Page**: **Read**. |
+
+## Limits
+
+- Some pages show `Request failed with status code 403` when a member does not have a tick that the page needs.
+- Roles that already had the older AXP permissions keep them. The older permissions are `axp_prompt.manage`, `axp_content.manage`, `brand_profile.manage`, `axp_global_rules.view`, `axp_global_rules.manage`, `axp.configuration.read`, and `axp.configuration.manage`. They show only on the roles that already have them, and you can clear them. Use **Content Permissions** for new roles.
+
+## Related pages
+
+- [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies)
+- [AXP dashboard](/axp/axp-edge/dashboard)

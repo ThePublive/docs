@@ -422,7 +422,8 @@
                       "axp/account/mfa/why-mfa-is-enforced"
                     ]
                   },
-                  "axp/account/sso"
+                  "axp/account/sso",
+                  "axp/account/roles-and-permissions"
                 ]
               },
               {
