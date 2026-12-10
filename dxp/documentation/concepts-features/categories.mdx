@@ -17,13 +17,13 @@ For the data model and API fields, see [Core concepts](/dxp/documentation/gettin
 
 ## Before you begin
 
-Your role controls the category actions that you see:
+Your role controls the category actions that you see. Set these permissions under **Team** > **Roles and Permission** > **System & Module Permissions** > **Category**.
 
-| Action | What you need |
+| Action | Permission that you need |
 |---|---|
-| See the **Categories** list | A role that can view categories |
-| Add a category, edit a category, or edit its permalink | A role that can edit categories |
-| Delete a category | A role that can manage categories |
+| See the **Categories** list | **View Category** |
+| Add a category, edit a category, or edit its permalink | **Create Category** |
+| Delete a category | **Manage Category** |
 
 If you do not see a control that this page describes, ask a workspace admin to check your role.
 
@@ -37,12 +37,27 @@ The list shows each category with these columns:
 
 | Column | What it shows |
 |---|---|
-| **ID** | The row number in the list |
+| **ID** | The position of the category in the list. It is not the category ID. To find the category ID, refer to [Find the category ID](#find-the-category-id). |
 | **Name** | The category name. Click the column title to sort by name. |
 | **Slug** | The category permalink. Click the column title to sort by slug. |
 | **Action** | The **Edit** (pencil), **Edit Permalink**, and **Delete** (trash) icons that your role allows. Put the pointer on an icon to see its name. If your role allows none of them, the column shows **Not Allowed**. |
 
 Use the **Search Category** box to find a category by its name or its slug. The list shows 10 categories on each page.
+
+## Find the category ID
+
+The API and some integrations need the category ID. The **ID** column in the **Categories** list does not show the category ID.
+
+<Steps>
+  <Step title="Open the category">
+    Go to **Content Creation** > **Categories**. On the category row, click the **Edit** (pencil) icon. The **Edit Category** page opens.
+  </Step>
+  <Step title="Read the ID in the URL">
+    The URL of the **Edit Category** page ends with the category ID: `/v2/categories/edit/<CATEGORY_ID>`. For example, in `/v2/categories/edit/159791`, the category ID is `159791`.
+  </Step>
+</Steps>
+
+Developers can also get the category ID from the `id` field in the response of [List all categories](/dxp/api-reference/content-management/categories/list-categories).
 
 ## Category fields
 
@@ -160,7 +175,7 @@ A category can have two sets of rules:
 | Rule set | What it does |
 |---|---|
 | **Include Rules** | Select at least one value. If you select no include value, the rules never add the category. A post matches if it has at least one of the values that you select in any field. For example, the post has one of the tags, **or** one of the authors. |
-| **Exclude Rules** | Optional. A post that has at least one of the values that you select in any field does not get the category, even if it matches the include rules. |
+| **Exclude Rules** | Optional. A post that has at least one of the values that you select in any field does not get the category. This applies even if the post matches the include rules. |
 
 The **Post types** field has these options: **Article**, **Video**, **Web Story**, **Gallery**, **Custom Page**, **Live Blog**, and **Newsletter**.
 
