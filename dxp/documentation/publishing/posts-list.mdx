@@ -21,7 +21,7 @@ You see only the content types that your role can read. **Live Blog** shows only
 
 ## Status tabs
 
-Each view has four tabs. Each tab shows the number of posts in it.
+Most views have these four tabs. A content type that uses a workflow does not have the **Pending Approval** tab, and Custom Entities types use their own states.
 
 | Tab | What it shows |
 |---|---|
@@ -30,15 +30,15 @@ Each view has four tabs. Each tab shows the number of posts in it.
 | **Pending Approval** | Posts that wait for a member with publish permission to approve them. |
 | **Scheduled** | Posts with a set publish time. |
 
-On the **Published** tab, a post with saved edits that are not live shows an **Unpublished Changes** tag next to its title. The live version stays on your site until you publish the edits.
+On the **Published** and **Draft** tabs, a post with saved edits that are not live shows an **Unpublished Changes** tag next to its title. The live version stays on your site until you publish the edits.
 
-In **All Posts** and **Live Blog**, a separate **Live Running Posts** table shows above the main list. It shows the live blogs that are still running.
+On the **Published** tab of **All Posts** and **Live Blog**, a separate **Live Running Posts** table shows above the main list. It shows the live blogs that are still running.
 
 <Note>
 If a content type uses a [workflow](/dxp/documentation/content-workflows/overview), its list does not show the **Pending Approval** tab. The **Draft** tab then shows a **Stage** column and an **Assignee** column. Refer to [Review and move content](/dxp/documentation/content-workflows/review-and-move-content).
 </Note>
 
-{/* SCREENSHOT: posts-list-published-tab.png | /v2/posts/published?content=true → Posts > All Posts | show: the four status tabs with counts, the date range, the Filter button, and a few rows */}
+{/* SCREENSHOT: posts-list-published-tab.png | /v2/posts/published?content=true → Posts > All Posts | show: the four status tabs, the date range, the Filter button, and a few rows */}
 
 ## Find posts
 
@@ -46,7 +46,7 @@ You can use these controls together.
 
 | Control | What it does |
 |---|---|
-| **Start date** / **End date** | Shows only posts in the date range that you select. |
+| **Start date** / **End date** | Shows only posts in the date range that you select. You can also select **Last 7 Days**, **Last 14 Days**, or **Last 30 Days**. |
 | **All Category** | Shows only posts in the categories that you select. |
 | **All types** | Shows only posts of the content types that you select. This control shows only in **All Posts** and **Created by me**. |
 | **Filter** | Opens the **Apply Filter** panel. The button shows the number of filters that are active. |
@@ -74,10 +74,10 @@ The columns that you can show depend on the tab:
 
 | Tab | Columns |
 |---|---|
-| **Published** | **Content Type**, **Categories**, **Content Writer**, **Credits**, **Page Views**, **Avg Engagement Time**, **Word Count**, **SEO Score**, **Timeline** |
-| **Draft** | **Content Type**, **Categories**, **Content Writer**, **Source**, **Credits**, **Updated By**, **Word Count**, **SEO Score**, **Timeline** |
-| **Pending Approval** | **Content Type**, **Categories**, **Content Writer**, **Credits**, **Updated By**, **Word Count**, **SEO Score**, **Timeline** |
-| **Scheduled** | **Content Type**, **Categories**, **Content Writer**, **Credits**, **Updated By**, **Word Count**, **SEO Score**, **Date of Creation**, **Scheduled Time** |
+| **Published** | **Content Type**, **Categories**, **Created By**, **Credits**, **Page Views**, **Avg Engagement Time**, **Word Count**, **SEO Score**, **Timeline** |
+| **Draft** | **Content Type**, **Categories**, **Created By**, **Source**, **Credits**, **Updated By**, **Word Count**, **SEO Score**, **Timeline** |
+| **Pending Approval** | **Content Type**, **Categories**, **Created By**, **Credits**, **Updated By**, **Word Count**, **SEO Score**, **Timeline** |
+| **Scheduled** | **Content Type**, **Categories**, **Created By**, **Credits**, **Updated By**, **Word Count**, **SEO Score**, **Date of Creation**, **Scheduled Time** |
 
 The **Title** and **Actions** columns always show. The **Live Running Posts** table has a **Status** column.
 
@@ -92,7 +92,7 @@ Each row has actions in the **Actions** column. You see an action only when your
 | Tab | Actions |
 |---|---|
 | **Published** | **Edit**, **View**, **Copy url to clipboard**, and a menu with more actions. Examples are **Edit Permalink**, **Duplicate Page**, **Distribute Post**, **Unpublish**, and **Delete**. |
-| **Live Running Posts** | **Edit**, **View**, **Mark as complete**, and **Update**. |
+| **Live Running Posts** | **Edit**, **View**, **Mark as complete**, **Update**, and a menu with more actions. |
 | **Draft** | **Edit**, **Preview**, and **Discard**. |
 | **Pending Approval** | **Publish**, a schedule date picker, **Edit**, a delete button, and **Preview**. |
 | **Scheduled** | A schedule date picker to change the publish time, **Edit**, and **Delete**. |
@@ -130,7 +130,7 @@ On the **Scheduled** and **Pending Approval** tabs, the delete button opens a **
 | **Set as Featured** | **Published** | Marks the posts as featured. Posts without a featured image and Custom Entities posts are not included. If you select such posts, a **Set as featured** dialog lists them first. Click **Proceed without them** to continue. |
 | **Approve** | **Pending Approval** | Publishes the selected posts. |
 | **Publish Now** | **Scheduled** | Publishes the selected posts now. |
-| **Distribute Post** | **Published** | Opens distribution options. This action shows only when your workspace uses content distribution. |
+| **Distribute Post** | **Published** | Opens distribution options. This action shows only when your workspace uses content distribution and all the selected posts are articles, videos, or newsletters. |
 | **More Actions** | **Published** | Opens the **Actions for Selected Items** panel. Use it to add or remove categories or tags on all the selected posts. |
 | **Clear** | All | Clears your selection. |
 
@@ -144,10 +144,10 @@ Your workspace has a maximum number of posts for **More Actions**. If you select
 
 ## Create a post
 
-You can start a new post from three places:
+You can start a new post from three places. You see a **+** icon only for the content types that your role can create.
 
 - In the **Posts** panel, click the **+** icon next to a content type.
-- In the page header, click **Quick Create**, and then click a content type.
+- In the page header, click **Quick Create**, and then click a content type. **Quick Create** does not include **Custom Content**.
 - In the list for one content type, click the **+** icon next to the page title. Its tooltip is the content type name followed by **Create**, for example **Article Create**.
 
 In the **Posts** panel, the **+** icon for **Custom Content** asks you to select **Template Page** or **Blank Canvas**.
