@@ -20,6 +20,9 @@ You can also give specific AI agents different settings. Refer to [Set optimizat
 
 Click a group to see its optimizations. Use the switch next to an optimization to turn it on or off.
 
+<Note>To turn a switch on or off, you need **AXP Edge Configuration** → **Create** in your role. Refer to [Roles and permissions](/axp/account/roles-and-permissions).</Note>
+
+
 | Group | Optimization | What it does |
 |---|---|---|
 | **Cleanup** | **Strip noise** | Removes scripts, styles, comments, and attributes that are not content. AI agents read your content, not the parts of the site around it. |
@@ -28,6 +31,8 @@ Click a group to see its optimizations. Use the switch next to an optimization t
 {/* TODO(release): Heading Hierarchy Repair is hidden from the Optimizations page (Dec 1, 2026). When it ships, add back: Heading Hierarchy Repair is a baseline optimization that is off by default. It repairs the heading structure that AI agents get, for example a missing or duplicate H1, or a skipped heading level. The heading text and anchor links do not change. AXP Edge repairs the headings before it makes the table of contents, so the table of contents uses the repaired headings. To turn it on, use its switch. */}
 
 ## Page enhancements
+
+<Note>To turn a switch on or off, you need **AXP Edge Configuration** → **Create** in your role. Refer to [Roles and permissions](/axp/account/roles-and-permissions).</Note>
 
 {/* TODO(label): Figma names the hidden-content card "Interaction-Hidden Content" and the group "Technical optimizations". Confirm these two labels in production. */}
 
@@ -165,6 +170,9 @@ A page with few AI agent visits can wait for some cycles before it gets a sugges
 
 To open the review page of an optimization, click **Review** on its card.
 
+<Note>To open the review pages, you need **Content Optimization** → **Read** in your role. To apply or ignore a suggestion, you need **Content Optimization** → **Publish**. Refer to [Roles and permissions](/axp/account/roles-and-permissions).</Note>
+
+
 <Frame>
   <img src="/images/axp/axp-optimizations-review-page.png" alt="Review page of an optimization. The tabs show their counts: Current suggestions (9), Fixed suggestions (4), Ignored suggestions (1), and Deprecated (0). Under the tabs are the collapsed Overview & Guidance section and the URLs with suggestions table, with Search for URLs, a settings icon, and the URL Path, Suggested at, and Actions columns." style={{ borderRadius: '0.5rem' }} />
 </Frame>
@@ -203,6 +211,9 @@ To review a suggestion:
 ### Edit a suggestion
 
 You can change a suggestion before you apply it. AXP saves your edit as a new version and keeps the original version.
+
+<Note>To edit a suggestion, you need **Content Optimization** → **Create** in your role. Refer to [Roles and permissions](/axp/account/roles-and-permissions).</Note>
+
 
 1. Go to **Optimizations**, and click **Review** on the optimization.
 2. On the **Current suggestions** tab, expand the row of the page.
@@ -255,6 +266,8 @@ The version that you apply shows **Live** on the **Fixed suggestions** tab.
 {/* TODO(confirm): if you edit a Live suggestion, does the live version stay live until you apply the new one? Add the answer here. */}
 
 ### Apply many suggestions at the same time
+
+<Note>To select and apply many suggestions, you need **Content Optimization** → **Publish** in your role. Refer to [Roles and permissions](/axp/account/roles-and-permissions).</Note>
 
 1. Open the **Current suggestions** tab.
 2. Select the checkbox next to each page. To select all the pages in the current list, select the checkbox in the header. The current list shows a maximum of 50 pages.

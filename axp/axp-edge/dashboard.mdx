@@ -15,6 +15,8 @@ The sidebar has these groups:
 | **Brand Truth** | [**Brand Profile**](#brand-profile) |
 | **Configurations** | **Team** and [**Integrations**](#integrations) |
 
+**Team** lists the members of your workspace. You set the role of each member in DXP, under **Team** → **Roles and Permission**. Refer to [Roles and permissions](/axp/account/roles-and-permissions).
+
 ## Home
 
 **Home** shows three cards and a list of quick actions.
@@ -105,6 +107,8 @@ The **AXP Edge** page is in the **Content** group. It has two tabs: **Content** 
 
 The **Content** tab shows which URLs on your domain AXP Edge optimizes.
 
+<Note>To open **AXP Edge**, you need **Content Page** → **Read** in your role. The **Site Coverage** numbers need **Read AXP Analytics**. Refer to [Roles and permissions](/axp/account/roles-and-permissions).</Note>
+
 <Frame>
   <img src="/images/axp/axp-content-page.png" alt="AXP Edge Content tab showing site coverage, AI agent visits, and a per-URL optimization status table" style={{ borderRadius: '0.5rem' }} />
 </Frame>
@@ -132,11 +136,17 @@ The **Actions** column has three icons:
 - **View before/after AI visibility:** Compare what AI agents read before and after AXP Edge optimized the page.
 - **Exclude** (a circle with a line): Open the **Add URL Pattern** dialog with the path of the page filled in. Refer to [URL pattern overrides](#url-pattern-overrides).
 
-The row menu also has **Suggest prompts for this URL**. Refer to [Suggest prompts for a page](/axp/monitor/suggested-prompts#suggest-prompts-for-a-page).
+<Note>The **Exclude** icon needs **URL Pattern Override** → **Create** in your role. Refer to [Roles and permissions](/axp/account/roles-and-permissions).</Note>
+
+The row menu (**More actions**, the ⋮ icon) also has **Suggest prompts for this URL**. Refer to [Suggest prompts for a page](/axp/monitor/suggested-prompts#suggest-prompts-for-a-page).
+
+<Note>**Suggest prompts for this URL** needs **Prompt** → **Publish** in your role. Refer to [Roles and permissions](/axp/account/roles-and-permissions).</Note>
 
 ### Global Rules
 
 The **Global Rules** tab sets what AXP Edge serves to AI agents.
+
+<Note>To see the tab, you need **Global Rules** → **Read** and **Content Page** → **Read**. To change **Default serving behaviour**, you need **Global Rules** → **Create**. Refer to [Roles and permissions](/axp/account/roles-and-permissions).</Note>
 
 {/* SCREENSHOT: axp-edge-global-rules.png | /axp-edge → Global Rules tab | show: Default serving behaviour and the URL pattern overrides table only. Replaces the current image, which also shows the AI agent overrides table that is now hidden. */}
 
@@ -155,7 +165,11 @@ To change the default, select an option. Then click **Save Behaviour**.
 
 #### URL pattern overrides
 
-A URL pattern override is an exception to the default behaviour for one page or section. It applies to all AI agents. Use it to:
+A URL pattern override is an exception to the default behaviour for one page or section. It applies to all AI agents.
+
+<Note>The card needs **URL Pattern Override** → **Read**. To add, edit, and reorder overrides, you need **Create**. To delete an override, you need **Delete**. Refer to [Roles and permissions](/axp/account/roles-and-permissions).</Note>
+
+Use it to:
 
 - Exclude pages that AI agents must not get in optimized form. AI agents then get your normal origin page for those paths.
 - Compare optimized and unoptimized pages on your own domain.
