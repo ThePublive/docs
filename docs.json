@@ -79,6 +79,12 @@
                 ]
               },
               {
+                "group": "Publishing",
+                "pages": [
+                  "dxp/documentation/publishing/posts-list"
+                ]
+              },
+              {
                 "group": "Account security",
                 "pages": [
                   {
