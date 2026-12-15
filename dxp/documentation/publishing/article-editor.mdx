@@ -3,14 +3,14 @@ title: "Article editor"
 description: "Write, format, and publish articles in the Publive DXP dashboard. The video, live blog, newsletter, and custom page editors use the same layout."
 ---
 
-The **article editor** is the screen where you write and publish an article. It has three areas: a header with the publish actions, a main column with the fields and the body editor, and a right column with SEO and publishing settings. The video, live blog, newsletter, and custom page editors use most of the same fields and controls.
+The **article editor** is the screen where you write and publish an article. It has three areas. The header has the publish actions. The main column has the fields and the body editor. The right column has SEO and publishing settings. The video, live blog, newsletter, and custom page editors use most of the same fields and controls.
 
 The editor saves your changes automatically. Readers see your changes only after you publish or update the article.
 
 ## Open the editor
 
 - To create an article, click the **Quick Create** (+) icon in the top header. Then, under **Content Types**, click **Article**.
-- To edit an article, open it from the posts list.
+- To edit an article, open it from the [Posts list](/dxp/documentation/publishing/posts-list).
 
 You must have write permission for articles to open the editor. If you do not have it, the dashboard shows an access error.
 
@@ -60,7 +60,7 @@ If [Google Discover Headline](/dxp/documentation/concepts-features/google-discov
 
 ### Recommended categories
 
-Your workspace can link categories to a content type. When it does, the **Primary Category** list puts the categories for articles first, with the label **(Recommended)**. If you select a category from a different content type, the editor shows a warning below the field. The warning does not stop you from publishing.
+Your workspace can link categories to a content type. When it does, the **Primary Category** list puts the categories for articles first, in a group with the heading **Article (Recommended)**. If you select a category from a different content type, the editor shows a warning below the field. The warning does not stop you from publishing.
 
 ## Add a featured image
 
@@ -76,18 +76,24 @@ Your workspace can link categories to a content type. When it does, the **Primar
   </Step>
 </Steps>
 
-To change the image, select a different image in the same box. To remove the image, click the delete control on the box.
+To change the image, select a different image in the same box. To delete the image, click the delete control on the box.
+
+{/* SCREENSHOT: article-editor-featured-image.png | /v2/posts/article/create → scroll to Featured Image | show: the Featured Image box with Add Featured Image and the recommended size, and the Banner Description field */}
 
 ## Write the body
 
-The body editor is a rich text editor. The toolbar can be different for your workspace. Typical toolbar controls are:
+The body editor is a rich text editor. Above the toolbar, a menu bar has **File**, **Edit**, **View**, **Insert**, **Format**, **Tools**, **Table**, and **Help**. The toolbar can be different for your workspace. Some controls are behind the three dots at the end of the toolbar. Typical toolbar controls are:
 
 | Control | What it does |
 |---|---|
 | Paragraph style dropdown (**Block Paragraph**) | Changes the text style, for example paragraph or heading. The dropdown shows the current style, for example **Paragraph**. |
 | **Blocks** | Inserts a custom block, for example **FAQ**. |
-| **Paste copied content** | Pastes the content of your clipboard. The editor removes images, video, and audio from the pasted content. |
+| **Paste copied content** | Shows only in some toolbar setups. Pastes the content of your clipboard. The editor removes images, video, and audio from the pasted content. The **Edit** menu also has **Paste** and **Paste as text**. |
 | **Bold**, **Italic**, **Underline**, **Strikethrough** | Formats the selected text. |
+| **Align left**, **Align center**, **Align right**, **Justify** | Sets the alignment of the paragraph. |
+| **Text color**, **Background color**, **Font size** | Changes the color, background color, or size of the selected text. |
+| **Clear formatting** | Removes the formatting from the selected text. |
+| **Left to right**, **Right to left** | Sets the text direction of the paragraph. |
 | **Insert/edit link** | Adds a link to the selected text. The dialog has **URL** and **Browse links**. You can set the link to **Do follow**, **No follow**, or **Sponsored**. |
 | **Media Library** | Opens the Media Library. Select one or more items and click **Insert Media**. |
 | **Insert/edit media** | Embeds media from a URL, for example a video. The dialog has **General** and **Source** tabs. |
@@ -140,21 +146,23 @@ The editor has two tools for links to your own content.
     Select the text that you want to link. Then click **Internal Links** in the toolbar, or type `/` and select **Internal Link**.
   </Step>
   <Step title="Search">
-    Type in **Search by Name or Url** and press Enter. The results show in three groups: **Content**, **Tags**, and **Category**.
+    The dialog first shows recent items. To find a page, type in **Search by Name or Url** and press Enter. The results show in three groups: **Content**, **Tags**, and **Category**.
   </Step>
   <Step title="Insert the link">
     Click a result. The editor adds the link to the selected text. If you did not select text, the editor uses the title of the result as the link text.
   </Step>
 </Steps>
 
-**AI Internal Links** finds keyphrases in your article and suggests published articles to link to:
+{/* SCREENSHOT: article-editor-internal-links.png | /v2/posts/article/:id → click Internal Links in the toolbar | show: the Internal Links dialog with the search field and the Content, Tags, and Category groups */}
+
+**AI Internal Links** finds keyphrases in your article and suggests published content to link to:
 
 <Steps>
   <Step title="Prepare the article">
     Add a **Title**, an **English Title ( Permalink )**, and body content. The editor must save the article before it can find suggestions.
   </Step>
   <Step title="Get suggestions">
-    Click **AI Internal Links** in the toolbar. The suggestions show in the **AI Internal Linking** panel in the right column. Each keyphrase shows one or more suggested articles.
+    Click **AI Internal Links** in the toolbar. The suggestions show in the **AI Internal Linking** panel in the right column. Each keyphrase shows one or more suggested pages.
   </Step>
   <Step title="Use a suggestion">
     Click the copy icon next to a suggestion to copy its URL. Then add the link in the body with **Insert/edit link**.
@@ -169,12 +177,12 @@ If the editor finds no suggestions, it shows the message **No Internal Links fou
 
 | Panel | What it contains |
 |---|---|
-| **Warnings** | Content checks for the article, with **Fix It** or **AI Fix** buttons. See [Content Scoring](/dxp/documentation/concepts-features/content-scoring). |
+| **Warnings** | An SEO score and the content checks that the article has not passed. Some checks have a **Fix It** or **AI Fix** button. See [Content Scoring](/dxp/documentation/concepts-features/content-scoring). |
 | Workflow panel | The stage of the article and the **Move to** control. It shows only if your workspace uses [Content Workflows](/dxp/documentation/content-workflows/review-and-move-content). |
 | **AI Internal Linking** | Internal link suggestions. It shows after you click **AI Internal Links**. |
 | **Access Controls** | Who can read the article. It shows only if your workspace has a login wall. |
 | **Date Override** | **Custom Date** shows the article as published on a past date. You can select today or an earlier date only. |
-| **SEO Properties** | **Select Schema** (**NewsArticle** or **Article**), **Canonical URL**, **Meta Title**, **OG Title**, **OG Description**, **Twitter Title**, **Twitter Description**, **Meta Keywords**, **Meta News Keywords**, and **Exclude from search engines**. Empty fields use the defaults that each field shows, for example the post title. |
+| **SEO Properties** | **Select Schema** (**NewsArticle** or **Article**), **Canonical URL**, **Meta Title**, **OG Title**, **OG Description**, **Twitter Title**, **Twitter Description**, **Meta Keywords**, **Meta News Keywords**, and **Exclude from search engines**. An empty field uses the default that the field shows, for example the post title. |
 | **Content Format** | **Enable Audio Version** makes an audio version of the article. It shows only if your workspace turns on audio for specific articles. |
 | **Code Ingestion** | **Code injection Head** adds HTML to the head of the article page. **Custom Style Injection** adds CSS. |
 
@@ -186,7 +194,7 @@ Some fields are read-only unless your role has the **Advance Properties** permis
 
 ## Autosave
 
-The editor saves your changes as a draft while you type. The header shows **Saving...** during a save and **Saved** after it.
+The editor saves your changes as a draft while you type. The header shows **Saving...** during a save and **Saved** after it. The **Save as Draft** link at the bottom of the main column also saves your changes as a draft.
 
 If you edit a published article, autosave does not change the live article. The header shows **Unpublished Changes** until you click **Update**.
 
@@ -206,11 +214,10 @@ The more actions (three dots) menu has these items:
 
 | Item | When it shows | What it does |
 |---|---|---|
-| **Preview** | Always. | Same as the **Preview** button. |
 | **Version History** | The article is published. | Opens the version history of the article, where you can restore an earlier version. |
 | **Send For Approval** | Your role can publish and send for approval. The article has no workflow. | Sends the article for approval instead of publishing it. |
 | **Schedule** | Your role can publish. | Opens a date and time picker. You can select today or a later date. Use **Clear** to remove the date. |
-| **Re-Publish** | The article is published. | Publishes your changes with a new date and moves the article to the top. |
+| **Re-Publish** | The article is published. | Publishes your changes with a new date and moves the article to the top. A banner at the top of the editor reminds you about this option. |
 
 If your role cannot publish but can send for approval, the header shows **Send For Approval** instead of **Publish**. This button does not show when the article has a workflow.
 
@@ -238,6 +245,7 @@ If your role cannot publish but can send for approval, the header shows **Send F
 
 ## Related
 
+- [Posts list](/dxp/documentation/publishing/posts-list)
 - [AI Copilot](/dxp/documentation/concepts-features/ai-copilot)
 - [AI Tag Suggestion](/dxp/documentation/concepts-features/ai-tag-suggestion)
 - [Google Discover Headline](/dxp/documentation/concepts-features/google-discover-headline)
