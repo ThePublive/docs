@@ -54,6 +54,13 @@
                 ]
               },
               {
+                "group": "Publishing",
+                "pages": [
+                  "dxp/documentation/publishing/posts-list",
+                  "dxp/documentation/publishing/article-editor"
+                ]
+              },
+              {
                 "group": "Editor features",
                 "pages": [
                   {
@@ -76,12 +83,6 @@
                   "dxp/documentation/content-workflows/configure-workflows",
                   "dxp/documentation/content-workflows/review-and-move-content",
                   "dxp/documentation/content-workflows/notifications-and-audit-trail"
-                ]
-              },
-              {
-                "group": "Publishing",
-                "pages": [
-                  "dxp/documentation/publishing/posts-list"
                 ]
               },
               {
