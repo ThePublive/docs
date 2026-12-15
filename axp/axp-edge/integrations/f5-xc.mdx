@@ -1,221 +1,315 @@
 ---
 title: "Deploy AXP Edge with F5 Distributed Cloud"
 sidebarTitle: "Deploy on F5 XC"
-description: "Route AI agent traffic to AXP Edge from an F5 Distributed Cloud (XC) HTTP Load Balancer, with automatic failover to your origin."
+description: "Route AI agent traffic to AXP Edge from an F5 Distributed Cloud (XC) HTTP load balancer with an origin pool, a Service Policy, and one route."
 ---
 
-This guide deploys AXP Edge on **F5 Distributed Cloud (XC)** — F5's SaaS edge/CDN platform (formerly Volterra, identifiable by a `server: volt-adc` response header). XC inspects each request's user-agent at its edge; requests from recognized AI agents (GPTBot, ClaudeBot, Google-Extended, and similar) are routed to the Publive CDS backend as an alternate origin instead of your normal origin. Every other request (human visitors and SEO bots) reaches your origin untouched.
+This guide adds an origin pool, a Service Policy, and one route to the **F5 Distributed Cloud (XC)** HTTP load balancer that serves your domain. The route checks the user-agent of each request. Requests from recognized AI agents (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, and similar) go to the Publive CDS backend. All other requests (human visitors and SEO bots) go to your origin, as before. The AI agent keeps the same public URL. There is no redirect.
 
-Use this approach when F5 Distributed Cloud is the public-facing edge terminating your traffic and there is **no separate CDN** (Cloudflare, Akamai, Fastly, CloudFront) in front of it. If a CDN does sit in front of XC, integrate at that CDN layer instead.
+There is no code to deploy. You configure all of it in the F5 XC Console with native F5 XC features.
+
+Use this guide when F5 XC is the public edge for your domain and no other CDN is in front of it. If a CDN (Cloudflare, Akamai, Fastly, CloudFront) is in front of F5 XC, connect AXP Edge at that CDN.
+
+<Warning>
+  F5 XC has no JavaScript data-plane policy, and a Service Policy cannot add a header to a request. An earlier version of this guide used both. If you followed it (a JavaScript policy, or a route that reads an `x-pl-agent-match` header), replace that setup with the steps on this page.
+</Warning>
 
 <Note>
-  F5 XC does not have a single programmable "worker" like Cloudflare. The routing decision is expressed across three XC constructs working together: a **Service Policy** (matches the AI-agent user-agent and page paths), an **HTTP Load Balancer route rule** (sends matched requests to the Publive origin pool), and a small **JavaScript v8 policy** on the F5 XC Mesh data plane (injects the Publive headers and enforces the loop guard). This guide sets up all three.
+  Make sure `PubliveBot/1.0 (+https://axp.thepublive.com/bot)` is unblocked in your F5 XC **Bot Defense**, **WAF**, and **Malicious Users** settings. CDS fetches your origin pages to build the agent view. If PubliveBot is blocked, nothing works.
 </Note>
 
 <Note>
-  Make sure `PubliveBot/1.0 (+https://axp.thepublive.com/bot)` is unblocked in your XC **Bot Defense** / **WAF** / **Malicious Users** policies, and that LLM user agents (GPTBot, ClaudeBot, Google-Extended, and similar) are unblocked in XC, in `robots.txt`, and in any origin-side firewall rules. If XC's own Bot Defense blocks an agent before the Service Policy evaluates it, that traffic never gets a chance to route to AXP Edge.
+  Make sure LLM user agents (GPTBot, ClaudeBot, Google-Extended, and similar) are unblocked in F5 XC, in `robots.txt`, and in your origin firewall rules. If one of these layers blocks a bot, its requests never get to the CDS route.
 </Note>
 
 ## Prerequisites
 
-* An F5 Distributed Cloud tenant with the target domain already served by an **HTTP Load Balancer** in the XC Console.
-* Permission in that tenant to create Service Policies, Origin Pools, Route rules, and (Mesh) JavaScript / service-policy rules on the Load Balancer.
-* Your Publive Edge CDS API key and backend URL. Publive issues these for each client. If you do not have them, [contact Publive](https://axp.thepublive.com/contact).
-* Confirmation that XC's data-plane JavaScript (v8) is available on your tenant plan. Header injection and the loop guard rely on it. If your plan does not include JavaScript data-plane programmability, see [Header injection without JavaScript](#header-injection-without-javascript) below.
+- An F5 XC tenant with an HTTP load balancer that serves your domain.
+- Permission to create origin pools, health checks, and Service Policies, and to edit the routes and Service Policies of the load balancer.
+- An Edge CDS API key for each environment that you connect (for example, a test load balancer and a production load balancer). Publive issues the keys. If you do not have them, [contact Publive](https://axp.thepublive.com/contact).
+- The CDS hostname for each environment. Production uses `cds.thepublive.com`. For a test environment, use the endpoint that Publive gives you.
+- The public hostname of your site, as registered with Publive (for example, `www.example.com`).
 
 ## How routing works
 
-XC makes one decision per request: send it to the AXP Edge origin pool, or serve it from your normal origin. A request only qualifies for AXP Edge when **all** of the following are true:
+The CDS route on the load balancer decides where each request goes. It checks only the `User-Agent` of the request:
 
-* The request hostname matches your Load Balancer's configured domain.
-* The request hasn't already been routed once (a loop-guard header prevents re-routing looped or failed-over requests).
-* The method is `GET` or `HEAD`, and the path isn't a static asset (`.js`, `.css`, images, fonts, and similar are always skipped).
-* The user-agent matches a known AI agent (or the request carries the preview flag).
+```mermaid
+graph TD
+    Req["Request to your site"] --> LB["F5 XC HTTP load balancer"]
+    LB --> UA{"User-Agent matches<br/>the AI agent regex?"}
+    UA -->|"No"| Origin["Your origin<br/>Same response as before"]
+    UA -->|"Yes"| Route["CDS route<br/>Sets the x-pl-* headers<br/>Path becomes /axp/view/"]
+    Route --> CDS["Publive CDS<br/>Agent-optimized page"]
 
-If the request qualifies, XC routes it to the Publive CDS origin pool with the Publive headers injected, and returns the response. If CDS errors or is unreachable, XC's origin-pool failover returns your real origin content instead, tagged with a failover header. Visitors never see an error.
+    style CDS fill:#3B82F6,color:#fff
+    style Origin fill:#10B981,color:#fff
+```
 
-Unlike the Cloudflare integration, the agent bot list here lives in the **Service Policy match expression** (and the JS policy's `AGENT_BOTS` array) rather than in a single Worker file. To add or remove a bot, edit the Service Policy rule and the JS array, then re-save the Load Balancer.
+| Component | Name in this guide | Role |
+| --- | --- | --- |
+| HTTP load balancer | Your load balancer | Serves your domain. Its routes decide where each request goes. |
+| Origin pool | `publive-cds-pool` | Points to Publive CDS over TLS on port `443`. |
+| Health check | `publive-http-healthcheck` | Checks that CDS is up. |
+| Service Policy | `match-ai-agents` | Identifies AI agent requests and allows them. **Security Monitoring** logs each match. It does not change where a request goes. |
+| Route | The CDS route | Matches AI agent user-agents, sets the `x-pl-*` headers, changes the path to `/axp/view/`, and sends the request to `publive-cds-pool`. |
+| Your origin pool | No change | Stays the default. Serves human visitors and SEO bots. |
+
+CDS has one fixed endpoint: `/axp/view/`. The route changes the path of every matched request to `/axp/view/`. It sends the original path and query string in the `x-pl-url` header. For example, a bot request for `www.example.com/pricing` goes to `cds.thepublive.com/axp/view/` with `x-pl-url: /pricing`. CDS reads the page from `x-pl-url`, not from the request path.
+
+The route also sets `x-pl-request: edge` on each request that it sends to CDS, and both Service Policy rules match only when `x-pl-request` is **Not Present**. When CDS fetches a page from your site, it uses the `PubliveBot` user-agent. The AI agent regex does not match `PubliveBot`, so these fetches go to your origin, not back to CDS.
+
+### Header reference
+
+| Header | Set by | Purpose |
+| --- | --- | --- |
+| `x-pl-host` | CDS route | Tells CDS which site the request is for. |
+| `x-pl-url` | CDS route | Gives CDS the original path and query string, because the route changes the path. |
+| `x-pl-api-key` | CDS route | Authenticates the edge to CDS. |
+| `x-pl-request` | CDS route | Marks the request as sent by the edge. The Service Policy rules match only when it is not present. |
+| `x-pl-client-ip` | CDS route | Gives CDS the real client address. |
+| `x-pl-client-agent` | CDS route | Gives CDS the original `User-Agent` of the AI agent. |
+| `x-pl-protocol` | CDS route | Gives CDS the original scheme. |
+| `x-pl-preview` | Client | Matched by the `match-ai-agents-preview` rule. The route removes it. Refer to [Limitations](#limitations). |
+| `x-pl-request-id`, `x-pl-cache` | CDS | Show that CDS served the response. Use them to verify the setup. |
+
+The route removes the headers listed in step 5 and replaces the other headers that it sets. So CDS gets the value from the edge, not from the client, for each header that the route sets.
+
+### F5 XC behaviors that shape the setup
+
+- **No JavaScript data-plane policy.** The route removes and adds the `x-pl-*` headers itself.
+- **A Service Policy cannot tag a request.** A Service Policy can allow a request, deny it, or send it to the next policy. It cannot add a header. So the route repeats the user-agent match. Keep the two regexes identical.
+- **Service Policies deny by default.** When a load balancer uses Service Policies, F5 XC denies a request that matches no policy. So an allow-all policy must always come after `match-ai-agents`.
+- **Conditions in one Service Policy rule are AND-ed.** The user-agent match and the preview header match are in two separate rules. F5 XC stops at the first rule that matches, so the two rules work as OR.
+- **A route can match only one HTTP method.** The route uses **ANY**. A Service Policy rule can list more than one method.
+- **A prefix rewrite keeps the rest of the path.** With a **Prefix** path match, a prefix rewrite changes `/some/page` to `/axp/view/some/page`. The route uses a regex rewrite, which replaces the full path.
+- **A route path match has no Invert option.** The route cannot skip static files. Refer to [Limitations](#limitations).
+- **Present cannot be used with Invert.** To match a missing header, use **Not Present**.
 
 ## Set up the integration
 
 <Steps>
-  <Step title="Create the AXP Edge origin pool">
-    In the XC Console, go to **Multi-Cloud App Connect → Manage → Load Balancers → Origin Pools → Add Origin Pool**.
+  <Step title="Create the CDS origin pool">
+    In the F5 XC Console, go to **Multi-Cloud App Connect** > **Manage** > **Load Balancers** > **Origin Pools**, and add an origin pool:
 
-    * **Name**: `publive-cds-pool`
-    * **Origin server**: the Publive CDS backend as a **DNS name** origin (public name, e.g. `cds.thepublive.com`).
-    * **TLS**: enable TLS to the origin; use SNI set to the CDS hostname.
-    * **Port**: `443`.
-    * **Health check**: use a simple HTTPS health check against the CDS health path (Publive provides this with your key).
+    | Setting | Value |
+    | --- | --- |
+    | Name | `publive-cds-pool` |
+    | Origin server | Public DNS name: `cds.thepublive.com` for production. For a test environment, use the endpoint that Publive gives you. |
+    | Port | `443` |
+    | TLS | Enabled |
+    | Server name indication (SNI) | From the host header |
+    | Health check | `publive-http-healthcheck` (create it with the settings below) |
 
-    This pool is the AXP Edge destination. Your existing origin pool (your real site) stays exactly as it is and remains the default.
+    Create the health check `publive-http-healthcheck` with these recommended values, and attach it to the pool:
+
+    | Setting | Recommended value |
+    | --- | --- |
+    | Request | HTTP `GET` to `/healthcheck` |
+    | HTTP version | HTTP/1.1 |
+    | Healthy status | `200` only |
+    | Interval | 180 to 240 seconds |
+    | Timeout | 5 seconds |
+    | Unhealthy threshold | 2 |
+    | Healthy threshold | 2 |
+    | Jitter | 30% |
 
     <Warning>
-      CDS is a **single fixed endpoint**: `https://cds.thepublive.com/axp/view/`. The original request path is **not** appended to the CDS URL — it travels in the `x-pl-url` header instead (set by the JS policy in Step 3). By default, an XC origin pool preserves the incoming request path, which would incorrectly send `/pricing?x=1` to `cds.thepublive.com/pricing?x=1`. You must rewrite the outbound path to the fixed `/axp/view/` endpoint on the route (Step 4). The origin pool server here is just the host (`cds.thepublive.com`); the fixed `/axp/view/` path is applied by the route rewrite.
+      Do not use a short interval. Each F5 XC node that serves your load balancer runs the health check independently. A 15-second interval can send about 25 million requests a month to CDS. Refer to [Health check and failover](#health-check-and-failover).
     </Warning>
+
+    Do not change your existing origin pool. It stays the default for all other traffic.
   </Step>
 
-  <Step title="Create the agent-match Service Policy">
-    Go to **Web App & API Protection → Manage → Service Policies → Add Service Policy** (or add a custom rule set on the Load Balancer).
+  <Step title="Create the Service Policy">
+    Go to **Multi-Cloud App Connect**, select your namespace, and go to **Security** > **Service Policies** > **Service Policies**. Add a Service Policy named `match-ai-agents`. Use a **Custom Rule List** with these two rules, in this order. Set the action of each rule to **Allow**.
 
-    Add a rule named `match-ai-agents` that matches when **all** of:
+    **Rule 1: `match-ai-agents-ua`**
 
-    * **HTTP method** is `GET` or `HEAD`.
-    * **Path** does **not** match the static-asset pattern:
-      `\.(js|css|map|json|xml|txt|ico|png|jpe?g|gif|svg|webp|avif|woff2?|ttf|eot|otf|mp4|webm|mov|mp3|wav|pdf|zip|rar|7z|gz)$` (case-insensitive).
-    * **`User-Agent` header** matches (case-insensitive, "contains" / regex `OR`) any of the agent bots listed below, **OR** the request carries header `x-pl-preview: 1`.
+    - **HTTP method**: `GET`, `HEAD`
+    - **Path**: the static file regex, with **Invert** on
+    - `User-Agent` header: matches the AI agent regex
+    - `x-pl-request` header: **Not Present**
 
-    Set the rule **action** to a value your route rule can key on — either tag it (add request header `x-pl-agent-match: 1`) or use it directly as the route-match predicate in the next step. Tagging is cleaner because the JS policy and the route rule can both read one header.
+    **Rule 2: `match-ai-agents-preview`**
 
-    <Accordion title="Agent bots to match (keep in sync with the JS policy)">
-      | Category         | Bots                                                                      |
-      | ---------------- | ------------------------------------------------------------------------- |
-      | Training         | `GPTBot`, `ClaudeBot`, `Google-Extended`, `anthropic-ai`, `PerplexityBot` |
-      | Agent            | `ChatGPT-User`, `Claude-User`, `Perplexity-User`                          |
-      | Search           | `OAI-SearchBot`, `Claude-SearchBot`                                       |
+    - **HTTP method**: `GET`, `HEAD`
+    - **Path**: the static file regex, with **Invert** on
+    - `x-pl-preview` header: **Present**
+    - `x-pl-request` header: **Not Present**
+
+    The AI agent regex:
+
+    ```text
+    (?i)(GPTBot|ClaudeBot|Google-Extended|anthropic-ai|PerplexityBot|ChatGPT-User|Claude-User|Perplexity-User|OAI-SearchBot|Claude-SearchBot)
+    ```
+
+    The static file regex. With **Invert** on, the rule does not match these paths:
+
+    ```text
+    \.(js|css|map|json|xml|txt|ico|png|jpe?g|gif|svg|webp|avif|woff2?|ttf|eot|otf|mp4|webm|mov|mp3|wav|pdf|zip|rar|7z|gz)$
+    ```
+
+    <Accordion title="AI agents in the regex">
+      | Category | Bots |
+      | --- | --- |
+      | Training | `GPTBot`, `ClaudeBot`, `Google-Extended`, `anthropic-ai`, `PerplexityBot` |
+      | Agent | `ChatGPT-User`, `Claude-User`, `Perplexity-User` |
+      | Search | `OAI-SearchBot`, `Claude-SearchBot` |
     </Accordion>
   </Step>
 
-  <Step title="Add the JavaScript data-plane policy (header injection + loop guard)">
-    On the Load Balancer, add a **JavaScript (v8) request policy** (XC Mesh data-plane programmability). This is the equivalent of the Cloudflare Worker's `buildCDSHeaders` and loop-guard logic. It runs only on requests the Service Policy tagged, strips any inbound spoofed `x-pl-*` headers, and injects Publive's trusted headers.
+  <Step title="Add the Service Policy to the load balancer">
+    Open your HTTP load balancer. Under **Common Security Controls** > **Service Policies**, select **Apply Specified Service Policies**, and add `match-ai-agents` to the list:
 
-    ```js publive-edge-xc.js expandable
-    // Publive AXP Edge — F5 XC data-plane request policy (v8)
-    // Runs on requests tagged by the match-ai-agents Service Policy.
-    // Injects CDS headers and enforces the loop guard. Mirrors the
-    // Cloudflare Worker's buildCDSHeaders() + loop-guard behaviour.
+    - Put it **below** each deny policy that must also apply to AI agents.
+    - Put it **above** your allow-all policy. If the allow-all policy comes first, it matches every request, and `match-ai-agents` never runs.
 
-    const LOOP_GUARD_HEADER  = "x-pl-request";
-    const PREVIEW_HEADER     = "x-pl-preview";
-    const HOST_HEADER        = "x-pl-host";
-    const URL_HEADER         = "x-pl-url";
-    const API_KEY_HEADER     = "x-pl-api-key";
-    const CLIENT_IP_HEADER   = "x-pl-client-ip";
-    const CLIENT_AGENT_HEADER    = "x-pl-client-agent";
-    const PROTOCOL_HEADER        = "x-pl-protocol";
-    const REFERER_HEADER         = "x-pl-referer";
-    const ACCEPT_LANGUAGE_HEADER = "x-pl-accept-language";
-
-    // Env values are configured as Load Balancer / policy variables (see next step).
-    // PL_EDGE_CLIENT_HOST, PL_EDGE_API_KEY
-
-    const AGENT_BOTS = [
-      "GPTBot", "OAI-SearchBot", "ChatGPT-User",
-      "ClaudeBot", "Claude-User", "Claude-SearchBot",
-      "Google-Extended", "anthropic-ai",
-      "PerplexityBot", "Perplexity-User"
-    ];
-
-    // Inbound headers a client must never be able to set themselves.
-    const INBOUND_HEADERS_TO_STRIP = [
-      API_KEY_HEADER, URL_HEADER, HOST_HEADER,
-      CLIENT_IP_HEADER, LOOP_GUARD_HEADER, PREVIEW_HEADER
-    ];
-
-    function isAgenticUA(ua) {
-      const lower = (ua || "").toLowerCase();
-      return AGENT_BOTS.some((bot) => lower.includes(bot.toLowerCase()));
-    }
-
-    // req is the XC data-plane request object; property/method names follow
-    // your tenant's JS policy API (getHeader/setHeader/deleteHeader/clientIP).
-    function onRequest(req, env) {
-      // Loop guard: a request already routed once (or failed over) is passed
-      // straight through with no re-injection.
-      if (req.getHeader(LOOP_GUARD_HEADER)) return;
-
-      const preview  = req.getHeader(PREVIEW_HEADER) === "1";
-      const botMatch = isAgenticUA(req.getHeader("user-agent"));
-      if (!preview && !botMatch) return;
-
-      // Strip any spoofed trusted headers before setting our own (header hygiene).
-      INBOUND_HEADERS_TO_STRIP.forEach((k) => req.deleteHeader(k));
-
-      req.setHeader(HOST_HEADER, env.PL_EDGE_CLIENT_HOST);
-      req.setHeader(URL_HEADER, req.path + (req.query ? "?" + req.query : ""));
-      req.setHeader(API_KEY_HEADER, env.PL_EDGE_API_KEY);
-      req.setHeader(LOOP_GUARD_HEADER, preview ? "preview" : "edge");
-      req.setHeader(CLIENT_IP_HEADER, req.clientIP() || "");
-      req.setHeader(CLIENT_AGENT_HEADER, req.getHeader("user-agent") || "");
-      req.setHeader(PROTOCOL_HEADER, (req.scheme || "https"));
-      req.setHeader(ACCEPT_LANGUAGE_HEADER, req.getHeader("accept-language") || "");
-      const referer = req.getHeader("referer");
-      if (referer) req.setHeader(REFERER_HEADER, referer);
-    }
-
-    export { onRequest, isAgenticUA };
-    ```
-
-    <Note>
-      XC's JavaScript data-plane API surface (object names, `getHeader`/`setHeader` signatures, how `env` variables are exposed) varies by tenant version. Treat the code above as the **contract to implement**, not a byte-for-byte drop-in: the required behaviour is (1) skip looped requests, (2) match agent UA or preview flag, (3) strip inbound `x-pl-*`, (4) inject the header set above. Confirm the exact API against your tenant's JavaScript policy documentation.
-    </Note>
+    <Warning>
+      If your load balancer has no Service Policies today, add `match-ai-agents` and then an allow-all policy, for example `ves-io-allow-all`. Do not add `match-ai-agents` alone. F5 XC denies each request that matches no Service Policy, so it would block your human visitors.
+    </Warning>
   </Step>
 
-  <Step title="Add the route rule to the Load Balancer">
-    Open your HTTP Load Balancer → **Routes → Add Route**.
+  <Step title="Add the CDS route">
+    Open your HTTP load balancer and add a route of type **Simple Route**:
 
-    * **Match**: the tag from the Service Policy (`x-pl-agent-match: 1`), or replicate the same UA + method + path predicate directly on the route.
-    * **Action**: route to **`publive-cds-pool`** (the origin pool from Step 1).
-    * **Path rewrite (required)**: rewrite the outbound request path to the fixed CDS endpoint **`/axp/view/`** — e.g. a route "replace path" / "prefix rewrite" action that discards the original path and sends every matched request to `/axp/view/`. The original path + query is preserved separately in the `x-pl-url` header (Step 3), so CDS reads the target page from that header, **not** from the URL. Without this rewrite, XC forwards the original path and CDS receives the wrong endpoint.
-    * **Failover**: set the route / pool so that on origin-pool failure (CDS 4xx/5xx, timeout, or unreachable) traffic **falls back to your default origin pool**. Mark failed-over responses by having XC add response header `x-pl-fo: 1` (response-header rule on the failover path).
-    * Leave the **default route** pointing at your existing origin pool so all non-matching (human + SEO) traffic is untouched.
+    | Setting | Value |
+    | --- | --- |
+    | HTTP method | **ANY** |
+    | Path match | **Prefix** `/` |
+    | Header match | `User-Agent` matches the AI agent regex from step 2. **Invert** off. |
+    | Origin pool | `publive-cds-pool` |
+    | Path rewrite | Regex rewrite. Pattern `.*`, substitution `/axp/view/`. |
 
-    Order matters: the agent-match route must be evaluated **before** the catch-all default route.
+    If the load balancer has other routes, put the CDS route above each route that matches the same paths. F5 XC uses the first route that matches.
+
+    <Warning>
+      Use the regex rewrite, not a prefix rewrite. A prefix rewrite keeps the rest of the path, so CDS gets paths like `/axp/view/some/page` instead of `/axp/view/`.
+    </Warning>
   </Step>
 
-  <Step title="Configure variables / secrets">
-    Store these as Load Balancer or policy variables (use XC's **secret** type for the API key, never inline it in JS):
+  <Step title="Set the request headers on the CDS route">
+    <Warning>
+      Set these headers on the CDS route only. Do not set them in the **Header Options** of the load balancer. Those apply to every request, so your API key would also go to your origin.
+    </Warning>
 
-    | Variable              | Description                                                                                 | Example              |
-    | --------------------- | ------------------------------------------------------------------------------------------- | -------------------- |
-    | `PL_EDGE_CLIENT_HOST` | Hostname only (no protocol). Identifies the site to CDS and is used as the failover origin.  | `thepublive.com`     |
-    | `PL_EDGE_API_KEY`     | Edge CDS API key issued per client via Publive. Store as an **XC secret (Blindfold)**.       | `xxxxxxx`            |
-    | `PL_EDGE_BACKEND_URL` | Publive CDS fixed endpoint (host in the origin pool, `/axp/view/` applied by the route rewrite). | `cds.thepublive.com/axp/view/` |
+    On the CDS route, first remove these request headers, in this order:
+
+    `x-pl-request`, `x-pl-preview`, `x-pl-client-ip`, `x-pl-url`, `x-pl-host`, `x-pl-api-key`
+
+    Then add these request headers:
+
+    | Header | Value |
+    | --- | --- |
+    | `x-pl-host` | Your public site hostname, as registered with Publive. A literal value, for example `www.example.com`. |
+    | `x-pl-url` | `$[path]$[query_params]` |
+    | `x-pl-api-key` | Your Edge CDS API key, as a **Blindfold** secret |
+    | `x-pl-request` | `edge` |
+    | `x-pl-client-ip` | `$[client_address]` |
+    | `x-pl-client-agent` | `$[req_header_user_agent]` |
+    | `x-pl-protocol` | `$[scheme]` |
+
+    Leave **Append** off for each header, so that each value replaces a value that the client sent.
+
+    For `x-pl-api-key`, set **Value or Secret** to a secret, not a plain-text value, and encrypt the key with **Blindfold**. Blindfold encrypts the key, so it does not show in the configuration view, in logs, or in exported configuration. Use the key for the environment of the load balancer: the test key on the test load balancer, and the production key on the production load balancer.
+
+    Save the load balancer.
   </Step>
 </Steps>
 
 ## Verify
 
-Send test requests to a real page path (not a static asset) and inspect headers:
+Send read-only requests that are the same except for the `User-Agent`. Use a real page, not a static file:
 
 ```bash
-# Bot traffic — expect x-pl-request-id present (served by CDS)
-curl -s https://<DOMAIN>/<PATH> \
-  -H "user-agent: ChatGPT-User" \
-  -o /dev/null -D -
-
-# Human traffic — expect NO CDS header, unchanged content and timing
-curl -s https://<DOMAIN>/<PATH> \
-  -H "user-agent: Mozilla/5.0" \
-  -o /dev/null -D -
+curl -sI https://<DOMAIN>/<PATH> --header "User-Agent: GPTBot"
+curl -sI https://<DOMAIN>/<PATH> --header "User-Agent: ClaudeBot"
+curl -sI https://<DOMAIN>/<PATH> --header "User-Agent: Mozilla/5.0"
 ```
 
-* **Bot traffic**: the AI-agent request returns a response with the `x-pl-request-id` header present, confirming it was served by CDS.
-* **Human traffic**: the browser-UA request shows no CDS header, and content/response time is unchanged.
-* **Failover**: temporarily point `publive-cds-pool` at an unreachable host (or simulate a CDS outage) and confirm the response carries `x-pl-fo: 1` and still serves your real origin content.
-* **XC fingerprint sanity check**: a normal response should still show `server: volt-adc` and an `x-volterra-location` header, confirming you're testing against the XC edge and not a bypassed path.
+- **AI agent requests**: the response is `200` and has an `x-pl-request-id` header and an `x-pl-cache` header. The `x-pl-cache` value shows the cache state, for example `HIT` (a cached page) or `RAW` (a fresh render).
+- **Human requests**: the response is your normal page, with no `x-pl-` headers.
+- **Other AI agents**: send the first request again with `PerplexityBot`, `Google-Extended`, `ChatGPT-User`, and `anthropic-ai`.
+- **Correct page**: get two different pages with an AI agent user-agent, and make sure that the two responses are different. This shows that `x-pl-url` carries the original path.
+- **Query string**: send an AI agent request for a page with a query string, for example `/<PATH>?utm_source=test`. Make sure that the response is `200`.
+- **Security Monitoring**: in **Security Monitoring**, AI agent requests show `policy: match-ai-agents` and `policy_rule: match-ai-agents-ua`, and the destination is `publive-cds-pool`.
+
+An AI agent request routed to CDS returns headers like these:
+
+```text
+x-pl-cache: HIT
+x-pl-request-id: 3f9c2a7d
+```
+
+For the correct page check:
+
+```bash
+curl -s https://<DOMAIN>/<PATH_A> --header "User-Agent: GPTBot" -o page-a.html
+curl -s https://<DOMAIN>/<PATH_B> --header "User-Agent: GPTBot" -o page-b.html
+cmp page-a.html page-b.html   # expect: the files differ
+```
+
+<Tip>
+  A browser extension or tool that sends a crawler `User-Agent` gets the CDS page. Turn off any `User-Agent` override before you check what human visitors see.
+</Tip>
+
+## Health check and failover
+
+### Health check interval
+
+Each F5 XC node that serves your load balancer runs the health check independently. So the number of health check requests to CDS is much higher than one request for each interval. The interval is the only setting that changes this number.
+
+The numbers below come from one production load balancer that an estimated 145 F5 XC nodes serve. Your numbers depend on how many nodes serve your load balancer.
+
+| Interval | Requests a month | Time to find an outage |
+| --- | --- | --- |
+| 15 seconds | About 25 million | Less than 1 minute |
+| 60 seconds | About 6 million | About 2 minutes |
+| 180 seconds | About 2 million | About 6 minutes |
+| 240 seconds | About 1.6 million | About 8 minutes |
+
+Publive asks for 1 to 2 million health check requests a month. For a load balancer of about that size, that needs an interval of 180 to 240 seconds. If your load balancer is much larger or smaller, [contact Publive](https://axp.thepublive.com/contact) for the correct interval.
+
+A longer interval finds an outage more slowly. A CDS outage shorter than about 3 minutes can occur between two checks and not show. A longer outage takes some minutes to show. Passive outlier detection on real traffic finds problems faster than an active health check.
+
+### Failover
+
+F5 XC retracts a route when its origin pool is unhealthy ([F5 article K000148064](https://my.f5.com/manage/s/article/K000148064)). What AI agents get during a CDS outage depends on your route and origin pool design. This behavior is not yet tested end to end on F5 XC. Human visitors are never affected, because their requests do not match the CDS route.
+
+This integration does not set the `x-pl-fo` failover marker that the Cloudflare, CloudFront, and Akamai integrations use.
+
+Do not add your normal origin as a second origin pool on the CDS route. The route changes the path to `/axp/view/`, so your origin would get `/axp/view/` instead of the page path.
+
+## Limitations
+
+- **The route sends all AI agent requests to CDS.** The route matches only the `User-Agent`, so it matches every HTTP method and every path, including static files (scripts, stylesheets, images, fonts, media, and archives). The Service Policy excludes static files, but the Service Policy does not control routing. The route cannot exclude them, because a route path match has no **Invert** option. The F5 XC Console does not accept a negative lookahead regex, and F5 advises against it because of its CPU cost. So AI agent requests for static files go to CDS, and CDS returns `424`. Human visitors and the pages that AI agents get are not affected. Another option, not yet tested, is to match a list of content path prefixes instead of `/`. For help with this setup, [contact Publive](https://axp.thepublive.com/contact).
+- **Preview requests do not go to CDS.** The route matches only the `User-Agent`, so a preview request from a browser goes to your origin. The `match-ai-agents-preview` rule only identifies preview requests in **Security Monitoring**. So on F5 XC, `x-pl-preview: 1` does not show you the agent view.
+- **The AI agent regex is in two places.** The `match-ai-agents-ua` rule and the CDS route each have a copy. Keep them identical.
 
 ## Troubleshooting
 
-XC does not have a per-request `PL_EDGE_DEBUG` log toggle like the Cloudflare Worker. Use the XC Console's **request logs** (and the Load Balancer's **security event** / **access log** views) to trace where a request stopped qualifying.
+To find where a request stopped, use **Security Monitoring** and the request logs of the load balancer. On the Publive side, use the `x-pl-request-id` header.
 
-| Symptom                                                                 | Cause                                                                        | Fix                                                                                                        |
-| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Bot request served from origin, no `x-pl-request-id`                     | Service Policy didn't match the UA, so the route never fired                 | Confirm the UA is in the Service Policy match list; check case-insensitive "contains"/regex is used        |
-| Bot request served from origin, Service Policy shows a match             | Route rule not ordered before the default route, or route match predicate wrong | Move the agent-match route above the catch-all; confirm it keys on the same tag/predicate                |
-| Bot request reaches CDS but returns your origin content with `x-pl-fo:1` | CDS returned 4xx/5xx → origin-pool failover fired                            | Check CDS-side logs for the underlying error; confirm `PL_EDGE_API_KEY` and `PL_EDGE_CLIENT_HOST` are correct |
-| CDS returns 404 / wrong page for every bot request                       | Route path-rewrite missing — original path forwarded instead of `/axp/view/` | Confirm the route rewrites outbound path to the fixed `/axp/view/` endpoint, and that `x-pl-url` carries the original path + query |
-| CDS rejects the request (auth error)                                     | `x-pl-api-key` not injected, or JS policy not running on the matched request | Confirm the JS policy is attached and executes after the Service Policy tag; check the secret resolves     |
-| Loop / duplicate routing                                                 | Loop-guard header not honored on failover retry                              | Confirm the JS policy returns early when `x-pl-request` is already present                                 |
-| Bot never reaches the Service Policy at all                              | XC Bot Defense / WAF blocked the agent UA upstream                           | Allow the Agent/Training bot categories and `PubliveBot` in XC Bot Defense and WAF                         |
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| Human visitors are blocked after you add the Service Policy | No allow-all policy after `match-ai-agents` | Add an allow-all policy (for example, `ves-io-allow-all`) after `match-ai-agents`. |
+| **Security Monitoring** shows the allow-all policy for AI agent requests, not `match-ai-agents` | The allow-all policy is above `match-ai-agents` | Move `match-ai-agents` above the allow-all policy. |
+| AI agent request served by your origin, no `x-pl-request-id` | The route header match does not match the `User-Agent`, or another route matches first | Make sure that the route regex is identical to the Service Policy regex, including `(?i)`. Put the CDS route above other routes that match the same paths. |
+| CDS returns the wrong page or an error for each AI agent request | The route uses a prefix rewrite, or `x-pl-url` is missing | Use a regex rewrite (pattern `.*`, substitution `/axp/view/`), and add `x-pl-url` with `$[path]$[query_params]`. |
+| `401` from CDS | `x-pl-api-key` is missing or wrong | Make sure that the route adds `x-pl-api-key` from the Blindfold secret, and that the key is for this environment. |
+| `403` from CDS | `x-pl-host` is not a hostname registered with Publive | Set `x-pl-host` to the registered hostname, including any `www.` prefix. |
+| `424` from CDS for static files | Expected: the route cannot skip static files | Refer to [Limitations](#limitations). |
+| The preview rule never matches | The user-agent and preview conditions are in one rule, so both must be true | Put them in two separate rules. |
+| A rule with **Present** and **Invert** does not save | F5 XC does not allow this combination | Use **Not Present**. |
+| AI agent request blocked before it gets to the Service Policy | F5 XC **Bot Defense** or **WAF** blocks the agent | Allow the AI agent user-agents and `PubliveBot` in **Bot Defense** and **WAF**. |
 
-### Header injection without JavaScript
+## Add or remove an AI agent
 
-If your XC tenant plan does not include JavaScript data-plane programmability, the header injection in Step 3 can be approximated with **static request-header rules** on the route:
+Edit the AI agent regex in the `match-ai-agents-ua` rule and in the header match of the CDS route. Make the two regexes identical, then save.
 
-* Set `x-pl-host`, `x-pl-api-key`, `x-pl-url` (from the built-in path variable), and `x-pl-client-ip` (from XC's client-IP variable) as fixed/route-variable request headers on the agent-match route.
-* Enforce the loop guard by making the agent-match route **not** match when `x-pl-request` is already present.
-* The trade-off: static rules are less expressive than the JS policy (e.g. conditional `referer` forwarding, dynamic loop-guard values), and header hygiene (stripping inbound spoofed `x-pl-*`) must be done as explicit delete-header rules ahead of the set-header rules. Before you use this path for a production client, confirm it with [support@thepublive.com](mailto:support@thepublive.com).
+## Rollback
+
+Disable the CDS route. AI agents then get your normal site. Human traffic is not affected.
 
 ## Next steps
 
@@ -225,6 +319,6 @@ If your XC tenant plan does not include JavaScript data-plane programmability, t
   </Card>
 
   <Card title="Deploy on Cloudflare" icon="/images/axp/logos/cloudflare.svg" href="/axp/axp-edge/integrations/cloudflare">
-    On Cloudflare instead? Use the Worker-based guide.
+    Not on F5 XC? Use the Cloudflare Worker-based guide.
   </Card>
 </CardGroup>
