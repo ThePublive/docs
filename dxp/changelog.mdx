@@ -8,6 +8,21 @@ rss: true
   Subscribe to this changelog via RSS at `https://docs.thepublive.com/changelog/dxp/rss.xml` — paste the URL into Slack (`/feed subscribe`), an RSS reader, or a tool like Zapier to get notified of new releases.
 </Tip>
 
+<Update label="December 15, 2026" tags={["Security", "Improvements"]} rss={{ title: "CDS API secret check, live post updates in the CMS API, SSO invites, Publive MCP updates, and more article meta tags" }}>
+  ### Security
+
+  * **CDS API secret check** — the Content Delivery API now checks your API secret on every request. Make sure that your integrations send the correct secret. CMS API keys continue to work on the Content Delivery API.
+
+  ### Improvements
+
+  * **Update a live post through the CMS API** — you can now change the content of a published post without you republishing it. The original publish date does not change. Refer to [Update a published post without republishing](/dxp/api-reference/content-management/posts#update-a-published-post-without-republishing).
+  * **SSO invites** — when SSO is **Required** for your workspace, the invite email now sends new members to the Publive sign-in page, where they continue with SSO. Before, it sent them to the set-password page. Old invite links cannot set a password. Refer to [Single sign-on (SSO)](/dxp/documentation/getting-started/sso).
+  * **Publive MCP across several workspaces** — on the new connect page, you choose an access level and select one or more workspaces. One connection then works with all of them. Refer to [Publive MCP](/axp/integrations/mcp).
+  * **Page views and newsletter analytics in Publive MCP** — ask your AI assistant about the page views and newsletter analytics of your own workspaces. The AI assistant can only read this data.
+  * **More article meta tags** — standard and AMP article pages now include meta tags for the section, author, published and modified time, and image alt text. The article structured data also has the `articleSection` field. This helps social previews and news aggregators. Facebook, WhatsApp, and LinkedIn now read the `og:locale` tag.
+  * **Large newsletter sends** — scheduled newsletters now support very large subscriber lists.
+</Update>
+
 <Update label="December 1, 2026" tags={["Improvements"]} rss={{ title: "Marathi language, larger file uploads, and live blog structured data" }}>
   ### Improvements
 

@@ -28,8 +28,6 @@ Click a group to see its optimizations. Use the switch next to an optimization t
 | **Cleanup** | **Strip noise** | Removes scripts, styles, comments, and attributes that are not content. AI agents read your content, not the parts of the site around it. |
 | **Data structuring** | **Structure meta tags & JSON-LD** | Rebuilds a clean head with the meta tags and structured data of the page. This includes JSON-LD that the page puts in the body. |
 
-{/* TODO(release): Heading Hierarchy Repair is hidden from the Optimizations page (Dec 1, 2026). When it ships, add back: Heading Hierarchy Repair is a baseline optimization that is off by default. It repairs the heading structure that AI agents get, for example a missing or duplicate H1, or a skipped heading level. The heading text and anchor links do not change. AXP Edge repairs the headings before it makes the table of contents, so the table of contents uses the repaired headings. To turn it on, use its switch. */}
-
 ## Page enhancements
 
 <Note>To turn a switch on or off, you need **AXP Edge Configuration** → **Create** in your role. Refer to [Roles and permissions](/axp/account/roles-and-permissions).</Note>
@@ -46,15 +44,19 @@ Each card under **Content optimizations** and **Technical optimizations** is one
 
 | Optimization | What AI agents get |
 |---|---|
-| **Add Table of Contents** | A linked table of contents above the page content. AXP makes it from the headings of the page. |
+| **Add Table of Contents** | A linked table of contents above the page content. AXP makes it from the headings of the page. It works best when **Fix Heading Hierarchy** is on. |
 | **Add Relevant FAQs** | Some question-and-answer pairs from the page, below the page content, with matching `FAQPage` structured data |
 | **Add LLM-Friendly Summaries** | A short summary in plain language at the top of the main content of the page |
+| **Fix Heading Hierarchy** | The page with corrected heading levels: one H1 and no skipped levels. The heading text does not change. |
+| **Describe Images** | Alt text and captions for the photos in the article that do not have them |
 | **Interaction-Hidden Content** | The text that the page shows only after a click, for example FAQ answers, tabs, drawers, and **Read more** sections |
 
 AXP makes each addition from the text of the page only:
 
 - For FAQs, AXP keeps only the answers that the page text supports word for word.
 - For summaries, AXP keeps only the statements that come from the page.
+- For headings, AXP changes only the levels. It never changes the text.
+- For images, AXP describes only what the image shows. It does not add names, places, or dates that the page does not support.
 - For hidden content, AXP uses only the text that the page shows after a click.
 
 Use the switch on a card to turn the optimization on or off. Click **Review** to see its suggestions.
@@ -128,6 +130,29 @@ AXP does not add text that is already on the page.
 - AXP clicks only to show content. During its clicks, AXP blocks form submissions, data requests, links, and new windows.
 - While AXP finds the clicks for a new template, your analytics tool can record some of these clicks.
 - AXP uses an AI model to identify the elements that it can click. The model gets only the labels of buttons. It never gets the text of your page.
+
+### Fix Heading Hierarchy
+
+AI agents use the headings of a page as its outline. Some pages have more than one H1, or skip a level, for example from H2 to H4. **Fix Heading Hierarchy** corrects the heading levels in the page that AI agents get. Human visitors see the same page as before.
+
+- The page gets one H1 and no skipped levels.
+- A heading that is not a real section becomes plain text.
+- The text of the headings and the anchor links do not change.
+
+In the preview, the suggestion lists each heading that changes, with its old level and its new level, for example **H3** → **H2**. A heading that becomes plain text shows **Plain text**.
+
+When **Add Table of Contents** is on and **Fix Heading Hierarchy** is off, the **Add Table of Contents** card shows a message. To turn on **Fix Heading Hierarchy**, click **Turn it on** in the message. The table of contents is then more accurate, because it uses the corrected headings.
+
+### Describe Images
+
+AI agents cannot see an image. They read its alt text and its caption. **Describe Images** writes alt text and captions for the photos in an article that do not have them.
+
+- AXP adds alt text only when the image has none, or has only a placeholder, for example a file name. AXP does not change good alt text or good captions.
+- AXP adds a caption only when the image has no caption, or has a very short one.
+- AXP describes only the photos of the article. It skips logos, icons, ads, and the thumbnails of related stories.
+- AXP describes a maximum of 5 images on one page.
+
+The alt text has a maximum of 125 characters. The caption has 12 to 45 words. The editor shows these limits when you [edit a suggestion](#edit-a-suggestion).
 
 ## How AXP picks pages for suggestions
 
@@ -233,6 +258,7 @@ AXP saves your text as a new version and shows the message "Saved as a new versi
 | **Add Table of Contents** | An HTML code editor, in the **Code** field |
 | **Add Relevant FAQs** | A field for each question and each answer |
 | **Add LLM-Friendly Summaries** | A text field |
+| **Describe Images** | A field for the alt text and a field for the caption of each image |
 
 <Warning>
 **Cancel**, **×**, and the Esc key close the editor without saving. You lose your changes.
@@ -302,6 +328,8 @@ When you pause content optimization, AI agents get your standard pages without o
 | **Add Table of Contents** | Long pages. Short pages get little value from a table of contents. |
 | **Add Relevant FAQs** | How-to pages and pages that explain a subject. These pages answer the most questions. |
 | **Add LLM-Friendly Summaries** | The pages that get the most traffic |
+| **Fix Heading Hierarchy** | Pages with more than one H1, or with skipped heading levels. These pages gain the most. |
+| **Describe Images** | Stories that lead with a photo, where the image shows something that the text does not |
 | **Interaction-Hidden Content** | Pages that keep important text in tabs, accordions, or drawers, for example FAQ pages and policy pages |
 
 ## Set optimizations for specific AI agents

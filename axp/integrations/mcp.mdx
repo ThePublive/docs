@@ -4,19 +4,19 @@ sidebarTitle: "Publive MCP"
 description: "Connect Claude or ChatGPT to your Publive workspace through the Publive MCP server. Then ask the AI assistant questions about your AXP data."
 ---
 
-The Publive MCP server connects an AI assistant to your Publive workspace. After you connect it, you can ask Claude or ChatGPT about your AXP data in plain language. For example, ask for your topics, your brand visibility, or the sources that AI platforms cite.
+The Publive MCP server connects an AI assistant to your Publive workspace. After you connect it, you can ask Claude or ChatGPT about your AXP data in plain language. For example, ask for your topics, your brand visibility, or the sources that AI platforms cite. You can also ask about the page views and newsletter analytics of your own workspaces. The AI assistant can only read this data.
 
 MCP (Model Context Protocol) is an open standard. It lets an AI assistant use tools and data from another service.
 
 The connection has two parts:
 
 1. Add the Publive MCP server in Claude or in ChatGPT.
-2. Sign in to Publive with your Publisher ID and API credentials.
+2. Sign in to Publive, and choose the access level and the workspaces for the AI assistant.
 
 ## Prerequisites
 
 - A Claude or ChatGPT account that can add connectors.
-- Your Publisher ID, and your CDS credentials, CMS credentials, or both. Each set has an API key and an API secret. To get them, contact [support@thepublive.com](mailto:support@thepublive.com).
+- A Publive member account. For each workspace that you connect, you need access to Developer Hub and active CDS or CMS API keys. To get API keys, contact [support@thepublive.com](mailto:support@thepublive.com).
 
 ## Add the Publive MCP server
 
@@ -33,7 +33,7 @@ The connection has two parts:
           <img src="/images/axp/mcp/claude-connectors.png" alt="Claude Settings, Connectors tab, with a search for publive and the Connect button next to the Publive connector" style={{ borderRadius: '0.5rem' }} />
         </Frame>
 
-        Claude opens the Publive sign-in page. Go to [Sign in to Publive](#sign-in-to-publive).
+        Claude opens the Publive sign-in page. Go to [Sign in and allow access](#sign-in-and-allow-access).
       </Step>
     </Steps>
   </Tab>
@@ -66,35 +66,39 @@ The connection has two parts:
       <Step title="Create the plugin">
         Click **Create as a Plugin**. Then click **Connect**.
 
-        ChatGPT opens the Publive sign-in page. Go to [Sign in to Publive](#sign-in-to-publive).
+        ChatGPT opens the Publive sign-in page. Go to [Sign in and allow access](#sign-in-and-allow-access).
       </Step>
     </Steps>
   </Tab>
 </Tabs>
 
-## Sign in to Publive
+## Sign in and allow access
 
-Claude and ChatGPT open the same Publive sign-in page.
+Claude and ChatGPT open the same Publive page.
 
-1. In **Publisher ID**, enter your Publisher ID.
-2. Enter your credentials:
-   - In **CDS Credentials**, enter the **CDS API Key** and the **CDS API Secret**.
-   - In **CMS Credentials**, enter the **CMS API Key** and the **CMS API Secret**.
-3. Click **Authorize**.
+1. Sign in with your Publive member account, if the page asks you to.
+2. Under **Access level**, select what the AI assistant can do. The default is **Read only (CDS)**.
 
-<Frame>
-  <img src="/images/axp/mcp/publive-sign-in.png" alt="Publive sign-in page with Publisher ID, CDS credential, and CMS credential fields" style={{ borderRadius: '0.5rem' }} />
-</Frame>
+   | Access level | What the AI assistant can do |
+   |---|---|
+   | **Read only (CDS)** | View your content |
+   | **Write (CMS)** | Create and update content |
+   | **Read & write** | Read and write content |
 
-You can enter the CDS credentials, the CMS credentials, or both. The AI assistant can use only the access that the credentials you enter give.
+3. Under **Publishers**, select one or more workspaces. To select all the workspaces in the list, select **Select all**. When the list has more than 6 workspaces, you can search it.
+4. Click **Allow access to N**. N is the number of workspaces that you selected.
 
-Publive checks your credentials and stores them encrypted. The connection continues to work until you disconnect it.
+{/* SCREENSHOT: mcp-connect-consent.png | /v2/mcp/connect → start Connect on Publive from Claude, then sign in | show: the Access level options, the Publishers list with Select all, and the Allow access button */}
+
+When the connection is complete, the page shows the number of workspaces and the access level. The page then takes you back to your AI assistant.
 
 <Warning>
-  The CMS credentials can read and change your content. Enter them only in an AI assistant account that you control.
+  **Write (CMS)** and **Read & write** let the AI assistant change your content. Select them only in an AI assistant account that you control.
 </Warning>
 
-When the connection is complete, go back to your AI assistant.
+If some workspaces are not connected, the page lists them and waits for you to click **Continue to** your AI assistant. A workspace is not connected in two cases. CDS or CMS API keys are not enabled for it, or you do not have access to Developer Hub in it.
+
+A connection link works only once, and it expires after a few minutes. If the page says that the link expired, go back to your AI assistant and click **Connect** on Publive again. The connection continues to work until you revoke access. You can revoke access at any time from Developer Hub.
 
 ## Ask about your data
 

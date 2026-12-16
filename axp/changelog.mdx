@@ -8,6 +8,23 @@ rss: true
   Subscribe to this changelog via RSS at `https://docs.thepublive.com/changelog/axp/rss.xml`: paste the URL into Slack (`/feed subscribe`), an RSS reader, or a tool like Zapier to get notified of new releases.
 </Tip>
 
+<Update label="December 15, 2026" tags={["New releases", "Improvements"]} rss={{ title: "Fix Heading Hierarchy and Describe Images for AXP Edge, prompts run from their location country, and more exports" }}>
+  ### New AXP Edge optimizations
+
+  Two new page enhancements are available in [AXP Edge](/axp/axp-edge/optimizations). AXP Edge changes only the version of the page that AI agents get. Human visitors see no change. AI agents get a change only after you approve it on the review page.
+
+  * **Fix Heading Hierarchy** — fixes a broken heading structure, for example a missing or duplicate H1 or a skipped heading level. The heading text and the anchor links do not change. Refer to [Fix Heading Hierarchy](/axp/axp-edge/optimizations#fix-heading-hierarchy).
+  * **Describe Images** — writes alt text and captions for the photos in an article that do not have them. Refer to [Describe Images](/axp/axp-edge/optimizations#describe-images).
+
+  ### Improvements
+
+  * **Prompts run from the location country** — AXP now runs each [prompt](/axp/monitor/track-prompts#add-a-prompt) from the country in its **Location** field. If the **Location** is blank, AXP uses India.
+  * **Export** — the **Top performing brands** table has an export menu on [Brand Visibility](/axp/monitor/brand-visibility#top-performing-brands) and on each prompt page. The **URL Performance Analysis** table on [Agent Analytics](/axp/axp-edge/agent-analytics#url-performance-analysis) has one too.
+  * **Clickable prompt responses** — click the text of a response to read it in full.
+  * **Sentiment for each response** — the [prompt responses table](/axp/monitor/prompt-analytics#prompt-responses-table) has a **Sentiment** column that you can sort.
+  * **Chart legends** — click a legend item to keep its line highlighted while you point to the chart.
+</Update>
+
 <Update label="December 9, 2026" tags={["New releases"]} rss={{ title: "Control who can see and change each part of AXP with role permissions" }}>
   ### Role permissions for AXP
 
