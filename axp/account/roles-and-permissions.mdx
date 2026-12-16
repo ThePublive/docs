@@ -19,7 +19,8 @@ Use roles to control who can see and change each part of Publive AXP. A member s
 
 - The **Super Admin**, **Admin**, and **Owner** roles already have every tick on all 10 AXP areas.
 - When you tick **Read** or **Create**, the dashboard also ticks the field-level boxes of that area. Leave them as they are.
-- When you create a role, give it at least one **System & Module Permissions** tick. You can clear the tick after you save the role.
+- You can create a role that has only AXP ticks. A role with no ticks at all is not saved.
+- The AXP ticks show only in workspaces that have AXP.
 - A member with no AXP ticks does not see the AXP switch.
 
 ## What each tick gives
@@ -28,7 +29,7 @@ A task is not available to a member when the role does not have its tick. The da
 
 | Area | Tick | A member can | Without the tick |
 |---|---|---|---|
-| **System & Module** | **Read AXP Analytics** | See analytics on **Home**, on AXP Edge **Site Coverage**, and on the prompt analytics page. Open **Agent Analytics** and **Sources**. | **Home** shows only the greeting. **Agent Analytics** and **Sources** show **Access Denied**. **Site Coverage** shows 0 URLs optimized and error messages. |
+| **System & Module** | **Read AXP Analytics** | See analytics on **Home** and on the prompt analytics page. Open **Agent Analytics** and **Sources**. | **Home** shows only the greeting. **Agent Analytics** and **Sources** show **Access Denied**. |
 | **Prompt** | **Read** | Open **Prompts** (**Tracking**, **Suggested**, and **Paused**), the prompt analytics page, the responses, and the topics list. Download the data. | **Prompts** is not in the sidebar. The page URL shows **Access Denied**. |
 | **Prompt** | **Create** | Add a prompt. Edit, pause, and resume a prompt. Assign a topic, for one row or for many rows. | The buttons are hidden. |
 | **Prompt** | **Delete** | Delete a prompt, for one row or for many rows, on the **Tracking** and **Paused** tabs. | **Delete** is hidden. |
@@ -38,7 +39,7 @@ A task is not available to a member when the role does not have its tick. The da
 | **Topic** | **Delete** | Delete a topic. | **Delete** is not in the topic menu. |
 | **Brand Profile** | **Read** | Open **Brand Profile** as a read-only page. | **Brand Profile** is not in the sidebar. The page URL shows **Access Denied**. |
 | **Brand Profile** | **Create** | Save the profile, click **Generate Summary**, change the logo, and add, edit, and delete competitors. | The page does not let the member change anything. |
-| **Content Page** | **Read** | Open **AXP Edge** → **Content**. See the URL list and the before/after view. Download the list. | **AXP Edge** is not in the sidebar. The page URL shows **Access Denied**. |
+| **Content Page** | **Read** | Open **AXP Edge** → **Content**. See **Site Coverage**, the URL list, and the before/after view. Download the list. See the **URL Performance Analysis** table on **Agent Analytics**. | **AXP Edge** is not in the sidebar. The page URL shows **Access Denied**. |
 | **Content Page** | **Create** | Enable AXP Edge for a page that is not optimized yet, with the wand icon. | The wand icon is hidden. |
 | **Content Optimization** | **Read** | Open **Optimizations** and its review lists. | **Optimizations** is not in the sidebar. |
 | **Content Optimization** | **Create** | Edit a suggestion, with the pencil icon in the expanded row. | The pencil icon is hidden. |
@@ -55,7 +56,6 @@ A task is not available to a member when the role does not have its tick. The da
 - **Connection Status** has no permission. Every member can open it.
 - **Bot Override** has the same **Read**, **Create**, and **Delete** ticks as **URL Pattern Override**. They have no effect while the AI agent overrides card is hidden.
 - The **Enable** switches on **Optimizations** change what AI agents get from your whole site. Give **AXP Edge Configuration** → **Create** only to members who must make that decision.
-- **ClaimGraph** and **Agents Hub** have no permission. Every member who opens AXP can see them.
 - Integration settings cannot be edited yet.
 
 ## Pages that need more than one tick
@@ -64,7 +64,7 @@ A task is not available to a member when the role does not have its tick. The da
 |---|---|
 | **Brand Visibility** | **Read AXP Analytics** and **Prompt** → **Read** |
 | **Sources** | **Read AXP Analytics** |
-| **Agent Analytics** | **Read AXP Analytics** |
+| **Agent Analytics** | **Read AXP Analytics**. The **URL Performance Analysis** table also needs **Content Page** → **Read**. |
 | **Global Rules** tab | **Global Rules** → **Read** and **Content Page** → **Read** |
 | Edit an FAQ suggestion | **Content Optimization** → **Create**. Without it, the member cannot select the FAQ questions. |
 

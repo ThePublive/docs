@@ -102,6 +102,7 @@ Common causes:
 * Missing `Authorization` header
 * Incorrectly encoded Base64 token
 * Invalid or expired API credentials
+* An API Secret that does not match the API Key. The CDS API checks the API Secret on every request.
 
 On accounts set up from 7 October 2026, a write request made with CDS credentials returns a `403 Forbidden` response. Make the request from your server with your CMS credentials instead.
 
