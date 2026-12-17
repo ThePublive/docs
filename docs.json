@@ -47,6 +47,7 @@
               {
                 "group": "Content modelling",
                 "pages": [
+                  "dxp/documentation/concepts-features/categories",
                   "dxp/documentation/concepts-features/custom-entities",
                   "dxp/documentation/concepts-features/forms",
                   "dxp/documentation/concepts-features/media-library"
@@ -75,6 +76,12 @@
                   "dxp/documentation/content-workflows/configure-workflows",
                   "dxp/documentation/content-workflows/review-and-move-content",
                   "dxp/documentation/content-workflows/notifications-and-audit-trail"
+                ]
+              },
+              {
+                "group": "Publishing",
+                "pages": [
+                  "dxp/documentation/publishing/posts-list"
                 ]
               },
               {
@@ -476,7 +483,8 @@
                   "axp/axp-edge/integrations/fastly",
                   "axp/axp-edge/integrations/akamai",
                   "axp/axp-edge/integrations/f5-xc",
-                  "axp/axp-edge/integrations/azure-front-door"
+                  "axp/axp-edge/integrations/azure-front-door",
+                  "axp/axp-edge/integrations/google-cloud"
                 ]
               },
               {
