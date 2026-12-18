@@ -84,6 +84,206 @@ Validation (e.g. required, format) is configured per field in the schema.
 
 ---
 
+## Build content types in the dashboard
+
+Use the **Content Type Builder** to create content types and components, add fields to them, and arrange the fields in the entry editor. You do not need to write code.
+
+### Before you begin
+
+- Custom Entities must be turned on for your workspace. If you do not see the **Content Type** tile, contact [support@thepublive.com](mailto:support@thepublive.com).
+- Your role needs permission to view content types. To create or change them, it also needs permission to edit content types. To delete them, it needs permission to delete content types.
+
+| Task | Permission your role needs |
+|---|---|
+| Open the Content Type Builder and see the **Custom Content Type** list | View, edit, or delete content types (any one) |
+| Create, edit, duplicate, and save | Edit content types |
+| Delete a content type or a component | Delete content types |
+
+When you create a content type, the workspace Owner and Admin roles and your own role get access to it automatically. Other roles do not.
+
+### Open the Content Type Builder
+
+Go to **Configuration** > **Publive Modules** > **Content Type**. The **Content Type Builder** page opens with three tabs.
+
+| Tab | What it lists |
+|---|---|
+| **System Defaults** | The built-in post types: Article, Video, Gallery, Web Story, Live Blog, Newsletter, and Custom Page. |
+| **Custom Content Type** | The content types you create. You can search by name. |
+| **Custom Components** | The reusable components you create. You can search by name. |
+
+{/* SCREENSHOT: content-type-builder-custom-content-list.png | /v2/configurations/content-type-builder/custom-content → Configuration > Publive Modules > Content Type, then click Custom Content Type | show: the three tabs, the Name, Updated By, Created At, Updated At, and Actions columns, and the Create New Content Type button */}
+
+### Create a content type
+
+<Steps>
+  <Step title="Start a new content type">
+    On the **Custom Content Type** tab, click **Create New Content Type**.
+  </Step>
+  <Step title="Name the content type">
+    Enter a **Display Name**. Each content type in a workspace needs a different name.
+  </Step>
+  <Step title="Set the slugs">
+    Enter **Slug ( Singular )** and **Slug ( Plural )**. Use the singular slug for one entry, for example `product`. Use the plural slug for the collection, for example `products`.
+  </Step>
+  <Step title="Choose the states">
+    Under **Manage States**, turn on the states that entries of this type can use: **Show Draft State**, **Show Scheduled State**, and **Show Approval Pending State**. The **Published** state is always on.
+  </Step>
+  <Step title="Continue">
+    Click **Continue**. The workspace creates the content type now and opens its schema editor. The **Add a field in your Content Type** dialog opens so you can add the first field.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: content-type-builder-create-dialog.png | /v2/configurations/content-type-builder/custom-content → click Create New Content Type | show: Display Name, Slug ( Singular ), Slug ( Plural ), and the Manage States switches */}
+
+The slug rules are:
+
+- Use only letters, numbers, and the underscore (`_`). Spaces and other special characters are not allowed.
+- The singular and plural slugs must be different. The error is **Singular and plural slugs cannot be the same!**
+- Each slug must be new in your workspace. The workspace saves slugs in lowercase.
+- You cannot change the slugs after you create the content type. To change the **Display Name** or the states, click the pencil button next to the content type name on the schema page.
+
+To start from an existing content type, open the more-actions menu (three dots) in its row and click **Duplicate**. The **Create New Content Type** dialog opens with `[Duplicate]` added to the name and `_Duplicate` added to the slugs. Change them, click **Continue**, then click **Save** on the schema page. The copy does not exist until you save.
+
+### Create a component
+
+<Steps>
+  <Step title="Start a new component">
+    Open the **Custom Components** tab and click **Create New Component**.
+  </Step>
+  <Step title="Describe the component">
+    Enter a **Display Name**. Optionally, enter a **Description** (up to 100 characters) and choose an **Avatar** image from the media library.
+  </Step>
+  <Step title="Continue">
+    Click **Continue**. The component is created and its editor opens. You do not enter a slug for a component. Publive sets it.
+  </Step>
+</Steps>
+
+The **Custom Components** list shows the **Name**, the number of **Fields**, **Updated By**, **Created At**, and **Updated At**. To copy a component, click the **Duplicate** button in its row. For how components work inside content types, see [Components](#components).
+
+### Add a field
+
+<Steps>
+  <Step title="Open the field picker">
+    In the schema editor, click **Add New Field**. If the content type has no fields, the page shows **No Fields Available**. Click **Create** instead.
+  </Step>
+  <Step title="Choose a field type">
+    Click a field type. The picker offers the types in the table below.
+  </Step>
+  <Step title="Configure the field">
+    Complete the **Basic Settings** tab. Optionally, open the **Advance Settings** tab. See [Field settings](#field-settings).
+  </Step>
+  <Step title="Save the field">
+    Click **Save**. To add more fields without closing the dialog, click **Add Another Field**.
+  </Step>
+  <Step title="Save the schema">
+    Click **Save** in the page header. Your field changes are not saved to the workspace until you do.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: content-type-builder-field-picker.png | /v2/configurations/content-type-builder/schema/<SCHEMA_ID> → click Add New Field | show: the Add a field in your Content Type dialog with all field type tiles */}
+
+The picker uses these labels. For what each type stores, see [Field Types](#field-types).
+
+| Picker label | Field type in the table above |
+|---|---|
+| **Text** | **Short text** or **Long text** (you choose in **Basic Settings**) |
+| **Media** | **Publive media** |
+| **Email** | **Email** |
+| **Rich Text** | **Rich text** |
+| **Date And Time** | **Date and time** |
+| **Numbers** | **Integer** or **Decimal** (you choose in **Basic Settings**) |
+| **Phone Number** | **Phone number** |
+| **Boolean** | **Boolean** |
+| **JSON** | **JSON** |
+| **Relation** | **Related** |
+| **Dynamic List** | **Dynamic list**. See [Dynamic List](#dynamic-list). |
+| **Links** | **URL** |
+| **Embed** | **Embed** |
+| **Component** | **Component**. See [Components](#components). |
+| **Dynamic Zone** | **Dynamic zone**. See [Dynamic Zone](#dynamic-zone). |
+| **List** | A field with a fixed set of choices |
+
+Components do not offer **Phone Number** or **Dynamic Zone**.
+
+### Field settings
+
+Each field dialog has two tabs, **Basic Settings** and **Advance Settings**.
+
+#### Basic settings
+
+| Setting | What it does |
+|---|---|
+| **Display Name** | The label that editors see. Required. |
+| **Name (Slug)** | The identifier of the field. The dashboard fills it in from the **Display Name** until you edit it. Use only lowercase letters `a-z`, numbers, and the underscore. Do not end it with a special character. Use up to 50 characters. It must be new in the content type. You can change it until you save the schema with the header **Save**. After that, it is locked. |
+| **Placeholder** | Hint text in the empty input. Only some field types have it. |
+
+Some field types add more settings to this tab:
+
+| Field type | Extra settings |
+|---|---|
+| **Text** | The text length: short or long. |
+| **Numbers** | **Type**: **Number** or **Decimal**. |
+| **Date And Time** | **Type**: **Date Picker** or **Date Time Picker**. The display format: DD-MM-YYYY, DD/MM/YYYY, DD/MM/YYYY HH:MM, DD MMM YYYY, or DD MMM YYYY HH:MM. |
+| **Links** | **URL Type**: **Absolute**, **Relative**, or **Both**. After you save the schema, it is locked. |
+| **Media** | **Allow Image**, **Allow Videos**, and **Allow Files**. |
+| **Relation** | **One Reference** or **Many References**, and the content type to link to. |
+| **Component** | **Single Component** or **Repeatable Component**, and the component to use. |
+
+#### Advanced settings
+
+The **Advance Settings** tab holds the optional rules for the field.
+
+| Setting | What it does |
+|---|---|
+| **Default value (optional)** | Fills the field when an editor creates a new entry. Field types that cannot have a default do not show this setting. |
+| **Description** | Help text that editors see as a tooltip. Up to 80 characters. |
+| **Make this field required** | Editors cannot save content while the field is empty. This setting is not available for **Component**, **Dynamic List**, and **Dynamic Zone** fields. |
+| **Limit Char count** | For **Text**. Sets a minimum and a maximum length. |
+| **Limit** | For **Numbers**, **Phone Number**, and **Dynamic Zone**. Sets a minimum and a maximum. Turn the switch on to show the **Min** and **Max** inputs. |
+| **Post Count limit** | For **Dynamic List**. Sets the maximum number of posts to show. |
+| **Only allow past dates** and **Only allow future dates** | For **Date And Time**. You can turn on only one of the two. |
+
+{/* SCREENSHOT: content-type-builder-advance-settings.png | /v2/configurations/content-type-builder/schema/<SCHEMA_ID> → Add New Field > Text > Advance Settings tab | show: Default value (optional), Description, Make this field required, and Limit Char count */}
+
+### Edit, delete, and save fields
+
+- To edit a field, click the pencil button in its row. Some settings lock once the field is saved in the schema: the **Name (Slug)**, the **URL Type** of a **Links** field, and the content type picker of a **Relation** or **Dynamic List** field. You can change every other setting.
+- To delete a field, click the trash button in its row, then click **Delete** in the confirmation dialog.
+- The page keeps your changes until you click **Save** in the header. **Save** stays off until you change something. **Cancel** discards your changes. If you leave the page with unsaved changes, the dashboard warns you.
+- After you save a new or duplicated content type, you return to the **Custom Content Type** tab.
+
+### Arrange the entry form with Configure View
+
+Click **Configure View** to decide how fields appear in the entry editor. This button is off while you have unsaved changes or while the content type has no fields. Save first.
+
+On the **Configure View** page you can:
+
+- Click **Create Section** to add a section, and drag sections to change their order.
+- Drag fields to change their order, and move a field to another section.
+- Choose the field that editors can search entries by. The label is **Select a field to search by in the content table**. You can choose only short text fields.
+
+Click **Save** in the header to keep the layout. When you delete a section, the dashboard asks you to choose another section for its fields.
+
+{/* SCREENSHOT: content-type-builder-configure-view.png | /v2/configurations/content-type-builder/schema/<SCHEMA_ID>/configure → open a content type with fields and click Configure View | show: the Section list, the fields of the active section, Create Section, and the search field selector */}
+
+### Work with system defaults
+
+The **System Defaults** tab lists the seven built-in post types. To open one, click the pencil button in its row. You need permission to edit content types.
+
+- You can add your own fields to a system default type. Add, edit, and delete them as you do for a custom content type.
+- The built-in fields of a system default type do not have active edit and delete buttons.
+- A system default type does not have the pencil button next to its name, so you cannot change its name, slugs, or states.
+- You cannot delete a system default type.
+
+### Delete a content type or a component
+
+Click the trash button in the row, then confirm. You need permission to delete content types.
+
+- A content type that has published posts cannot be deleted. The dashboard shows an error, and the content type stays.
+- Deleting a component cannot be undone.
+
+---
+
 ## Components
 
 ### What a Component Is
