@@ -85,6 +85,12 @@
                 ]
               },
               {
+                "group": "Site settings",
+                "pages": [
+                  "dxp/documentation/site-settings/website-appearance"
+                ]
+              },
+              {
                 "group": "Account security",
                 "pages": [
                   {
