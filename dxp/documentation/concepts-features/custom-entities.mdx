@@ -286,14 +286,14 @@ Only one member can edit an entry at a time. If another member has the entry ope
 
 The editor header has a primary button and a more-actions menu (three dots). The actions you see depend on the states that the content type allows and on your permissions.
 
-{/* SCREENSHOT: custom-entities-publish-menu.png | /v2/posts/entity/<COLLECTION_SLUG>/<API_SLUG>/<ID> → open a draft entry, click the three-dot menu next to Publish | show: Publish button and the menu with Preview, Send For Approval, and Schedule */}
+{/* SCREENSHOT: custom-entities-publish-menu.png | /v2/posts/entity/<COLLECTION_SLUG>/<API_SLUG>/<ID> → open a draft entry, click the three-dot menu next to Publish | show: Preview and Publish buttons and the menu with Send For Approval and Schedule */}
 
 | Action | Where | What it does | Needs |
 |---|---|---|---|
 | **Publish** | Primary button | Publishes the entry and opens the **Published** tab. | Publish permission. |
 | **Schedule** | More-actions menu | Opens a date and time picker. Pick a date (today or later) and a time, then click **Set**. The primary button changes to **Scheduled Publish**. Click it to schedule the entry. Click **Clear** in the picker to remove the date. | The **Scheduled** state, and publish permission. |
 | **Send For Approval** | Header button if you cannot publish. More-actions menu if you can. | Moves the entry to **Pending Approval**. A member with publish permission can then publish it from the **Pending Approval** tab. | The **Pending Approval** state, and edit permission. Not available when the content type uses a workflow. |
-| **Preview** | Header button and more-actions menu | Opens the entry on your website in a new tab. | Read or edit permission. |
+| **Preview** | Header button | Opens the entry on your website in a new tab. It shows after you enter a slug. | Read or edit permission. |
 
 ```mermaid
 flowchart LR
