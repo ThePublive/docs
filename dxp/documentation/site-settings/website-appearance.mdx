@@ -35,11 +35,11 @@ To learn how headless sites use these endpoints, see [Decoupled Frontend Infrast
 
 To open it, go to **Configurations** > **Website** > **Navigation**. The page has two tabs: **Navbar** and **Footer**.
 
-{/* SCREENSHOT: website-navigation-navbar.png | /v2/configurations/navigation → open Navigation, stay on the Navbar tab | show: the tab list with Tab Name and Link columns, the move up and down arrows, and the Add tab and Save buttons */}
+{/* SCREENSHOT: website-navigation-navbar.png | /v2/configurations/navigation → open Navigation, stay on the Navbar tab | show: the tab list with Tab Name, Link, and Action columns, the move up and down arrows, the edit and delete icons, and the Add tab and Save buttons */}
 
 ### Navbar
 
-The **Navbar** tab lists your top-menu tabs in the order that readers see them. A tab can have child tabs, which readers see as a dropdown.
+The **Navbar** tab lists your top-menu tabs in the order that readers see them. A tab can have child tabs, which readers see as a dropdown. Each row has move up and move down arrows, an edit icon, and a delete icon. When the list is empty, the tab shows an **Add New Tab** button.
 
 | Field | What it does |
 |---|---|
@@ -62,7 +62,7 @@ Publive rejects a link that points to a `publive.io` address.
 - The menu supports two levels: a tab and its child tabs. If you edit a tab so that it lands on a third level, the dashboard shows an error.
 - Your changes stay in the dashboard until you click **Save**. Leaving the page with unsaved changes shows a browser warning.
 - Changes to the navbar show at once on critical pages. Other pages update when their cache clears.
-- When you delete a tab that has child tabs, you can click **Keep Links Delete Dropdown**. This removes the tab but keeps its links.
+- To delete a tab, click the delete icon in its row and click **Delete** to confirm. When you delete a tab that has child tabs, the child tabs are also deleted.
 
 ### Add a navigation tab
 
@@ -80,7 +80,7 @@ Publive rejects a link that points to a `publive.io` address.
     Use the up and down arrows next to a tab name to move it.
   </Step>
   <Step title="Save">
-    Click **Save**.
+    Click **Save**. The dashboard shows "Navbar Saved Successfully!".
   </Step>
 </Steps>
 
@@ -110,10 +110,11 @@ The **Footer** tab opens empty until a footer has been set up for the workspace.
 
 ## Theme
 
-To open it, go to **Configurations** > **Website** > **Theme**. Each option is a panel. Expand it, change the setting, and confirm to save.
+To open it, go to **Configurations** > **Website** > **Theme**. Each option is a panel. Expand it, change the setting, and click **Save**. Click **Cancel** to close the panel without a change.
 
 | Option | What it does |
 |---|---|
+| **Select your website template** | Sets the template that defines the look of your site. Choose a template in the list. |
 | **Infinite Scroll** | Gives readers continuous browsing, so they do not click for the next page. |
 | **Allow Copy Content** | Lets readers copy text from articles. |
 | **In Article - Read More Button** | Shows a **Read More** button in articles. |
