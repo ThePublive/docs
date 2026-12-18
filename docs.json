@@ -47,6 +47,7 @@
               {
                 "group": "Content modelling",
                 "pages": [
+                  "dxp/documentation/concepts-features/categories",
                   "dxp/documentation/concepts-features/custom-entities",
                   "dxp/documentation/concepts-features/forms",
                   "dxp/documentation/concepts-features/media-library"
@@ -80,6 +81,7 @@
               {
                 "group": "Publishing",
                 "pages": [
+                  "dxp/documentation/publishing/posts-list",
                   "dxp/documentation/publishing/custom-pages"
                 ]
               },
@@ -482,7 +484,8 @@
                   "axp/axp-edge/integrations/fastly",
                   "axp/axp-edge/integrations/akamai",
                   "axp/axp-edge/integrations/f5-xc",
-                  "axp/axp-edge/integrations/azure-front-door"
+                  "axp/axp-edge/integrations/azure-front-door",
+                  "axp/axp-edge/integrations/google-cloud"
                 ]
               },
               {
