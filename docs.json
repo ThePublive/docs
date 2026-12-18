@@ -85,6 +85,12 @@
                 ]
               },
               {
+                "group": "Site settings",
+                "pages": [
+                  "dxp/documentation/site-settings/redirects"
+                ]
+              },
+              {
                 "group": "Account security",
                 "pages": [
                   {
