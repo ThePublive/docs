@@ -23,6 +23,8 @@ Your plan sets the number of prompts that you can track. The header of the **Pro
 
 ## Add a prompt
 
+<Note>To add, edit, pause, and resume prompts, you need **Prompt** → **Create** in your role. This includes adding prompts in bulk. Refer to [Roles and permissions](/axp/account/roles-and-permissions).</Note>
+
 You can add a prompt in three ways. You can write it yourself, [add many prompts from a CSV file](#add-prompts-in-bulk), or [accept a suggested prompt](/axp/monitor/suggested-prompts).
 
 <Steps>
@@ -36,7 +38,7 @@ You can add a prompt in three ways. You can write it yourself, [add many prompts
     In **Topic**, select a topic. To use a new topic, [create the topic](#topics) first.
   </Step>
   <Step title="Select the platforms and location">
-    These fields are optional. In **Platforms**, select the AI platforms that run the prompt. If you select no platform, AXP runs the prompt on all platforms. In **Location**, select the country to run the prompt from. AI answers can differ by location.
+    These fields are optional. In **Platforms**, select the AI platforms that run the prompt. If you select no platform, AXP runs the prompt on all platforms. In **Location**, select the country to run the prompt from. AI answers can differ by location. If you leave **Location** blank, AXP runs the prompt from India.
   </Step>
   <Step title="Add the prompt">
     Click **Add**. The prompt goes to the **Tracking** tab and counts toward your prompt limit.
@@ -87,9 +89,13 @@ The **Paused** tab shows each prompt with its **Topic**, **Brand Visibility**, *
 
 ## Delete a prompt
 
+<Note>To delete a prompt, you need **Prompt** → **Delete** in your role. Refer to [Roles and permissions](/axp/account/roles-and-permissions).</Note>
+
 In the **Actions** column, click the delete icon. Then confirm. You can delete a prompt from the **Tracking** tab or the **Paused** tab.
 
 ## Topics
+
+<Note>To add or rename a topic, you need **Topic** → **Create** in your role. To delete a topic, you need **Topic** → **Delete**. Refer to [Roles and permissions](/axp/account/roles-and-permissions).</Note>
 
 Each prompt belongs to one topic. A topic contains many prompts.
 
@@ -125,7 +131,7 @@ The table shows these columns, in this order.
 | **Branding** | **Branded** if the prompt text mentions your brand. **Non branded** if it does not. AXP sets this value from the prompt text. |
 | **Intent** | The goal of the buyer who asks the prompt: **Informational**, **Commercial**, or **Transactional**. AXP sets it automatically. |
 | **Platforms** | The AI platforms that run the prompt |
-| **Location** | The market that the prompt targets. "–" means that the prompt has no location. |
+| **Location** | The country that AXP runs the prompt from. "–" means that the prompt has no location, and AXP runs it from India. |
 | **Source** | How the prompt got into your list: **Manual**, **Bulk**, **Suggested**, **Keyword import**, or **URL**. Refer to [Prompt sources](/axp/monitor/overview#prompt-sources). |
 | **Date added** | The date that a member added the prompt, or accepted it from a suggestion |
 | **Actions** | View the responses, edit, pause, and delete the prompt |
