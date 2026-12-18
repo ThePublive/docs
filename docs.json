@@ -81,7 +81,8 @@
               {
                 "group": "Publishing",
                 "pages": [
-                  "dxp/documentation/publishing/posts-list"
+                  "dxp/documentation/publishing/posts-list",
+                  "dxp/documentation/publishing/custom-pages"
                 ]
               },
               {
