@@ -41,7 +41,8 @@
               {
                 "group": "Overview",
                 "pages": [
-                  "dxp/index"
+                  "dxp/index",
+                  "dxp/documentation/getting-started/dashboard-overview"
                 ]
               },
               {
@@ -50,7 +51,8 @@
                   "dxp/documentation/concepts-features/categories",
                   "dxp/documentation/concepts-features/custom-entities",
                   "dxp/documentation/concepts-features/forms",
-                  "dxp/documentation/concepts-features/media-library"
+                  "dxp/documentation/concepts-features/media-library",
+                  "dxp/documentation/concepts-features/tags"
                 ]
               },
               {
@@ -66,6 +68,8 @@
                   },
                   "dxp/documentation/concepts-features/content-scoring",
                   "dxp/documentation/concepts-features/google-discover-headline",
+                  "dxp/documentation/concepts-features/insights",
+                  "dxp/documentation/distribution/content-distribution",
                   "dxp/documentation/distribution/x-distribution-change"
                 ]
               },
@@ -81,7 +85,25 @@
               {
                 "group": "Publishing",
                 "pages": [
-                  "dxp/documentation/publishing/posts-list"
+                  "dxp/documentation/publishing/posts-list",
+                  "dxp/documentation/publishing/article-editor",
+                  "dxp/documentation/publishing/featured-posts",
+                  "dxp/documentation/publishing/live-blogs",
+                  "dxp/documentation/publishing/photo-galleries",
+                  "dxp/documentation/publishing/video-posts",
+                  "dxp/documentation/publishing/web-stories",
+                  "dxp/documentation/publishing/newsletters",
+                  "dxp/documentation/publishing/custom-pages"
+                ]
+              },
+              {
+                "group": "Site settings",
+                "pages": [
+                  "dxp/documentation/site-settings/general",
+                  "dxp/documentation/site-settings/website-appearance",
+                  "dxp/documentation/site-settings/seo-settings",
+                  "dxp/documentation/site-settings/redirects",
+                  "dxp/documentation/site-settings/banners"
                 ]
               },
               {
@@ -100,8 +122,13 @@
               {
                 "group": "Workspace administration",
                 "pages": [
+                  "dxp/documentation/concepts-features/team-members",
+                  "dxp/documentation/concepts-features/roles-and-permissions",
                   "dxp/documentation/concepts-features/content-access-policies",
-                  "dxp/documentation/concepts-features/audit-logs"
+                  "dxp/documentation/concepts-features/readers",
+                  "dxp/documentation/concepts-features/audit-logs",
+                  "dxp/documentation/concepts-features/export-data",
+                  "dxp/documentation/concepts-features/billing"
                 ]
               }
             ]
@@ -429,7 +456,8 @@
                       "axp/account/mfa/why-mfa-is-enforced"
                     ]
                   },
-                  "axp/account/sso"
+                  "axp/account/sso",
+                  "axp/account/roles-and-permissions"
                 ]
               },
               {

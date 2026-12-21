@@ -78,7 +78,7 @@ Publive DXP supports the main content formats of digital publishing:
 | `Gallery` | Photo galleries. You can reorder the items from the dashboard. |
 | `LiveBlog` | Live coverage of events, with updates |
 
-- **Live coverage:** Create a `LiveBlog` post, then add updates in the dashboard. Updates support pinned entries, author attribution, and rich HTML. Your site gets them from the [live blog updates endpoint](/dxp/api-reference/content-delivery/live-blog-updates).
+- **Live coverage:** Create a `LiveBlog` post, then add updates in the dashboard. See [Live blogs](/dxp/documentation/publishing/live-blogs). Updates support pinned entries, author attribution, and rich HTML. Your site gets them from the [live blog updates endpoint](/dxp/api-reference/content-delivery/live-blog-updates).
 - **News feeds and section pages:** Get posts by category, tag, or author from the [post listing endpoint](/dxp/api-reference/content-delivery/post-listing). Filter operators such as `__eq`, `__in`, and `__gte` are in [Core concepts](/dxp/documentation/getting-started/core-concepts).
 - **Fast pages at high volume:** Content Delivery API responses include cache tags. Use them to clear only the changed pages from your CDN cache. See [Cache tags](/dxp/documentation/getting-started/core-concepts#cache-tags-cds).
 - **SEO and social sharing:** Posts include `short_description`, `seo_keyphrase`, and `seo_score`. Categories, tags, and authors include Open Graph and Twitter Card metadata. Use [Content scoring](/dxp/documentation/concepts-features/content-scoring) to check posts against your rules, and [Google Discover Headline](/dxp/documentation/concepts-features/google-discover-headline) to set a separate headline for Discover.
