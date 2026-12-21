@@ -1,0 +1,169 @@
+---
+title: "ClaimGraph sources"
+sidebarTitle: "Sources"
+description: "Add the pages and documents that ClaimGraph reads, set their tier, and check the read status of each source."
+keywords: ["ClaimGraph", "sources", "add sources", "tier", "CSV", "AXP Edge"]
+---
+
+import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
+
+The **Sources** tab of **ClaimGraph** lists every page and document that ClaimGraph reads. ClaimGraph extracts claims only from these sources. Add a source when it states facts about your brand, for example a product page or a fee schedule.
+
+To open it, go to **Brand Truth** > **ClaimGraph** > **Sources**.
+
+## Availability
+
+<CustomEnterprise />
+
+## Source tiers
+
+Each source has a tier. When several sources state the same claim with different values, ClaimGraph uses the tier to select the [main source](/axp/claimgraph/claims#main-source). **Owned** sources get the highest priority.
+
+| Tier | Use it for |
+|---|---|
+| **Owned** | Your own website, pages, and documents |
+| **Earned** | Press, reviews, and coverage about your brand |
+| **Third party** | Comparison sites, aggregators, and partners |
+
+To change the tier of a source after you add it, open the row menu and click **Edit source tier**.
+
+## Source inventory
+
+{/* SCREENSHOT: axp-claimgraph-sources.png | Brand Truth > ClaimGraph → Sources tab | show: the Source inventory table with Status, Tier, Type, Claims, and Last read at columns, and the Add sources button */}
+
+| Column | What it shows |
+|---|---|
+| **Sources** | The name of the source, with its URL or file name below it |
+| **Status** | The read status of the source. Refer to [Read status](#read-status). |
+| **Tier** | **Owned**, **Earned**, or **Third party** |
+| **Type** | The format of the source, for example **HTML** or **PDF** |
+| **Claims** | The number of claims that ClaimGraph extracted from the source |
+| **Findings** | The number of findings for the source |
+| **Fetches** | How many times AI agents and human visitors fetched the page |
+| **Versions** | The number of versions of the source that ClaimGraph read |
+| **Last read at** | The date and time of the last read |
+
+Use **Search**, **Filter status**, **Filter tier**, and **Filter type** to find a source.
+
+### Read status
+
+| Status | Meaning |
+|---|---|
+| **Queued** | ClaimGraph has not started to read the source. |
+| **Reading** | ClaimGraph reads the source now. |
+| **Done** | ClaimGraph read the source. Its claims are on the **Claims** tab. |
+| **Failed** | ClaimGraph could not read the source. Click the retry icon next to the status to read it again. |
+
+If ClaimGraph cannot read all the content of some sources, a banner at the top of the tab tells you how many. Click **Review** in the banner to see them.
+
+### Source actions
+
+Open the menu at the end of a row to see these actions:
+
+| Action | What it does |
+|---|---|
+| **Edit source tier** | Changes the tier of the source. |
+| **View claims** | Opens the **Claims** tab, filtered to the claims from this source. |
+| **Re-read source** | Reads the source again. Claims that change on the re-read become **Unverified**. Refer to [Re-reads](/axp/claimgraph/claims#re-reads). |
+| **Exclude source** | Stops ClaimGraph from using the source. |
+
+## Add sources
+
+Click **Add sources** at the top of the **ClaimGraph** page. The **Add sources** dialog has four tabs. Each tab adds sources in a different way.
+
+ClaimGraph reads new sources in the background. You can close the dialog after you add them. New sources show at the top of the table with the status **Queued** or **Reading**.
+
+| Tab | Use it to | Tier |
+|---|---|---|
+| **Single URL** | Add one page | You select the tier |
+| **Upload files** | Add documents | You select one tier for all files in the upload |
+| **Bulk URLs (CSV)** | Add many pages from a CSV file | From the CSV file. An empty tier is **Owned**. |
+| **From AXP Edge** | Add pages that AXP Edge crawled on your website | **Owned** |
+
+### Add one URL
+
+<Steps>
+  <Step title="Open the Single URL tab">
+    Click **Add sources**. The **Single URL** tab opens.
+  </Step>
+  <Step title="Enter the URL">
+    In **Page URL**, type the full address of the page. It must start with `https://`. When the domain is the same as your brand website, ClaimGraph selects **Owned** for you. You can change it.
+  </Step>
+  <Step title="Select the tier">
+    Select **Owned**, **Earned**, or **Third party**.
+  </Step>
+  <Step title="Add the source">
+    Click **Add source**. The source name comes from the page title after ClaimGraph reads the page.
+  </Step>
+</Steps>
+
+You cannot add a URL that is already a source. The dialog shows when you added it, with a link to the source.
+
+{/* SCREENSHOT: axp-claimgraph-add-url.png | Brand Truth > ClaimGraph → Add sources → Single URL | show: the Page URL field filled in, the Owned tier card selected, and the Add source button */}
+
+### Upload files
+
+<Steps>
+  <Step title="Open the Upload files tab">
+    Click **Add sources**, then click **Upload files**.
+  </Step>
+  <Step title="Add the files">
+    Drag the files into the dialog, or click **browse** to select them. Each file shows its status. A file with an error shows the reason.
+  </Step>
+  <Step title="Select the tier">
+    Select one tier. It applies to all files in this upload. To give files different tiers, upload them separately.
+  </Step>
+  <Step title="Add the files">
+    Click **Add files**. ClaimGraph adds only the files without errors.
+  </Step>
+</Steps>
+
+### Add URLs from a CSV file
+
+Use a CSV file to add many pages at one time. ClaimGraph reads the columns in this order:
+
+| Column | Content |
+|---|---|
+| First column | The URL of the page |
+| Second column | The tier: `Owned`, `Earned`, or `Third party`. If the cell is empty, the tier is **Owned**. |
+
+<Steps>
+  <Step title="Prepare the file">
+    Click **Add sources**, then click **Bulk URLs (CSV)**. Make a copy of the template from the link in the dialog. Fill it with URLs and their tiers, and save it as a `.csv` file.
+  </Step>
+  <Step title="Upload the file">
+    Drag the file into the dialog, or click **browse**. You can upload one file at a time.
+  </Step>
+  <Step title="Check the preview">
+    The dialog shows a table of the URLs and their tiers. The dialog shows the rows that ClaimGraph cannot add in grey, with the reason. For example, the URL is already a source, the URL is not valid, or the tier is not known.
+  </Step>
+  <Step title="Add the sources">
+    Click the add button. It shows the number of rows that ClaimGraph adds. ClaimGraph does not add the grey rows.
+  </Step>
+</Steps>
+
+To change a row, correct the file and upload it again. If ClaimGraph cannot read any URLs from the file, the dialog shows an error. Make sure that the file is a `.csv` file from the template, with the URLs in the first column.
+
+### Add pages from AXP Edge
+
+If [AXP Edge](/axp/axp-edge/overview) crawls your website, you can add the pages that it crawled.
+
+<Steps>
+  <Step title="Open the From AXP Edge tab">
+    Click **Add sources**, then click **From AXP Edge**. The tab lists the URLs that AXP Edge crawled, with the date of the last crawl.
+  </Step>
+  <Step title="Select the pages">
+    Use the search to find pages. Select the pages that ClaimGraph must read. To select all pages that match the search, use the checkbox in the header.
+  </Step>
+  <Step title="Add the pages">
+    Click the add button. It shows the number of pages that you selected. ClaimGraph adds the pages as **Owned**.
+  </Step>
+</Steps>
+
+The tab shows the pages that are already sources in grey. You cannot select them. If AXP Edge has not crawled any pages, the tab is empty. Add pages with a URL or a CSV file.
+
+## Related
+
+- [AXP ClaimGraph](/axp/claimgraph/overview)
+- [Claims](/axp/claimgraph/claims)
+- [AXP Edge](/axp/axp-edge/overview)
