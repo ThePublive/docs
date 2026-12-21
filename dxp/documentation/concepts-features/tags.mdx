@@ -1,0 +1,132 @@
+---
+title: "Tags"
+description: "Create, edit, and delete the tags that label posts in your workspace, and set their SEO meta data."
+---
+
+**Tags** are flat labels that you attach to posts. Tags have no hierarchy, and one post can have many tags. Use tags to group related posts across categories, for example all posts about one person, event, or topic.
+
+Each tag gets a public tag page on your website, at `https://<YOUR_DOMAIN>/tags/<SLUG>`. You can give each tag its own meta title, meta description, and content.
+
+## Before you begin
+
+Your role controls what you can do with tags:
+
+| Permission level | What you can do |
+|---|---|
+| Read | See the **Tags** list and search it. |
+| Write | Read access, plus create and edit tags. |
+| Manage | Write access, plus delete tags. |
+
+If your role has read access only, the **Actions** column shows **Not Allowed**.
+
+## The Tags list
+
+To open it, go to **Content Creation** > **Tags** in the sidebar.
+
+{/* SCREENSHOT: tags-list.png | /v2/tags → open Tags from the sidebar | show: Tags header with Add Tag button, Search Tag box, table with ID, Name, Slug, Actions columns, pagination */}
+
+The list shows 10 tags on each page. It has these columns:
+
+| Column | What it shows |
+|---|---|
+| **ID** | The row number in the list. |
+| **Name** | The tag name. |
+| **Slug** | The URL part of the tag page. |
+| **Actions** | The edit (pencil) and **Delete** (trash) controls. You see only the controls that your role permits. |
+
+To find a tag, type in the **Search Tag** box. The search matches text in the tag name, the English name, and the slug.
+
+## Fields
+
+| Field | What it does |
+|---|---|
+| **Name** | Required. The tag name that members and readers see. It must be unique in your workspace. |
+| **Name in English (Permalink)** | Required. Shows only when the content language of your workspace is not English. Publive makes the slug from this value. After you save it, you cannot change it. |
+| **Meta Title** | Optional. The SEO title of the tag page. The recommended length is 50–60 characters. If you leave it empty, the Publive website uses the tag name as the page title. |
+| **Meta Description** | Optional. The SEO description of the tag page. The recommended length is 120–160 characters. |
+| **Content** | Optional. A rich-text description of the tag. You can add images from the [Media Library](/dxp/documentation/concepts-features/media-library). |
+
+### Slug
+
+You do not type a slug. Publive makes it automatically when you create the tag:
+
+- For a workspace in English, the slug comes from **Name**.
+- For a workspace in a different language, the slug comes from **Name in English (Permalink)**.
+
+Publive changes the text to lowercase Latin characters and puts hyphens between words. For example, the name `Climate Change` gives the slug `climate-change`.
+
+<Warning>
+The slug does not change after you create the tag. If you edit **Name** later, the tag page URL stays the same.
+</Warning>
+
+## Create a tag
+
+<Steps>
+  <Step title="Open the form">
+    In the **Tags** list, click **Add Tag**. The **Create Tag** page opens.
+
+    You can also open it from **Home** > **Quick Actions** > **Create Tag**.
+  </Step>
+  <Step title="Enter the name">
+    Type the **Name**. If your workspace content is not in English, also type the **Name in English (Permalink)**.
+  </Step>
+  <Step title="Add SEO data and content (optional)">
+    Type a **Meta Title** and a **Meta Description**. Add text or images in **Content**.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The message **Tag created Successfully!** shows, and the **Tags** list opens.
+
+    To stop without saving, click **Cancel**.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: tags-create-form.png | /v2/tags/create → click Add Tag on the Tags list | show: Create Tag header with Cancel and Save buttons, Name, Meta Title, Meta Description fields with character counts, Content editor */}
+
+If a tag with the same name or the same slug already exists, Publive does not save the tag and shows an error. Edit the tag that exists, or use a different name.
+
+You cannot create a tag from the post editor. If the **Tags** field in a post finds no match, it shows **No tags found!** and a **Create** link to the **Create Tag** page. Members without write access see a message to contact their manager.
+
+## Edit a tag
+
+<Steps>
+  <Step title="Open the tag">
+    In the **Tags** list, find the tag. In the **Actions** column, click the edit (pencil) icon. The **Update Tag** page opens.
+  </Step>
+  <Step title="Change the fields">
+    Change **Name**, **Meta Title**, **Meta Description**, or **Content**.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The message **Tag updated Successfully!** shows.
+  </Step>
+</Steps>
+
+## Delete a tag
+
+You need the manage permission level to delete a tag.
+
+<Steps>
+  <Step title="Select Delete">
+    In the **Tags** list, find the tag. In the **Actions** column, click **Delete** (trash icon).
+  </Step>
+  <Step title="Confirm">
+    The **Delete Tag** dialog opens. Click **Delete** to delete the tag, or click **Keep Tag** to stop.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: tags-delete-dialog.png | /v2/tags → click the trash icon on a tag row | show: Delete Tag dialog with the confirmation text and the Keep Tag and Delete buttons */}
+
+<Warning>
+You cannot delete a tag from the dashboard while published posts use it. The dashboard shows the error **Published Posts with this tag exists, Cannot be deleted**. Remove the tag from those published posts first, then delete the tag.
+</Warning>
+
+## Use tags in posts
+
+You add tags to a post in the **Tags** field of the post editor. You can add more than one tag to a post.
+
+To get tag suggestions from your tag list, based on the post text, use [AI Tag Suggestion](/dxp/documentation/concepts-features/ai-tag-suggestion).
+
+## Related
+
+- [AI Tag Suggestion](/dxp/documentation/concepts-features/ai-tag-suggestion)
+- [Core concepts: tags](/dxp/documentation/getting-started/core-concepts#tags)
+- [Tags API reference](/dxp/api-reference/content-management/tags)

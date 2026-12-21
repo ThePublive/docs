@@ -1,0 +1,179 @@
+---
+title: "General site settings"
+sidebarTitle: "General"
+description: "Set the title, description, timezone, language, and Google News details of your site, and copy your key site links."
+---
+
+import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
+
+**General site settings** are the basic details of your workspace's site. You set the home page title and description, the timezone, the publication language, and your Google News publication. You can also copy the links to your site's main pages and feeds. Workspace admins use these settings when they set up a site and when its details change.
+
+## Availability
+
+<CustomEnterprise />
+
+## Before you begin
+
+- To view a page, you need at least view access to the site settings in your role. To change a value, you need manage access. Without manage access, the fields are read-only.
+- **Google News Publication** has its own access setting for publications. A role can have access to one page and not the other.
+
+## Where to find the settings
+
+Open **Configurations** in the dashboard. The settings are in these groups:
+
+| Page | Group | What it does |
+|---|---|---|
+| **Title & Description** | **General** | Sets the title and description of the home page. |
+| **Site Timezone** | **General** | Sets the timezone of the site. |
+| **Publication Language** | **General** | Sets the language of the site. |
+| **Google News Publication** | **Publive Modules** | Sets the name and link of your Google News publication. |
+| **Important links** | **Website** | Lists links to your site's main pages and feeds. |
+
+Each editable page has one card and a **Save** button. A message confirms that the change is saved.
+
+## Title and description
+
+Use **Title & Description** to set how the home page of your site is named and described.
+
+{/* SCREENSHOT: general-site-settings-title-description.png | /v2/configurations/title-description → open Configurations > General > Title & Description | show: the Site title field, the Site description field, and the Save button */}
+
+| Field | What it does |
+|---|---|
+| **Site title** | The title of the home page. |
+| **Site description** | The description of the home page. This field accepts several lines. |
+
+<Steps>
+  <Step title="Open the page">
+    Go to **Configurations** > **General** > **Title & Description**.
+  </Step>
+  <Step title="Enter the values">
+    Enter a **Site title** and a **Site description**.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The home page cache is cleared, so the new values show on the live site.
+  </Step>
+</Steps>
+
+## Site timezone
+
+Use **Site Timezone** to choose the timezone for your site. The page shows the current local time of your browser under the field, so you can check that you picked the right zone.
+
+{/* SCREENSHOT: general-site-settings-site-timezone.png | /v2/configurations/site-timezone → open Configurations > General > Site Timezone | show: the Site Timezone select with a value chosen, the local-time hint, and the Save button */}
+
+<Steps>
+  <Step title="Open the page">
+    Go to **Configurations** > **General** > **Site Timezone**.
+  </Step>
+  <Step title="Choose a timezone">
+    Select a value in **Site Timezone**. This field is required. Each option shows its UTC offset and name, for example "(UTC+5:30) Indian Standard Time".
+  </Step>
+  <Step title="Save">
+    Click **Save**. The message "Timezone updated successfully" shows.
+  </Step>
+</Steps>
+
+Your site timezone changes these things:
+
+- Article pages and live blog updates on your hosted site show the timezone name next to the date and time.
+- The dates in your news sitemap use the timezone.
+- Some dates in the dashboard, such as the created and updated dates of plans and segments, use the timezone.
+
+The timezone is `Asia/Kolkata` until you change it. The Content Delivery API returns the timezone in the workspace details.
+
+## Publication language
+
+Use **Publication Language** to set the language of your site. You choose one language.
+
+{/* SCREENSHOT: general-site-settings-publication-language.png | /v2/configurations/publication-language → open Configurations > General > Publication Language | show: the Choose Language select with the list of languages open, and the Save button */}
+
+| Field | What it does |
+|---|---|
+| **Choose Language** | The language of the site. This field is required and you cannot clear it. The default is English. |
+
+You can choose one of these languages:
+
+| | | |
+|---|---|---|
+| English | Hindi | Tamil |
+| Bangla | Malayalam | Punjabi |
+| Gujarati | Telugu | Odia |
+| Assamese | Marathi | |
+
+<Steps>
+  <Step title="Open the page">
+    Go to **Configurations** > **General** > **Publication Language**.
+  </Step>
+  <Step title="Choose the language">
+    Select a language in **Choose Language**.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The message "Publication Language Updated Successfully!" shows.
+  </Step>
+</Steps>
+
+Your publication language changes these things:
+
+- The hosted site uses the language for its language setting and for the text that the site generates, such as labels.
+- Your Google News sitemap states this language for each article.
+- The Content Delivery API returns the language in the workspace details.
+
+## Google News Publication
+
+Use **Google News Publication** to set the name and link of your Google News publication on your site.
+
+{/* SCREENSHOT: general-site-settings-google-news.png | /v2/configurations/news-publication → open Configurations > Publive Modules > Google News Publication | show: the Publication Name and Publication Link fields and the Save button */}
+
+| Field | What it does |
+|---|---|
+| **Publication Name** | The name of your publication in Google News. Required. |
+| **Publication Link** | The link to your publication in Google News. Required. The link must be a valid URL. If it is not, the page shows "Please provide a valid URL with https". |
+
+<Steps>
+  <Step title="Open the page">
+    Go to **Configurations** > **Publive Modules** > **Google News Publication**.
+  </Step>
+  <Step title="Enter the details">
+    Enter the **Publication Name** and the **Publication Link**.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The message "Google News Publications updated successfully!" shows.
+  </Step>
+</Steps>
+
+Your Google News details change these things:
+
+- The **Publication Name** goes into the publication entry of each article in your news sitemap. If no name is set, the news sitemap is not listed in your all-content sitemap.
+- The **Publication Link** gives article pages on your hosted site a "follow us on Google News" link.
+
+## Important links
+
+**Important links** is a read-only list. It shows the links to your site's main pages and feeds, built from your site domain. To copy a link, click **Copy** next to it. The button shows **Copied** for a short time.
+
+{/* SCREENSHOT: general-site-settings-important-links.png | /v2/configurations/important-links → open Configurations > Website > Important links | show: the link groups, the link rows, and a Copy button */}
+
+The list has these groups. In the table, `<YOUR_DOMAIN>` is the domain of your site.
+
+| Group | Link | Address |
+|---|---|---|
+| **Generic Links** | **Home Page** | `https://<YOUR_DOMAIN>/` |
+| **Generic Links** | **Robots.txt** | `https://<YOUR_DOMAIN>/robots.txt` |
+| **Generic Links** | **Ads.txt** | `https://<YOUR_DOMAIN>/ads.txt` |
+| **Generic Links** | **Newsletter subscribe page** | `https://<YOUR_DOMAIN>/newsletter/subscribe` |
+| **Feeds** | **Latest Stories based** | `https://<YOUR_DOMAIN>/rss` |
+| **Feeds** | **Recent posts Category based** | `https://<YOUR_DOMAIN>/rss/categories/<CATEGORY_SLUG>` |
+| **Feeds** | **Recent posts Tags based** | `https://<YOUR_DOMAIN>/rss/tags/<TAG_SLUG>` |
+| **Feeds** | **Featured Stories based** | `https://<YOUR_DOMAIN>/rss/featured` |
+| **API Feeds** | **Latest Stories** | `https://<YOUR_DOMAIN>/feedapi` |
+| **API Feeds** | **Related Stories** | `https://<YOUR_DOMAIN>/feedapi/relatedposts/<POST_ID>` |
+| **API Feeds** | **Single Post** | `https://<YOUR_DOMAIN>/feedapi/singlepost/<POST_ID>` |
+| **API Feeds** | **Search Post** | `https://<YOUR_DOMAIN>/feedapi/search/<SEARCH_TERM>` |
+| **API Feeds** | **Recent posts Category** | `https://<YOUR_DOMAIN>/feedapi/categories/<CATEGORY_SLUG>` |
+
+<Note>
+The list shows some links only when a feature is on. **Newsletter subscribe page** shows only when you set a newsletter email address. The **Subscriber Tiers** group shows only when the paywall is on. Links with a placeholder, such as `<CATEGORY_SLUG>`, are patterns. Replace the placeholder with a real value before you use the link.
+</Note>
+
+## Related
+
+- [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies)
+- [Audit logs](/dxp/documentation/concepts-features/audit-logs)

@@ -1,6 +1,6 @@
 ---
 title: "Custom Entities"
-description: "Define your own content types and structures beyond the default post model"
+description: "Define your own content types beyond the default post model, then create and publish their entries in the dashboard."
 ---
 
 import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
@@ -13,13 +13,15 @@ In Publive (a headless CMS), **Custom Entities** let you define your own content
 
 **Custom Entities = schema-defined content types + entries whose structure is flexible and defined by you.**
 
+To create and publish entries in the dashboard, see [Work with entries in the dashboard](#work-with-entries-in-the-dashboard).
+
 ---
 
 ## Availability
 
 <CustomEnterprise />
 
-## How Custom Entities Can Be Used
+## How Custom Entities can be used
 
 - **Structured content types** – e.g. "Product", "Event", "Recipe", "Team Member" with a fixed set of fields and validation.
 - **Multi-channel content** – Same content type used by web, app, or other clients via APIs (e.g. JSON, HTML, XML, or plain text).
@@ -28,7 +30,7 @@ In Publive (a headless CMS), **Custom Entities** let you define your own content
 - **Filtered lists** – Use **Dynamic List** fields to show lists of related content filtered by relations (e.g. "Posts in this Category" or "Products in this Collection").
 - **Single-page vs collection** – Schemas can represent a **collection** (many entries) or a **single** content type (e.g. one "About Us" page); some schemas are used as reusable building blocks (e.g. shared with posts).
 
-### Example Scenarios
+### Example scenarios
 
 - **Product catalog** – A "Product" content type with name, SKU, price, category, image, and description. Entries are products; APIs return them for storefront or app.
 - **Landing page builder** – A "Landing Page" content type with a **Dynamic Zone** where each section can be a different block type (Hero, Features, Testimonials, CTA). Each entry is a page; order and mix of blocks are flexible.
@@ -36,7 +38,7 @@ In Publive (a headless CMS), **Custom Entities** let you define your own content
 
 ---
 
-## Core Concepts
+## Core concepts
 
 ### Schema
 
@@ -45,12 +47,12 @@ In Publive (a headless CMS), **Custom Entities** let you define your own content
 - **Groups** – Logical grouping of fields (e.g. "Content", "SEO") for organisation and UI.
 - **Settings** – Include which field is used as the entry title, which fields are searchable, which can be used as filters, allowed states, access control, custom URL patterns (Coming soon), and optional component preview.
 
-### Entries and Field Values
+### Entries and field values
 
 - An **entry** belongs to one schema and holds one value per field.
 - Values are typed according to the field type (text, number, date, media, relation, component(s), or dynamic list configuration).
 
-### Relations and Taxonomies
+### Relations and taxonomies
 
 - **Related** fields link to other content: Categories, Tags, Members, Forms, or other custom content types (and posts).
 - **Dynamic List** – Lets you define a list by **content type** and **filters** (e.g. by category or tag). The list is resolved when the entry is delivered via the API. System taxonomies (Category, Tag, Member, Form) cannot be used as the main content type for a dynamic list; the list is based on custom content types (or posts).
@@ -84,9 +86,209 @@ Validation (e.g. required, format) is configured per field in the schema.
 
 ---
 
+## Build content types in the dashboard
+
+Use the **Content Type Builder** to create content types and components, add fields to them, and arrange the fields in the entry editor. You do not need to write code.
+
+### Before you begin
+
+- Custom Entities must be turned on for your workspace. If you do not see the **Content Type** tile, contact [support@thepublive.com](mailto:support@thepublive.com).
+- Your role needs permission to view content types. To create or change them, it also needs permission to edit content types. To delete them, it needs permission to delete content types.
+
+| Task | Permission your role needs |
+|---|---|
+| Open the Content Type Builder and see the **Custom Content Type** list | View, edit, or delete content types (any one) |
+| Create, edit, duplicate, and save | Edit content types |
+| Delete a content type or a component | Delete content types |
+
+When you create a content type, the workspace Owner and Admin roles and your own role get access to it automatically. Other roles do not.
+
+### Open the Content Type Builder
+
+Go to **Configuration** > **Publive Modules** > **Content Type**. The **Content Type Builder** page opens with three tabs.
+
+| Tab | What it lists |
+|---|---|
+| **System Defaults** | The built-in post types: Article, Video, Gallery, Web Story, Live Blog, Newsletter, and Custom Page. |
+| **Custom Content Type** | The content types you create. You can search by name. |
+| **Custom Components** | The reusable components you create. You can search by name. |
+
+{/* SCREENSHOT: content-type-builder-custom-content-list.png | /v2/configurations/content-type-builder/custom-content → Configuration > Publive Modules > Content Type, then click Custom Content Type | show: the three tabs, the Name, Updated By, Created At, Updated At, and Actions columns, and the Create New Content Type button */}
+
+### Create a content type
+
+<Steps>
+  <Step title="Start a new content type">
+    On the **Custom Content Type** tab, click **Create New Content Type**.
+  </Step>
+  <Step title="Name the content type">
+    Enter a **Display Name**. Each content type in a workspace needs a different name.
+  </Step>
+  <Step title="Set the slugs">
+    Enter **Slug ( Singular )** and **Slug ( Plural )**. Use the singular slug for one entry, for example `product`. Use the plural slug for the collection, for example `products`.
+  </Step>
+  <Step title="Choose the states">
+    Under **Manage States**, turn on the states that entries of this type can use: **Show Draft State**, **Show Scheduled State**, and **Show Approval Pending State**. The **Published** state is always on.
+  </Step>
+  <Step title="Continue">
+    Click **Continue**. The workspace creates the content type now and opens its schema editor. The **Add a field in your Content Type** dialog opens so you can add the first field.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: content-type-builder-create-dialog.png | /v2/configurations/content-type-builder/custom-content → click Create New Content Type | show: Display Name, Slug ( Singular ), Slug ( Plural ), and the Manage States switches */}
+
+The slug rules are:
+
+- Use only letters, numbers, and the underscore (`_`). Spaces and other special characters are not allowed.
+- The singular and plural slugs must be different. The error is **Singular and plural slugs cannot be the same!**
+- Each slug must be new in your workspace. The workspace saves slugs in lowercase.
+- You cannot change the slugs after you create the content type. To change the **Display Name** or the states, click the pencil button next to the content type name on the schema page.
+
+To start from an existing content type, open the more-actions menu (three dots) in its row and click **Duplicate**. The **Create New Content Type** dialog opens with `[Duplicate]` added to the name and `_Duplicate` added to the slugs. Change them, click **Continue**, then click **Save** on the schema page. The copy does not exist until you save.
+
+### Create a component
+
+<Steps>
+  <Step title="Start a new component">
+    Open the **Custom Components** tab and click **Create New Component**.
+  </Step>
+  <Step title="Describe the component">
+    Enter a **Display Name**. Optionally, enter a **Description** (up to 100 characters) and choose an **Avatar** image from the media library.
+  </Step>
+  <Step title="Continue">
+    Click **Continue**. The component is created and its editor opens. You do not enter a slug for a component. Publive sets it.
+  </Step>
+</Steps>
+
+The **Custom Components** list shows the **Name**, the number of **Fields**, **Updated By**, **Created At**, and **Updated At**. To copy a component, click the **Duplicate** button in its row. For how components work inside content types, see [Components](#components).
+
+### Add a field
+
+<Steps>
+  <Step title="Open the field picker">
+    In the schema editor, click **Add New Field**. If the content type has no fields, the page shows **No Fields Available**. Click **Create** instead.
+  </Step>
+  <Step title="Choose a field type">
+    Click a field type. The picker offers the types in the table below.
+  </Step>
+  <Step title="Configure the field">
+    Complete the **Basic Settings** tab. Optionally, open the **Advance Settings** tab. See [Field settings](#field-settings).
+  </Step>
+  <Step title="Save the field">
+    Click **Save**. To add more fields without closing the dialog, click **Add Another Field**.
+  </Step>
+  <Step title="Save the schema">
+    Click **Save** in the page header. Your field changes are not saved to the workspace until you do.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: content-type-builder-field-picker.png | /v2/configurations/content-type-builder/schema/<SCHEMA_ID> → click Add New Field | show: the Add a field in your Content Type dialog with all field type tiles */}
+
+The picker uses these labels. For what each type stores, see [Field Types](#field-types).
+
+| Picker label | Field type in the table above |
+|---|---|
+| **Text** | **Short text** or **Long text** (you choose in **Basic Settings**) |
+| **Media** | **Publive media** |
+| **Email** | **Email** |
+| **Rich Text** | **Rich text** |
+| **Date And Time** | **Date and time** |
+| **Numbers** | **Integer** or **Decimal** (you choose in **Basic Settings**) |
+| **Phone Number** | **Phone number** |
+| **Boolean** | **Boolean** |
+| **JSON** | **JSON** |
+| **Relation** | **Related** |
+| **Dynamic List** | **Dynamic list**. See [Dynamic List](#dynamic-list). |
+| **Links** | **URL** |
+| **Embed** | **Embed** |
+| **Component** | **Component**. See [Components](#components). |
+| **Dynamic Zone** | **Dynamic zone**. See [Dynamic Zone](#dynamic-zone). |
+| **List** | A field with a fixed set of choices |
+
+Components do not offer **Phone Number** or **Dynamic Zone**.
+
+### Field settings
+
+Each field dialog has two tabs, **Basic Settings** and **Advance Settings**.
+
+#### Basic settings
+
+| Setting | What it does |
+|---|---|
+| **Display Name** | The label that editors see. Required. |
+| **Name (Slug)** | The identifier of the field. The dashboard fills it in from the **Display Name** until you edit it. Use only lowercase letters `a-z`, numbers, and the underscore. Do not end it with a special character. Use up to 50 characters. It must be new in the content type. You can change it until you save the schema with the header **Save**. After that, it is locked. |
+| **Placeholder** | Hint text in the empty input. Only some field types have it. |
+
+Some field types add more settings to this tab:
+
+| Field type | Extra settings |
+|---|---|
+| **Text** | The text length: short or long. |
+| **Numbers** | **Type**: **Number** or **Decimal**. |
+| **Date And Time** | **Type**: **Date Picker** or **Date Time Picker**. The display format: DD-MM-YYYY, DD/MM/YYYY, DD/MM/YYYY HH:MM, DD MMM YYYY, or DD MMM YYYY HH:MM. |
+| **Links** | **URL Type**: **Absolute**, **Relative**, or **Both**. After you save the schema, it is locked. |
+| **Media** | **Allow Image**, **Allow Videos**, and **Allow Files**. |
+| **Relation** | **One Reference** or **Many References**, and the content type to link to. |
+| **Component** | **Single Component** or **Repeatable Component**, and the component to use. |
+
+#### Advanced settings
+
+The **Advance Settings** tab holds the optional rules for the field.
+
+| Setting | What it does |
+|---|---|
+| **Default value (optional)** | Fills the field when an editor creates a new entry. Field types that cannot have a default do not show this setting. |
+| **Description** | Help text that editors see as a tooltip. Up to 80 characters. |
+| **Make this field required** | Editors cannot save content while the field is empty. This setting is not available for **Component**, **Dynamic List**, and **Dynamic Zone** fields. |
+| **Limit Char count** | For **Text**. Sets a minimum and a maximum length. |
+| **Limit** | For **Numbers**, **Phone Number**, and **Dynamic Zone**. Sets a minimum and a maximum. Turn the switch on to show the **Min** and **Max** inputs. |
+| **Post Count limit** | For **Dynamic List**. Sets the maximum number of posts to show. |
+| **Only allow past dates** and **Only allow future dates** | For **Date And Time**. You can turn on only one of the two. |
+
+{/* SCREENSHOT: content-type-builder-advance-settings.png | /v2/configurations/content-type-builder/schema/<SCHEMA_ID> → Add New Field > Text > Advance Settings tab | show: Default value (optional), Description, Make this field required, and Limit Char count */}
+
+### Edit, delete, and save fields
+
+- To edit a field, click the pencil button in its row. Some settings lock once the field is saved in the schema: the **Name (Slug)**, the **URL Type** of a **Links** field, and the content type picker of a **Relation** or **Dynamic List** field. You can change every other setting.
+- To delete a field, click the trash button in its row, then click **Delete** in the confirmation dialog.
+- The page keeps your changes until you click **Save** in the header. **Save** stays off until you change something. **Cancel** discards your changes. If you leave the page with unsaved changes, the dashboard warns you.
+- After you save a new or duplicated content type, you return to the **Custom Content Type** tab.
+
+### Arrange the entry form with Configure View
+
+Click **Configure View** to decide how fields appear in the entry editor. This button is off while you have unsaved changes or while the content type has no fields. Save first.
+
+On the **Configure View** page you can:
+
+- Click **Create Section** to add a section, and drag sections to change their order.
+- Drag fields to change their order, and move a field to another section.
+- Choose the field that editors can search entries by. The label is **Select a field to search by in the content table**. You can choose only short text fields.
+
+Click **Save** in the header to keep the layout. When you delete a section, the dashboard asks you to choose another section for its fields.
+
+{/* SCREENSHOT: content-type-builder-configure-view.png | /v2/configurations/content-type-builder/schema/<SCHEMA_ID>/configure → open a content type with fields and click Configure View | show: the Section list, the fields of the active section, Create Section, and the search field selector */}
+
+### Work with system defaults
+
+The **System Defaults** tab lists the seven built-in post types. To open one, click the pencil button in its row. You need permission to edit content types.
+
+- You can add your own fields to a system default type. Add, edit, and delete them as you do for a custom content type.
+- The built-in fields of a system default type do not have active edit and delete buttons.
+- A system default type does not have the pencil button next to its name, so you cannot change its name, slugs, or states.
+- You cannot delete a system default type.
+
+### Delete a content type or a component
+
+Click the trash button in the row, then confirm. You need permission to delete content types.
+
+- A content type that has published posts cannot be deleted. The dashboard shows an error, and the content type stays.
+- Deleting a component cannot be undone.
+
+---
+
 ## Components
 
-### What a Component Is
+### What a component is
 
 A **Component** is a reusable content block with its own structure: a **component schema** defines the fields (text, number, media, relation, or even another component). An instance of a component is a single "block" that fills in those fields.
 
@@ -95,7 +297,7 @@ A **Component** is a reusable content block with its own structure: a **componen
 - **Component schema** – Defines the block's structure: name, slug, and field types (and optional settings such as filter fields). It is not a standalone content type; it is only used inside entities or other components.
 - **Component instance** – One filled-in block: it follows one component schema and holds values for that schema's fields. It can be placed in a **component** field or as one item in a **dynamic zone**.
 
-### How the Component Field Works
+### How the component field works
 
 - In a content-type schema (or in another component schema), you add a field of type **Component**.
 - You choose which **component schemas** are allowed for that field.
@@ -105,7 +307,7 @@ A **Component** is a reusable content block with its own structure: a **componen
 
 So: **Component field = one block type, either once (single) or repeated (multi).**
 
-### Nesting and Limits
+### Nesting and limits
 
 - Components can contain other components (nested blocks).
 - **Maximum nesting depth** is enforced (e.g. up to a few levels) so that structures stay manageable and performant.
@@ -123,7 +325,7 @@ So: **Component field = one block type, either once (single) or repeated (multi)
 
 ## Dynamic Zone
 
-### What a Dynamic Zone Is
+### What a dynamic zone is
 
 A **Dynamic Zone** is an **ordered list of blocks** where **each block can be a different type**. You define which block types (component schemas) are allowed; for each entry, editors choose which blocks to add and in what order.
 
@@ -152,7 +354,7 @@ A **Dynamic Zone** is an **ordered list of blocks** where **each block can be a 
 
 ## Dynamic List
 
-### What a Dynamic List Is
+### What a dynamic list is
 
 A **Dynamic List** field does not store the actual list of items. It stores **configuration**: which content type to list and **how to filter it** (e.g. by category, tag, or other relation). When the entry is delivered via the API, the system uses this configuration to resolve and return the list of matching items.
 
@@ -165,7 +367,7 @@ A **Dynamic List** field does not store the actual list of items. It stores **co
 
 So: **Dynamic List = "list of content of type X filtered by these relation criteria."** Useful for "Related posts", "Products in this collection", etc., without storing the full list of IDs in the entry.
 
-### Configuration and Validation
+### Configuration and validation
 
 - **Content type (model)** is required and must be a custom content type (or post type), not a system taxonomy.
 - **Filters** – When used, you specify which relation(s) to filter by and the selected IDs (or equivalent).
@@ -178,3 +380,167 @@ So: **Dynamic List = "list of content of type X filtered by these relation crite
 - When the article is returned via the API, "Related articles" is resolved to the list of articles in those categories (and can optionally include "related to this post" behaviour depending on product behaviour).
 
 </Expandable>
+
+---
+
+## Work with entries in the dashboard
+
+The sections above describe schemas. This section is for editors who create and publish **entries** of a custom content type in the dashboard.
+
+### Find a content type's entries
+
+You can reach the entries of a custom content type from two places:
+
+- **Content Creation** > **Posts**. Under **Content Type**, each custom content type is listed by name. Click the name to open its entry list. Click the **+** next to the name to create an entry.
+- The **Quick Create** menu in the top header. Under **Content Types**, each custom content type is listed by name. Click a name to create an entry.
+
+You only see the content types that your role can view. The create links show only when your role can edit entries of that type.
+
+### The entry list
+
+The entry list shows the entries of one content type. The header shows the content type name and a create button (**+**). Its tooltip is the content type name followed by **Create**.
+
+{/* SCREENSHOT: custom-entities-entry-list.png | /v2/posts/published/<COLLECTION_SLUG>?page_type=<NAME>&create=<API_SLUG> → open a custom content type from Content Creation > Posts | show: status tabs, the create button, the date range filter, the Preferences control, and the Title, Timeline, and Actions columns */}
+
+**Status tabs.** The list has one tab for each state that the content type allows:
+
+| Tab | What it shows |
+|---|---|
+| **Published** | Entries that are live. This tab is always available. |
+| **Draft** | Entries that are not published. |
+| **Scheduled** | Entries with a set publish date and time. |
+| **Pending Approval** | Entries that a member sent for approval. |
+
+An admin turns the **Draft**, **Scheduled**, and **Pending Approval** states on or off in the content type settings, under **Manage States**. If a state is off, its tab and its actions do not show.
+
+**Columns.** The list uses columns from the schema:
+
+- The first column is usually the schema's entry title field (for example **Title**). This is the case when the entry title is a schema field that your role can read.
+- Other columns come from schema fields with simple values, for example text, numbers, dates, booleans, and relations. Rich text, long text, media, URL, JSON, embed, component, dynamic zone, and dynamic list fields do not show as columns.
+- If your role cannot read a field, its column does not show.
+- **Created At**, **Updated At**, and **Updated By** come after the schema columns.
+- The **Published** tab also has a **Timeline** column.
+- **Actions** is the last column.
+
+The list shows the first five schema columns by default. To show, hide, or reorder columns, click the gear icon (**Preferences**). The **Customise Table columns** drawer opens. Make your changes, then click **Apply**. The dashboard keeps this setting in your browser.
+
+**Filters.** Use the date range filter to narrow the list. On the **Published** tab, it filters by publish date. On the other tabs, it filters by creation date. If the schema has filter fields, you can also filter by them.
+
+**Row actions.** The actions in a row depend on the tab and on your permissions:
+
+| Action | Where | What it does |
+|---|---|---|
+| Edit (pencil icon) | All tabs | Opens the entry in the editor. |
+| **Preview** (eye icon) | All tabs | Opens the entry on your website in a new tab. |
+| **Copy url to clipboard** | **Published** | Copies the entry's live URL. |
+| **Publish** | **Pending Approval** | Publishes the entry. |
+| Date picker | **Scheduled** | Changes the scheduled date and time. |
+| Discard (trash icon) | **Draft**, **Scheduled**, **Pending Approval** | On **Draft**, removes the draft. On **Scheduled** and **Pending Approval**, moves the entry back to **Draft**. |
+| **Edit Permalink** | **Published**, more-actions menu | Changes the entry's URL. |
+| **Duplicate Page** | **Published**, more-actions menu | Opens a new entry with a copy of this entry's content. |
+| **Unpublish** | **Published**, more-actions menu | Moves the entry back to **Draft**. It clears the live URL and the publish date, and removes the entry from Featured. You can publish the entry again. |
+| **Delete** | **Published**, more-actions menu | Deletes the entry permanently. |
+
+<Warning>
+**Delete** cannot be undone. The dashboard asks you to confirm before it continues.
+</Warning>
+
+### Create an entry
+
+<Steps>
+  <Step title="Open the editor">
+    Click the create button (**+**) in the entry list header. You can also click the content type name in the **Quick Create** menu.
+  </Step>
+  <Step title="Enter the slug">
+    Enter a value in **Name in English ( Slug )**. This field is required. The slug is a unique identifier for the entry, and the website uses it to make the entry's URL.
+  </Step>
+  <Step title="Fill in the fields">
+    Complete the fields from the schema. Fields that the schema marks as required must have a value before you can publish.
+  </Step>
+  <Step title="Publish the entry">
+    Click **Publish**, or use one of the other publish actions. See [Publish, schedule, or send for approval](#publish-schedule-or-send-for-approval).
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: custom-entities-entry-editor.png | /v2/posts/entity/<COLLECTION_SLUG>/<API_SLUG>/create → click the create button (+) in the entry list header | show: the Name in English ( Slug ) field, some schema fields, the Information panel, and the Preview and Publish buttons */}
+
+When the content type allows the **Draft** state, the editor saves your changes automatically after you enter a slug. While it saves, the header shows **Saving...**. If the content type does not allow drafts, the entry is saved only when you publish it.
+
+### The entry editor
+
+The editor has two parts:
+
+- **The main area.** It shows **Name in English ( Slug )** at the top, then the schema's fields in their groups. After the first publish, the slug field is locked and the entry's live URL shows below it, with a copy button.
+- **The side panel.** It shows the panels in the table below.
+
+| Panel | When it shows |
+|---|---|
+| Content rules | When **Content Rules** is on in the content type settings. |
+| Workflow | When the content type uses a [Content Workflow](/dxp/documentation/content-workflows/overview). |
+| **Access Controls**, **Date Override**, **SEO Properties**, **Code Ingestion** | Each panel shows when the content type settings turn on that option. For example, **SEO Properties** shows when **Enable SEO Properties** is on. |
+| **Information** | Shows when the entry was created and last updated, and who updated it. It does not show when **Content Rules** is on and the content type has rules. |
+
+Only one member can edit an entry at a time. If another member has the entry open, you see a dialog. Click **Take Over** to continue to edit, or click **Cancel** to go back.
+
+### Publish, schedule, or send for approval
+
+The editor header has a primary button and a more-actions menu (three dots). The actions you see depend on the states that the content type allows and on your permissions.
+
+{/* SCREENSHOT: custom-entities-publish-menu.png | /v2/posts/entity/<COLLECTION_SLUG>/<API_SLUG>/<ID> → open a draft entry, click the three-dot menu next to Publish | show: Preview and Publish buttons and the menu with Send For Approval and Schedule */}
+
+| Action | Where | What it does | Needs |
+|---|---|---|---|
+| **Publish** | Primary button | Publishes the entry and opens the **Published** tab. | Publish permission. |
+| **Schedule** | More-actions menu | Opens a date and time picker. Pick a date (today or later) and a time, then click **Set**. The primary button changes to **Scheduled Publish**. Click it to schedule the entry. Click **Clear** in the picker to remove the date. | The **Scheduled** state, and publish permission. |
+| **Send For Approval** | Header button if you cannot publish. More-actions menu if you can. | Moves the entry to **Pending Approval**. A member with publish permission can then publish it from the **Pending Approval** tab. | The **Pending Approval** state, and edit permission. Not available when the content type uses a workflow. |
+| **Preview** | Header button | Opens the entry on your website in a new tab. It shows after you enter a slug. | Read or edit permission. |
+
+```mermaid
+flowchart LR
+    D[Draft] -->|Publish| P[Published]
+    D -->|Schedule, then Scheduled Publish| S[Scheduled]
+    D -->|Send For Approval| A[Pending Approval]
+    A -->|Publish from the Pending Approval tab| P
+    S -->|At the scheduled time| P
+```
+
+The publish actions stay disabled until the entry has a slug and all required fields are valid. Hover over a disabled button to see the reason.
+
+If the content type uses [content rules](/dxp/documentation/concepts-features/content-scoring), a rule that blocks publishing also disables the primary publish button (**Publish**, **Scheduled Publish**, or **Update**), **Schedule**, and **Re-Publish**. Fix the content that breaks the rule to turn them on again.
+
+The slug must be unique among the published entries of the same content type. If another published entry already uses the slug, the publish fails.
+
+### Edit a published entry
+
+When you edit a published entry, your changes are saved as **Unpublished Changes**. The header and the entry list show this label. The live entry does not change until you publish the changes.
+
+For a published entry, the editor header and menu change:
+
+- When the content type allows the **Scheduled** state, **Update** replaces **Publish**. It publishes your changes but does not move the entry to the latest section. When the **Scheduled** state is off, the **Publish** button stays and publishes the entry again.
+- **Re-Publish** (more-actions menu) publishes your changes and updates the publish date. The entry moves back to the top.
+- **Version History** (more-actions menu) shows earlier versions of the entry.
+
+### Entries and Content Workflows
+
+If a [Content Workflow](/dxp/documentation/content-workflows/overview) is assigned to the content type:
+
+- The editor shows the workflow panel. Use it to move the entry between stages. See [Review and move content](/dxp/documentation/content-workflows/review-and-move-content).
+- **Publish** and **Schedule** stay disabled until the entry reaches a publish-ready stage.
+- **Send For Approval** does not show, and the entry list does not show the **Pending Approval** tab. The workflow replaces the approval step.
+
+<Warning>
+Clear the **Pending Approval** tab before you assign a workflow to the content type. See [Lifecycle and edge cases](/dxp/documentation/content-workflows/review-and-move-content#lifecycle-and-edge-cases).
+</Warning>
+
+### Permissions
+
+Roles get access to each custom content type separately. Set this access in [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies).
+
+| Permission on the content type | What the member can do |
+|---|---|
+| Read | See the content type in **Posts** and open its entry list. |
+| Write | Create and edit entries, send entries for approval, edit permalinks, and duplicate entries. |
+| Publish | Publish, schedule, update, re-publish, and unpublish entries. Publish entries from the **Pending Approval** tab. See version history. |
+| Delete | Discard drafts, move **Scheduled** and **Pending Approval** entries back to **Draft** with the trash action, and delete published entries. |
+
+Field-level read access also controls which columns show in the entry list.

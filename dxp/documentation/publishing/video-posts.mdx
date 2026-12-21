@@ -1,0 +1,119 @@
+---
+title: "Video posts"
+description: "Create a post that is built around a featured video, with a thumbnail and a caption, and publish it to your site."
+---
+
+A **video post** is a post type that shows a featured video at the top of the page. Use it when the video is the main content and the text supports it. You add the video from a URL or from your Media Library. You can also set a thumbnail and a caption.
+
+The video editor uses the same layout as the article editor. The header, the other fields, the right column panels, autosave, and the publish buttons work the same way. This page explains the parts that are specific to video posts.
+
+## Before you begin
+
+- You must have write permission for video posts. If you do not have it, the dashboard shows an access error when you open the editor.
+
+## How a video post is made
+
+```mermaid
+flowchart LR
+    A["Quick Create > Video"] --> B["Add the featured video"]
+    B --> C["Check the thumbnail"]
+    C --> D["Add a caption (optional)"]
+    D --> E["Fill the other fields"]
+    E --> F["Preview"]
+    F --> G["Publish"]
+```
+
+## Video fields
+
+These fields are in the main column of the video editor, in addition to the fields that an article has. A video post has no **Banner Description** field. The caption of the featured video replaces it.
+
+| Field | Required | What it does |
+|---|---|---|
+| **Featured Video** | Marked required | The main video of the post. Your site shows it at the top of the post page, in place of a featured image. The dashboard marks this field as required, but it does not stop you from publishing without it. Add a video before you publish. |
+| **Custom Thumbnail** | No | The image that your site shows for the video across the website. If you leave it empty, the dashboard tries to use the thumbnail of the video. |
+| Caption | No | The caption of the featured video. Type it in the box below the video. The box shows **Type caption for featured video (Optional)** when it is empty. Your site shows the caption below the video. |
+
+{/* SCREENSHOT: video-posts-editor.png | /v2/posts/video/create → Quick Create (+) > Video, then add a YouTube URL as the featured video | show: Custom Thumbnail, Featured Video with the embedded player, and the caption box below it */}
+
+## Create a video post
+
+<Steps>
+  <Step title="Open the video editor">
+    Click the **Quick Create** (+) icon in the top header. Then, under **Content Types**, click **Video**.
+  </Step>
+  <Step title="Add the featured video">
+    Click **Add Featured Video**. The **Embed Media** dialog opens. Add the video from a URL or from the Media Library. See [Add the featured video](#add-the-featured-video).
+  </Step>
+  <Step title="Check the thumbnail">
+    Look at **Custom Thumbnail**. If the dashboard got the thumbnail of the video, it shows there. To use a different image, select it in **Custom Thumbnail**.
+  </Step>
+  <Step title="Add a caption">
+    Type a caption in the box below the video. This step is optional.
+  </Step>
+  <Step title="Fill the other fields">
+    Fill the other fields of the post, for example the title and the category. **Publish** stays disabled until the title, the permalink, the primary category, the credits, and any fields that your content type makes required have a value. The dashboard does not check **Featured Video**, so make sure that you added the video.
+  </Step>
+  <Step title="Preview and publish">
+    Click **Preview** to see the post on your site in a new tab. **Preview** is available after the editor saves the post for the first time. Then click **Publish**.
+  </Step>
+</Steps>
+
+## Add the featured video
+
+The **Embed Media** dialog gives you two ways to add the video.
+
+| Option | How to use it |
+|---|---|
+| **Media URL** | Paste the link to the video, for example a YouTube link, and click **Submit**. The dashboard gets the embed player for that link. The link must be a full URL. |
+| **Upload from Media Library** | Click it, select a video in the Media Library, and click **Insert Video**. This option shows only if your workspace allows video in the Media Library. |
+
+If the dashboard cannot get an embed player for the URL, it shows an error message. The video is not added. Check the URL, or use a different video service.
+
+{/* SCREENSHOT: video-posts-embed-media-dialog.png | /v2/posts/video/create → click Add Featured Video | show: Embed Media dialog with the Media URL field, Upload from Media Library, Cancel, and Submit */}
+
+### Thumbnail from the video
+
+When you add a video from a URL and **Custom Thumbnail** is empty, the dashboard gets the thumbnail of the video. It saves the thumbnail in your Media Library and puts it in **Custom Thumbnail**. While this happens, the dashboard shows **Fetching thumbnail from Embed**.
+
+- If it gets the thumbnail, the dashboard shows **Thumbnail fetched successfully**.
+- If it cannot get the thumbnail, the dashboard shows **Thumbnail could not be fetched. You can still add it manually.** Select an image in **Custom Thumbnail**.
+
+If **Custom Thumbnail** already has an image, the dashboard keeps it.
+
+When you add a video from the Media Library, the dashboard does not get a thumbnail from the video. Select an image in **Custom Thumbnail**.
+
+## Change or remove the featured video
+
+<Steps>
+  <Step title="Open the video menu">
+    Click the three dots in the corner of the featured video.
+  </Step>
+  <Step title="Select an action">
+    Click **Edit** to open the **Embed Media** dialog again and add a different video. Click **Delete** to remove the video.
+  </Step>
+</Steps>
+
+When you remove the video, **Custom Thumbnail** does not change. Remove or replace the thumbnail yourself if it does not match the new video.
+
+## Video structured data
+
+When Publive DXP renders your website, a published video post gets `VideoObject` structured data. Search engines use this data to understand the video. The post also keeps its article structured data.
+
+The `VideoObject` data is added when the featured video is a YouTube video. It uses these values:
+
+| Value | Where it comes from |
+|---|---|
+| Name | The post title. |
+| Description | The summary of the post. If the summary is empty, the meta description. If both are empty, the post title. |
+| Thumbnail | The image in **Custom Thumbnail**. |
+| Upload date | The date when you first published the post. If you published the post again after that, the data also has the date of the last publish. |
+| Embed URL | The YouTube embed link of the video. |
+| Duration | Added only when the duration of the video is available. YouTube embeds do not supply the duration. |
+
+If you build your own frontend with the Content Delivery API, your frontend makes its own structured data.
+
+## Related
+
+- [Media Library](/dxp/documentation/concepts-features/media-library)
+- [Content Scoring](/dxp/documentation/concepts-features/content-scoring)
+- [Content Workflows](/dxp/documentation/content-workflows/overview)
