@@ -483,7 +483,9 @@
               },
               {
                 "group": "AXP ClaimGraph",
-                "pages": []
+                "pages": [
+                  "axp/claimgraph/overview"
+                ]
               },
               {
                 "group": "Integrations",
