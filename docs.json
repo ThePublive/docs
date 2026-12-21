@@ -485,7 +485,9 @@
                 "group": "AXP ClaimGraph",
                 "pages": [
                   "axp/claimgraph/overview",
-                  "axp/claimgraph/sources"
+                  "axp/claimgraph/sources",
+                  "axp/claimgraph/claims",
+                  "axp/claimgraph/knowledge"
                 ]
               },
               {
