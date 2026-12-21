@@ -482,6 +482,10 @@
                 ]
               },
               {
+                "group": "AXP ClaimGraph",
+                "pages": []
+              },
+              {
                 "group": "Integrations",
                 "pages": [
                   "axp/integrations/mcp"
