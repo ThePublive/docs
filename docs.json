@@ -487,7 +487,8 @@
                   "axp/claimgraph/overview",
                   "axp/claimgraph/sources",
                   "axp/claimgraph/claims",
-                  "axp/claimgraph/knowledge"
+                  "axp/claimgraph/knowledge",
+                  "axp/claimgraph/contradictory-content-agent"
                 ]
               },
               {

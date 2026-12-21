@@ -1,0 +1,119 @@
+---
+title: "Contradictory Content Agent"
+description: "Find the places where your pages and AI answers say something different from ClaimGraph, then fix them or dismiss them."
+keywords: ["Agents Hub", "Contradictory Content Agent", "contradictions", "ClaimGraph"]
+---
+
+import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
+
+The **Contradictory Content Agent** compares your content with your claims in [ClaimGraph](/axp/claimgraph/overview). It finds the places where a page or an AI answer gives a different value for the same claim. For example, ClaimGraph says that an annual fee is ₹199 + GST, and a page says that the card is lifetime-free.
+
+The agent is in **Agents Hub**, in the **Brand Truth** group of the sidebar.
+
+## Availability
+
+<CustomEnterprise />
+
+## Agents Hub
+
+**Agents Hub** shows one card for each agent. The card of the Contradictory Content Agent shows:
+
+- The number of **Open** contradictions
+- The number of **High priority** contradictions
+- The date and time of the last run
+- **Run now**, to run the agent at once
+- **Open**, to see all the contradictions
+
+{/* SCREENSHOT: axp-agents-hub.png | Brand Truth > Agents Hub | show: the Contradictory Content Agent card with Open and High priority counts, Last run, Run now, and Open */}
+
+While the agent runs, the page shows **Running now** in place of **Run now**.
+
+## Contradictions page
+
+The page has three tabs:
+
+| Tab | What it holds |
+|---|---|
+| **Open** | Contradictions that nobody fixed or dismissed |
+| **Fixed** | Contradictions that a member marked as fixed, or that a run no longer found |
+| **Dismissed** | Contradictions that a member dismissed, and differences that the agent filtered out automatically |
+
+The cards at the top show these numbers:
+
+- **Open**: contradictions that wait for a fix
+- **High priority**: open contradictions on the pages that AI agents read most
+- **Fixed**: contradictions fixed in the last 30 days
+
+{/* SCREENSHOT: axp-contradictions-open.png | Brand Truth > Agents Hub → Contradictory Content Agent → Open tab | show: the three cards and the Contradictions table with ClaimGraph says, Source says, and Priority */}
+
+The **Contradictions** table has these columns:
+
+| Column | What it shows |
+|---|---|
+| **Claim ID** | The ID of the claim in ClaimGraph |
+| **Claim context** | The entity and the attribute of the claim |
+| **ClaimGraph says** | The value in ClaimGraph, with the status of the claim: **Verified** or **Unverified** |
+| **Source says** | The different value, with the tier of the source |
+| **Priority** | **High**, **Medium**, **Low**, or **Not ranked** |
+
+Use **Search**, **Filter entities**, **Filter attributes**, **Filter sources**, and **Filter priority** to find contradictions.
+
+### Priority
+
+The priority shows how much the contradiction matters now. The agent sets it from how often AI agents read the page. A contradiction on a page that AI agents read often gets a higher priority. **Not ranked** means that AXP does not have enough AI agent traffic data for the page.
+
+## Check a contradiction
+
+Click the arrow at the start of a row to expand the contradiction. The expanded row shows:
+
+- **ClaimGraph says**: the value in ClaimGraph, its main source, and a link to the claim in ClaimGraph
+- **This source says**: the different value, the tier and URL of the source, and the exact quote
+- **Why this is a contradiction**: a short explanation
+- The priority, with the number of times AI agents read the page in the last 90 days
+
+When the conflicting value comes from an AI answer, the card shows the AI platform and the prompt in place of a URL.
+
+{/* SCREENSHOT: axp-contradiction-expanded.png | Brand Truth > Agents Hub → Contradictory Content Agent → Open tab → expand a row | show: the ClaimGraph says and This source says cards, Why this is a contradiction, the priority line, and the Mark as fixed, Dismiss, and Open page buttons */}
+
+<Warning>
+If the claim in ClaimGraph is **Unverified**, the value in ClaimGraph can be the wrong one. Check the claim in ClaimGraph first. Then fix the page.
+</Warning>
+
+## Fix a contradiction
+
+1. Expand the contradiction.
+2. Click **Open page** to open the source. For an AI answer, click **View prompt**.
+3. Update the content on the page.
+4. Click **Mark as fixed**.
+
+The contradiction moves to the **Fixed** tab. A message with **Undo** shows for a few seconds. On the next run, the agent checks the page again. If the contradiction is still there, it returns to **Open**.
+
+When a run no longer finds a contradiction on the page, the agent moves it to **Fixed** automatically.
+
+## Dismiss a contradiction
+
+Dismiss a contradiction when you want the difference, for example on an offer page with a special rate.
+
+1. Expand the contradiction.
+2. Click **Dismiss**. The **Dismiss contradiction** dialog opens.
+3. Select a reason: **Not a real contradiction**, **Same thing, said differently**, or **Not worth fixing**.
+4. Optional: add a note.
+5. Click **Dismiss**.
+
+The contradiction moves to the **Dismissed** tab.
+
+## Fixed and Dismissed tabs
+
+Each row on the **Fixed** and **Dismissed** tabs shows how it got there:
+
+- A member marked it as fixed or dismissed it. The row shows who and when.
+- The agent moved it to **Fixed** automatically, because a run no longer found it on the page.
+- The agent filtered it out automatically, because both values are the same thing, written in different ways. For example, "₹10 lakh" and "₹1,000,000".
+
+To bring a contradiction back, expand it and click **Move back to Open**.
+
+## Related
+
+- [AXP ClaimGraph](/axp/claimgraph/overview)
+- [Claims](/axp/claimgraph/claims)
+- [Agent Analytics](/axp/axp-edge/agent-analytics)
