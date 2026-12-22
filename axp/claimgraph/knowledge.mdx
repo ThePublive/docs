@@ -1,0 +1,54 @@
+---
+title: "ClaimGraph knowledge"
+sidebarTitle: "Knowledge"
+description: "See the entities, attributes, and claims that ClaimGraph extracted as a graph, and read the knowledge bundle that agents use."
+keywords: ["ClaimGraph", "knowledge", "OKF bundle", "graph", "entities"]
+---
+
+import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
+
+The **Knowledge** tab of **ClaimGraph** shows the knowledge that ClaimGraph extracted from your [sources](/axp/claimgraph/sources). It has two parts: the **OKF bundle visualizer** and the **OKF bundle**.
+
+To open it, go to **Brand Truth** > **ClaimGraph** > **Knowledge**.
+
+## Availability
+
+<CustomEnterprise />
+
+## OKF bundle visualizer
+
+The visualizer shows your knowledge as a graph. Each node is an entity, an attribute, a claim, or a source. Lines connect related nodes.
+
+{/* SCREENSHOT: axp-claimgraph-visualizer.png | Brand Truth > ClaimGraph → Knowledge tab | show: the graph, the View specific entity menu, the Show contested only, Show unverified only, and Show sources buttons, and the Selected and Legend panel */}
+
+| Control | What it does |
+|---|---|
+| **View specific entity** | Shows only one entity and the nodes connected to it |
+| **Show contested only** | Shows only the claims whose sources disagree |
+| **Show unverified only** | Shows only the claims that nobody verified yet |
+| **Show sources** | Shows the source nodes |
+
+Click a node to see its details in the **Selected** panel. The **Graph** panel shows the number of entities, attributes, and claims. Rejected claims are not in the graph.
+
+To download the graph, click the download icon.
+
+## OKF bundle
+
+The OKF bundle is the set of files that holds your knowledge. AXP agents read your claims from this bundle. The visualizer also uses it.
+
+The bundle has these files:
+
+| File | Content |
+|---|---|
+| `index.md` | A summary of the bundle: the brand, the domain, and the number of entities and claims, with a list of the entities |
+| `attributes.md` | The attributes that ClaimGraph found |
+| `entities/<ENTITY>.md` | One file for each entity, with its claims |
+
+Click a file to see a preview. To copy the content of a file, click the copy icon. To download the full bundle, click the download icon.
+
+The bundle includes every claim that is not rejected. The bundle marks each verified claim as verified. For more about statuses, refer to [Claim statuses](/axp/claimgraph/claims#claim-statuses).
+
+## Related
+
+- [AXP ClaimGraph](/axp/claimgraph/overview)
+- [Claims](/axp/claimgraph/claims)

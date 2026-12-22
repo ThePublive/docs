@@ -482,6 +482,16 @@
                 ]
               },
               {
+                "group": "AXP ClaimGraph",
+                "pages": [
+                  "axp/claimgraph/overview",
+                  "axp/claimgraph/sources",
+                  "axp/claimgraph/claims",
+                  "axp/claimgraph/knowledge",
+                  "axp/claimgraph/contradictory-content-agent"
+                ]
+              },
+              {
                 "group": "Integrations",
                 "pages": [
                   "axp/integrations/mcp"

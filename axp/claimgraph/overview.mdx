@@ -1,0 +1,62 @@
+---
+title: "AXP ClaimGraph"
+sidebarTitle: "Overview"
+description: "Collect the claims that your brand makes in one place, verify them, and give AI agents a correct record."
+keywords: ["ClaimGraph", "claims", "brand claims", "verification", "sources"]
+---
+
+import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
+
+**AXP ClaimGraph** collects the claims that your brand makes, for example an interest rate, a fee, a limit, or an offer. It reads the pages and documents that you add as sources. Then it puts every claim in one list. Your team checks each claim and marks it as verified or rejected.
+
+AXP ClaimGraph is one of the four products of [Publive AXP](/axp/overview). In the AXP dashboard, its pages are in the **Brand Truth** group of the sidebar: **ClaimGraph** and **Agents Hub**.
+
+## Availability
+
+<CustomEnterprise />
+
+## How ClaimGraph works
+
+AI reads your sources and extracts the claims. AI can make mistakes. For example, it can read a value without its context, or read a table row as a claim. For this reason, ClaimGraph shows every new claim as **Unverified** until a member of your team checks it.
+
+```mermaid
+flowchart LR
+  A[You add sources] --> B[AI reads each source]
+  B --> C[AI extracts claims]
+  C --> D[Your team verifies or rejects each claim]
+  D --> E[Agents use all claims that are not rejected]
+```
+
+| Concept | What it is |
+|---|---|
+| **Source** | A page URL or a document that ClaimGraph reads. Each source has a tier: **Owned**, **Earned**, or **Third party**. |
+| **Claim** | One fact about your brand, for example the interest rate of a car loan. Each claim has a context (entity and attribute), a value, and one or more sources that state it. |
+| **Main source** | The source that gives the claim its value. When several sources state the same claim, ClaimGraph selects one. It gives priority to **Owned** sources. |
+| **Status** | **Unverified**, **Verified**, or **Rejected**. Only a member changes the status, except when a re-read changes the claim. Refer to [Claim statuses](/axp/claimgraph/claims#claim-statuses). |
+
+## ClaimGraph tabs
+
+The **ClaimGraph** page has three tabs:
+
+| Tab | What you do there |
+|---|---|
+| [**Sources**](/axp/claimgraph/sources) | Add the pages and documents that ClaimGraph reads, and see the read status of each one. |
+| [**Knowledge**](/axp/claimgraph/knowledge) | See the entities, attributes, and claims as a graph, and see the knowledge bundle that agents read. |
+| [**Claims**](/axp/claimgraph/claims) | Check each claim and its sources. Verify or reject the claim. |
+
+{/* SCREENSHOT: axp-claimgraph-claims.png | Brand Truth > ClaimGraph → Claims tab | show: the AI banner, the four cards (Claims, Verified, Unverified, Rejected), and the Brand claims table with the Claim status column */}
+
+## How agents use claims
+
+The [Contradictory Content Agent](/axp/claimgraph/contradictory-content-agent) and other AXP agents read your claims from the knowledge bundle. They use every claim that is not rejected. The bundle marks each verified claim as verified.
+
+<Tip>
+Start with the claims that matter most to your business, for example rates, fees, and limits. Filter the **Claims** tab by entity or attribute to find them.
+</Tip>
+
+## Related
+
+- [Sources](/axp/claimgraph/sources)
+- [Claims](/axp/claimgraph/claims)
+- [Knowledge](/axp/claimgraph/knowledge)
+- [Contradictory Content Agent](/axp/claimgraph/contradictory-content-agent)

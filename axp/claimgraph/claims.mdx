@@ -1,0 +1,164 @@
+---
+title: "ClaimGraph claims"
+sidebarTitle: "Claims"
+description: "Check the claims that ClaimGraph extracted from your sources, verify the correct ones, reject the wrong ones, and see the history of each claim."
+keywords: ["ClaimGraph", "claims", "verify", "reject", "main source", "claim status"]
+---
+
+import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
+
+The **Claims** tab of **ClaimGraph** lists every claim that ClaimGraph extracted from your [sources](/axp/claimgraph/sources). AI extracts the claims, so each new claim is **Unverified**. Your team checks each claim, then verifies it or rejects it.
+
+To open it, go to **Brand Truth** > **ClaimGraph** > **Claims**.
+
+## Availability
+
+<CustomEnterprise />
+
+## Claim statuses
+
+Each claim has one status.
+
+| Status | Meaning | Used by agents |
+|---|---|---|
+| **Unverified** | AI extracted the claim, and nobody checked it. Every new claim starts here. A claim also returns here when a re-read changes it. | Yes |
+| **Verified** | A member verified that the claim is correct. | Yes, marked as verified |
+| **Rejected** | A member ruled out the claim, with a reason. Rejected claims are hidden from the table by default. | No |
+
+```mermaid
+flowchart LR
+  U[Unverified] -- Verify --> V[Verified]
+  U -- Reject --> R[Rejected]
+  V -- Mark as unverified --> U
+  R -- Mark as unverified --> U
+```
+
+Only a member changes the status of a claim. The one exception is a [re-read](#re-reads) that changes the claim.
+
+## Claims page
+
+{/* SCREENSHOT: axp-claimgraph-claims-table.png | Brand Truth > ClaimGraph → Claims tab | show: the four cards, the filters, and the Brand claims table with Claim ID, Claim context, Claim value, Claim sources, and Claim status */}
+
+The cards at the top count your claims:
+
+| Card | What it counts |
+|---|---|
+| **Claims** | All claims that ClaimGraph extracted, in all statuses |
+| **Verified** | Claims that a member verified |
+| **Unverified** | Claims that nobody checked yet, or that changed on a re-read |
+| **Rejected** | Claims that a member ruled out |
+
+The **Brand claims** table has these columns:
+
+| Column | What it shows |
+|---|---|
+| **Claim ID** | A permanent ID for the claim, for example `CLM-3`. It does not change when ClaimGraph reads the source again. |
+| **Claim context** | The entity and the attribute of the claim, for example **Car Loan** > **Car Loan Interest Rate**. Context tags from the source show below, for example `tenure: 18 months`. |
+| **Claim value** | The value from the [main source](#main-source) |
+| **Claim sources** | The number of sources that state the claim |
+| **Claim status** | **Unverified**, **Verified**, or **Rejected** |
+
+Use **Search**, **Filter entities**, **Filter attributes**, **Filter sources**, and **Filter status** to find claims.
+
+## Check a claim
+
+Click the arrow at the start of a row to expand the claim. The expanded row shows:
+
+- The status of the claim, with who changed it and when.
+- The actions: **History**, and **Verify**, **Reject**, or **Mark as unverified**.
+- Each source that states the claim, with its value, tier, URL, and the exact quote from the source.
+
+Click a URL to open the source page. Compare the quote with the claim context and the value.
+
+{/* SCREENSHOT: axp-claimgraph-claim-expanded.png | Brand Truth > ClaimGraph → Claims tab → expand an Unverified claim | show: the Unverified status line, the History, Reject, and Verify buttons, and three source rows with the Main source badge and a Different value badge */}
+
+## Verify a claim
+
+Verify a claim only when all of it is correct: the entity, the attribute, the value, and the context tags. If one part is wrong, [reject the claim](#reject-a-claim).
+
+1. Expand the claim.
+2. Click **Verify**.
+
+The status changes to **Verified** at once. A message with **Undo** shows for a few seconds. If you filter the table by **Unverified**, the verified row stays in place until you change the filter or reload the page.
+
+<Note>
+You cannot verify a claim when its sources disagree and the claim has no main source. First [select the main source](#main-source). Then verify the claim.
+</Note>
+
+## Reject a claim
+
+1. Expand the claim.
+2. Click **Reject**. The **Reject claim** dialog opens.
+3. Select a reason. The reasons are in two groups:
+   - A problem in how ClaimGraph read the source: **Not a real claim**, **Missing context**, **Misread value**, or **Duplicate**. Publive uses these reasons to improve the extraction.
+   - A problem on the page itself: the information on the page is wrong or out of date. Your team updates the page.
+4. Optional: add a note.
+5. Click **Reject claim**.
+
+The claim leaves the table, and agents stop using it. To see rejected claims, click the **Rejected** card or filter by status.
+
+<Tip>
+When you reject a claim because the page is wrong, update the page. Then [re-read the source](/axp/claimgraph/sources#source-actions). The claim returns as **Unverified** with the new value, and you can verify it.
+</Tip>
+
+## Change a decision
+
+To change a verified or rejected claim, click **Mark as unverified**. The claim returns to **Unverified**. Then you can verify or reject it again.
+
+A message with **Undo** shows for a few seconds. The earlier decision stays in the [history](#claim-history) of the claim.
+
+## Main source
+
+When several sources state the same claim, ClaimGraph selects one of them as the **Main source**. The claim value comes from the main source. ClaimGraph gives priority to **Owned** sources. A source with a value that is not the same as the main source shows **Different value**.
+
+To select another main source:
+
+1. Expand the claim.
+2. Select the option next to the source, **Use as main source**.
+
+You can change the main source only when the claim is **Unverified**. For a verified or rejected claim, click **Mark as unverified** first.
+
+### Sources disagree
+
+Sometimes ClaimGraph cannot select a main source, because the sources disagree. The **Claim value** column then shows **—** with **Sources disagree**. Select a main source, then verify the claim. If no source is correct, reject the claim.
+
+When a new source states a different value for a verified claim, the claim stays **Verified**. The new source shows **Different value**. The [Contradictory Content Agent](/axp/claimgraph/contradictory-content-agent) reports the conflict.
+
+## Bulk actions
+
+Select the checkboxes of several rows. A bar shows above the table with **Verify**, **Reject**, and **Mark as unverified**.
+
+- **Verify** asks you to confirm. The dialog lists the claims that change and the claims that it skips, for example claims that are already verified or claims whose sources disagree.
+- **Reject** opens the **Reject claim** dialog. The reason and the note apply to all selected claims.
+- **Mark as unverified** asks you to confirm, and lists the claims that change.
+
+The history of each claim records a bulk action as a bulk action. The checkbox in the table header selects the claims on the current page only.
+
+## Claim history
+
+Expand a claim and click **History**. A panel opens with every event for the claim, newest first. You cannot edit or delete the events. The history shows:
+
+- When ClaimGraph extracted the claim, and from which sources
+- Who verified, rejected, or marked the claim as unverified, and when, with the reason for a rejection
+- Changes to the main source
+- Changes from re-reads, with the old value and the new value
+
+## Re-reads
+
+When ClaimGraph reads a source again, the claims from that source can change.
+
+| What happens on the re-read | Result |
+|---|---|
+| The value or the context tags of the claim change on the main source | The claim becomes **Unverified**, with the new value. This applies to verified and rejected claims too. |
+| The main source no longer states the claim, and another source does | ClaimGraph selects a new main source. The claim becomes **Unverified**. |
+| No source states the claim now | The claim becomes **Unverified**, with no sources. You cannot verify it. Reject it if the claim is no longer true. |
+| Only the wording of the quote changes, and the value stays the same | The status does not change. |
+| The re-read fails | Nothing changes. |
+
+The history of the claim records each change. To find claims that changed, filter by **Unverified**.
+
+## Related
+
+- [AXP ClaimGraph](/axp/claimgraph/overview)
+- [Sources](/axp/claimgraph/sources)
+- [Contradictory Content Agent](/axp/claimgraph/contradictory-content-agent)
