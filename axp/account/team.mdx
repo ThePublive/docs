@@ -1,0 +1,125 @@
+---
+title: "Team"
+description: "See the members of your AXP workspace, add and edit members, enforce MFA, and remove members."
+---
+
+**Team** shows the members of your workspace in Publive AXP. On this page, you add a member, change the details or the role of a member, and remove a member.
+
+## Before you begin
+
+- Your role must have the member permissions. Without them, **Team** is not in the AXP sidebar.
+- You set the permissions of each role in DXP, under **Team** → **Roles and Permission**. Refer to [Roles and permissions](/axp/account/roles-and-permissions).
+
+<Tip>
+  Some teams have members who manage access and do nothing else. For these members, create a role that has only the member permissions. With this role, the AXP sidebar shows only **Home** and **Team**.
+</Tip>
+
+## Open the Team page
+
+In the AXP sidebar, under **Configurations**, click **Team**. The list shows the same members as the **Team** page in DXP.
+
+<Frame>
+  <img
+    src="/images/axp/axp-team-page.png"
+    alt="Team page with the Add team member button, the Enforce MFA banner, the member count, the Search box, Filter by role, a download icon, and a member table with Name, Email, Role, MFA Status, Updated at, and Actions columns"
+    style={{ borderRadius: '0.5rem' }}
+  />
+</Frame>
+
+## The member list
+
+The page header shows the number of members, for example **145 Team Members**. The table shows 10 members on each page. The table has these columns:
+
+| Column | What it shows |
+|---|---|
+| **Name** | The name of the member. **Invite In Progress** shows below the name when the member has not signed in yet. |
+| **Email** | The email address of the member. |
+| **Role** | The role of the member. |
+| **MFA Status** | **Enabled** or **Disabled**. |
+| **Updated at** | The date and time of the last change to the member. |
+| **Actions** | The edit icon and the delete icon. |
+
+### Search, filter, and download
+
+- To find a member, type a name or an email address in **Search**.
+- To show only the members that have a role, select the role in **Filter by role**.
+- To download the member list, click the download icon next to **Filter by role**.
+
+### Enforce MFA
+
+The banner above the list lets you turn on MFA for all members. Click **Enforce MFA**. Each member must set up MFA at their next sign-in. To undo this, turn off MFA for each member one at a time. Refer to [Multi-Factor Authentication (MFA)](/axp/account/mfa).
+
+## Add a member
+
+<Steps>
+  <Step title="Open the form">
+    Click **Add team member**.
+  </Step>
+  <Step title="Enter the details">
+    Enter the **Name** and the **Email** of the member. Then select a role in **Role**. These three fields are necessary.
+  </Step>
+  <Step title="Set MFA">
+    To make the member use MFA, turn on **Enable MFA**.
+  </Step>
+  <Step title="Add the member">
+    Click **Add**. The new member shows in the member list with **Invite In Progress** until they sign in. To close the form without a change, click **Cancel**.
+  </Step>
+</Steps>
+
+<Frame>
+  <img
+    src="/images/axp/axp-team-add-member.png"
+    alt="Add team member dialog with the Name, Email, and Role fields, the Enable MFA switch, and the Cancel and Add buttons"
+    style={{ borderRadius: '0.5rem' }}
+  />
+</Frame>
+
+## Edit a member
+
+<Steps>
+  <Step title="Open the member">
+    In the **Actions** column, click the edit icon for the member. The **Edit team member** dialog opens.
+  </Step>
+  <Step title="Change the details">
+    Change the **Name**, **Email**, **Role**, or **Enable MFA**. To give the member different access, select a different **Role**.
+  </Step>
+  <Step title="Save">
+    Click **Save**. To close the dialog without a change, click **Cancel**.
+  </Step>
+</Steps>
+
+## Remove a member
+
+When you remove a member, the member can no longer open the workspace. You cannot undo this.
+
+<Steps>
+  <Step title="Click the delete icon">
+    In the **Actions** column, click the delete icon for the member. The **Remove team member** dialog opens.
+  </Step>
+  <Step title="Remove the member">
+    Check the name and the email address in the dialog. Then click **Remove**. To keep the member, click **Cancel**.
+  </Step>
+</Steps>
+
+<Frame>
+  <img
+    src="/images/axp/axp-team-remove-member.png"
+    alt="Remove team member dialog that names the member and their email address, says that the change cannot be undone, and has the Cancel and Remove buttons"
+    style={{ borderRadius: '0.5rem' }}
+  />
+</Frame>
+
+<Warning>
+  Make sure that at least one other member can manage the team before you remove a member who manages it.
+</Warning>
+
+## Roles
+
+The role of a member controls which AXP pages and actions the member can use. A member sees only the pages and buttons that their role allows. For the permissions that each AXP page needs, refer to [Roles and permissions](/axp/account/roles-and-permissions).
+
+## Related
+
+- [Roles and permissions](/axp/account/roles-and-permissions)
+- [AXP dashboard](/axp/axp-edge/dashboard)
+- [Multi-Factor Authentication (MFA)](/axp/account/mfa)
+- [Single sign-on (SSO)](/axp/account/sso)

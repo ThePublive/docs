@@ -457,7 +457,8 @@
                     ]
                   },
                   "axp/account/sso",
-                  "axp/account/roles-and-permissions"
+                  "axp/account/roles-and-permissions",
+                  "axp/account/team"
                 ]
               },
               {
