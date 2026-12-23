@@ -1,0 +1,92 @@
+---
+title: "Team"
+description: "See the members of your AXP workspace, add a member, change the details of a member, and remove a member."
+---
+
+**Team** shows the members of your workspace in Publive AXP. On this page, you add a member, change the details or the role of a member, and remove a member.
+
+## Before you begin
+
+- Your role must have the member permissions. Without them, **Team** is not in the AXP sidebar.
+- You set the permissions of each role in DXP, under **Team** → **Roles and Permission**. Refer to [Roles and permissions](/axp/account/roles-and-permissions).
+
+<Tip>
+  Some teams have members who manage access and do nothing else. For these members, create a role that has only the member permissions. With this role, the AXP sidebar shows only **Home** and **Team**.
+</Tip>
+
+## Open the Team page
+
+In the AXP sidebar, under **Configurations**, click **Team**.
+
+{/* SCREENSHOT: axp-team-page.png | /axp → Configurations > Team | show: the Team header with Add team member, the Team Members count, the search box, Filter by role, and the member table with Name, Email, Role, Updated at, and Actions. Replaces the current image, which shows an old sidebar. */}
+
+## The member list
+
+The page header shows the number of members as **Team Members**. The table has these columns:
+
+| Column | What it shows |
+|---|---|
+| **Name** | The name of the member. |
+| **Email** | The email address of the member. |
+| **Role** | The role of the member. |
+| **Updated at** | The date and time of the last change to the member. |
+| **Actions** | The edit icon and the delete icon. |
+
+### Search and filter
+
+- To find a member, type in **Search team members**.
+- To show only the members that have a role, select the role in **Filter by role**.
+
+## Add a member
+
+<Steps>
+  <Step title="Open the form">
+    Click **Add team member**.
+  </Step>
+  <Step title="Enter the details">
+    Enter the **Name** and the **Email** of the member. Then select a **Role**.
+  </Step>
+  <Step title="Save">
+    Save the form. The new member shows in the member list.
+  </Step>
+</Steps>
+
+## Edit a member
+
+<Steps>
+  <Step title="Open the member">
+    In the **Actions** column, click the edit icon for the member.
+  </Step>
+  <Step title="Change the details">
+    Change the fields that you need. To give the member different access, select a different **Role**.
+  </Step>
+  <Step title="Save">
+    Save the form.
+  </Step>
+</Steps>
+
+## Remove a member
+
+<Steps>
+  <Step title="Click the delete icon">
+    In the **Actions** column, click the delete icon for the member.
+  </Step>
+  <Step title="Confirm">
+    Confirm the removal. The member no longer shows in the member list.
+  </Step>
+</Steps>
+
+<Warning>
+  Make sure that at least one other member can manage the team before you remove a member who manages it.
+</Warning>
+
+## Roles
+
+The role of a member controls which AXP pages and actions the member can use. A member sees only the pages and buttons that their role allows. For the permissions that each AXP page needs, refer to [Roles and permissions](/axp/account/roles-and-permissions).
+
+## Related
+
+- [Roles and permissions](/axp/account/roles-and-permissions)
+- [AXP dashboard](/axp/axp-edge/dashboard)
+- [Multi-Factor Authentication (MFA)](/axp/account/mfa)
+- [Single sign-on (SSO)](/axp/account/sso)
