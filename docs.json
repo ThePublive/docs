@@ -466,6 +466,7 @@
                 "pages": [
                   "axp/axp-edge/overview",
                   "axp/axp-edge/optimizations",
+                  "axp/axp-edge/diff-checker",
                   "axp/axp-edge/agent-analytics",
                   "axp/axp-edge/faq"
                 ]
