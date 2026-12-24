@@ -1,0 +1,159 @@
+---
+title: "Check what AI agents can read on a page, and fix it"
+sidebarTitle: "Check what AI agents read"
+description: "Compare a page before and after AXP Edge with the Diff Checker. Turn on the page enhancements that fix the gaps, and check what AI agents get."
+---
+
+Use this guide to check one page at a time. AI agents read your page as it is after it loads. They do not click, and they cannot see images. So a page that looks complete to a visitor can be incomplete to an AI agent. You compare the two versions of the page. Then you turn on the AXP Edge enhancements that fix the gaps, and you check what AI agents get. At the end, your most visited pages have a checked version for AI agents.
+
+**Who this is for:** content, SEO, and web leads who use the AXP dashboard.
+
+## Prerequisites
+
+- AXP Edge live on your domain. Refer to [Getting started](/axp/axp-edge/setup).
+- These permissions in your role. Refer to [Roles and permissions](/axp/account/roles-and-permissions).
+  - **Content Page** → **Read** to open the **Content** tab and the Diff Checker.
+  - **Content Optimization** → **Read** and **Publish** to review and apply suggestions.
+  - **AXP Edge Configuration** → **Create** to turn the enhancements on. **Content Page** → **Create** to enable a page that is not optimized yet. Ask an admin if you do not have these.
+- AI agent traffic on your site. Without traffic, you do not see which pages matter most.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["1. Choose the pages<br/>AI agents visit most"] --> B["2. Compare the page<br/>in the Diff Checker"]
+  B --> C["3. Turn on the<br/>page enhancements"]
+  C --> D["4. Review and apply<br/>the suggestions"]
+  D --> E["5. Check the<br/>result"]
+  E -->|"Next page"| A
+```
+
+AXP Edge changes only the version of the page that AI agents get. Human visitors see no change. AI agents get a page enhancement only after you apply it.
+
+## Stage 1: Choose the pages
+
+Start with the pages that AI agents read most. A fix on these pages reaches the most AI agent requests.
+
+<Steps>
+  <Step title="Find the pages that AI agents visit most">
+    Open **Agent Analytics** in the **Monitor** group. In **URL Performance Analysis**, sort by **Agentic Hits**. Note the top 10 pages. Refer to [Agent Analytics](/axp/axp-edge/agent-analytics#url-performance-analysis).
+  </Step>
+  <Step title="Check that AXP Edge optimizes each page">
+    Open the **Content** tab of **AXP Edge**. Search for the page in **All URLs**. The **Status** must be **Optimized**.
+
+    If the status is **Non Optimized**, enable AXP Edge for the page with the wand icon. The status shows **Optimizing** for about five minutes, and then **Optimized**. Refer to [Content](/axp/axp-edge/dashboard#content).
+  </Step>
+</Steps>
+
+**Result:** a short list of pages with the status **Optimized**.
+
+## Stage 2: Compare the page in the Diff Checker
+
+The Diff Checker puts the page before AXP Edge next to the content that AXP Edge serves to AI agents.
+
+<Steps>
+  <Step title="Open the comparison">
+    In the **Content Visibility** column, click the eye icon (**View before/after AI visibility**) on the row of the page.
+  </Step>
+  <Step title="Read the summary">
+    The line under the path shows the share of the page content that AI agents can read now. For example: **Content visible to AI is now 100%**.
+  </Step>
+  <Step title="Find the gaps">
+    Look at the labels on the blocks. Refer to [Read the comparison](/axp/axp-edge/diff-checker#read-the-comparison) for all labels.
+
+    - **Invisible to AI — `<ELEMENT>` not in raw HTML** means that AI agents could not read the block before AXP Edge. AXP Edge now serves it. No action is necessary.
+    - **Dropped when the page renders** means that AXP Edge does not serve the block to AI agents. This is often a menu or another part that repeats on every page. If AXP Edge drops an important block of body content, contact [support@thepublive.com](mailto:support@thepublive.com).
+  </Step>
+</Steps>
+
+<Note>
+The **Before AXP Edge** side shows the page as a visitor sees it. It does not show the raw HTML that AI agents got before AXP Edge. The Diff Checker also does not show a page enhancement that you have not applied yet. Use the next stages for these.
+</Note>
+
+**Result:** you know which blocks AI agents can read, and which blocks they do not get.
+
+## Stage 3: Turn on the page enhancements that fit
+
+Open the page, and look for the problems in this table. Then turn on the enhancement for each problem.
+
+| What you see on the page | Enhancement to turn on |
+|---|---|
+| More than one H1, or a skipped heading level | **Fix Heading Hierarchy** |
+| Photos with no alt text and no caption | **Describe Images** |
+| Text that shows only after a click, for example FAQ answers, tabs, and **Read more** | **Interaction-Hidden Content** |
+| A long page that has no table of contents | **Add Table of Contents**. It works best when **Fix Heading Hierarchy** is on. |
+| A page that answers buyer questions, but has no FAQ section | **Add Relevant FAQs** |
+| A page that has no short summary at the top | **Add LLM-Friendly Summaries** |
+
+<Steps>
+  <Step title="Open Optimizations">
+    Open **Optimizations** in the **Content** group of the sidebar.
+  </Step>
+  <Step title="Turn on the enhancements">
+    Under **Page enhancements**, use the switch on each card that fits the problems you found.
+
+    **Interaction-Hidden Content** is off by default. Read [how AXP gets the hidden text](/axp/axp-edge/optimizations#interaction-hidden-content) before you turn it on.
+  </Step>
+</Steps>
+
+AXP makes each enhancement only from the text of your page. For example, **Fix Heading Hierarchy** changes only the heading levels. **Describe Images** describes only what the image shows. Refer to [Optimizations](/axp/axp-edge/optimizations#page-enhancements).
+
+<Warning>
+The switches on **Optimizations** change what AI agents get from your whole site, not from one page. Turn on only the enhancements that you want for all optimized pages.
+</Warning>
+
+## Stage 4: Review and apply the suggestions
+
+AXP does not make suggestions for all pages at one time. Every 3 hours, it makes suggestions for up to 15 pages that need one, and it starts with the pages that AI agents visit most. A page with few AI agent visits can wait for some cycles. Refer to [How AXP picks pages for suggestions](/axp/axp-edge/optimizations#how-axp-picks-pages-for-suggestions).
+
+<Steps>
+  <Step title="Open the review page">
+    On the card of the enhancement, click **Review**. The number on the card is the number of pages with a suggestion ready.
+  </Step>
+  <Step title="Open the preview">
+    On the **Current suggestions** tab, find your page. Click the preview icon. The preview shows the **Current** column and the **With suggestion** column, and marks each line that the suggestion adds.
+  </Step>
+  <Step title="Edit, if necessary">
+    If a suggestion is almost right, click the edit icon (pencil) and change it. AXP saves your change as a new version and keeps the original. Refer to [Edit a suggestion](/axp/axp-edge/optimizations#edit-a-suggestion).
+  </Step>
+  <Step title="Apply or ignore">
+    Click the apply icon (magic wand) so that AI agents get the suggestion. To skip it, click the ignore icon. An ignored suggestion moves to **Ignored suggestions**, and you can still apply it later.
+
+    To apply many pages at one time, select them and click **Apply N selected**.
+  </Step>
+</Steps>
+
+**Result:** the suggestion moves to **Fixed suggestions**, and the version that AI agents get shows **Live**.
+
+## Stage 5: Check the result
+
+Check the page again after you apply the suggestions.
+
+1. On the review page, open **Fixed suggestions**. Make sure that the version that you applied shows **Live**.
+2. After a few days, open **Agent Analytics**. Check **Agentic Hits** for the page.
+
+If the content of a page changes, AXP makes new suggestions for it. The old suggestion moves to **Deprecated**. Repeat stages 4 and 5 for the new suggestion.
+
+## How you know it worked
+
+- On the **Fixed suggestions** tab of each review page, your pages show **Live**.
+- In the Diff Checker, the page shows a high share of content that AI agents can read.
+- No important block of body content has the label **Dropped when the page renders**.
+- On **Agent Analytics**, the page keeps its **Agentic Hits**, and the **Average TTFB** shows that the page responds fast.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Find the sources AI cites" icon="magnifying-glass-chart" href="/axp/guides/close-citation-gaps">
+    Find the pages that AI cites in your market, and close the gaps.
+  </Card>
+  <Card title="Diff Checker" icon="eye" href="/axp/axp-edge/diff-checker">
+    The labels, the limits, and when the comparison is not available.
+  </Card>
+  <Card title="Optimizations" icon="wand-magic-sparkles" href="/axp/axp-edge/optimizations">
+    Every enhancement, version, and review tab.
+  </Card>
+  <Card title="Global Rules" icon="sliders" href="/axp/axp-edge/dashboard#global-rules">
+    Change what AXP Edge serves for a whole group of pages.
+  </Card>
+</CardGroup>
