@@ -1,22 +1,70 @@
 ---
 title: "Connect Claude and ChatGPT with the Publive MCP server"
 sidebarTitle: "Publive MCP"
-description: "Connect Claude or ChatGPT to your Publive workspace through the Publive MCP server. Then ask the AI assistant questions about your AXP data."
+description: "Connect Claude or ChatGPT to your Publive workspace through the Publive MCP server. Then ask the AI assistant about your content and your AXP data."
 ---
 
-The Publive MCP server connects an AI assistant to your Publive workspace. After you connect it, you can ask Claude or ChatGPT about your AXP data in plain language. For example, ask for your topics, your brand visibility, or the sources that AI platforms cite. You can also ask about the page views and newsletter analytics of your own workspaces. The AI assistant can only read this data.
+The Publive MCP server connects an AI assistant to your Publive workspace. After you connect it, you can ask Claude or ChatGPT about your AXP data in plain language. For example, ask for your topics, your brand visibility, or the sources that AI platforms cite. You can also ask about the page views and newsletter analytics of your own workspaces. The access level that you select controls if the AI assistant can only read your data, or also change it.
 
 MCP (Model Context Protocol) is an open standard. It lets an AI assistant use tools and data from another service.
 
 The connection has two parts:
 
 1. Add the Publive MCP server in Claude or in ChatGPT.
-2. Sign in to Publive, and choose the access level and the workspaces for the AI assistant.
+2. Sign in to Publive, and select the workspaces and the access level for the AI assistant.
+
+One connection can include more than one workspace. You do not copy API keys. Publive adds them to the connection when you sign in.
 
 ## Prerequisites
 
 - A Claude or ChatGPT account that can add connectors.
-- A Publive member account. For each workspace that you connect, you need access to Developer Hub and active CDS or CMS API keys. To get API keys, contact [support@thepublive.com](mailto:support@thepublive.com).
+- A Publive member account.
+- For each workspace that you connect, access to **API Developer Hub** and active CDS or CMS API keys. See [Check your workspace access](#check-your-workspace-access).
+
+## Check your workspace access
+
+Do this check in each workspace before you connect it.
+
+<Steps>
+  <Step title="Open API Developer Hub">
+    In the Publive dashboard, open the workspace. Go to **Configurations** > **Developer Tools** > **API Developer Hub**.
+
+    If you do not see **API Developer Hub**, your role does not have access to it. See [Give a role access to API Developer Hub](#give-a-role-access-to-api-developer-hub).
+  </Step>
+  <Step title="View the API credentials">
+    Click **View API Credentials**. If an API is enabled but has no key, Publive creates the key when you open this dialog.
+
+    <Frame>
+      <img src="/images/dxp/api-credentials-modal.png" alt="View API Credentials dialog with a CMS API section and a CDS API section, each with an API key and an API secret" style={{ borderRadius: '0.5rem' }} />
+    </Frame>
+  </Step>
+  <Step title="Compare the dialog with this table">
+    | The dialog shows | You can connect with |
+    |---|---|
+    | **CMS API** and **CDS API** | All access levels |
+    | **CDS API** only | **Read only (CDS)** |
+    | **CMS API** only | **Write (CMS)** |
+    | **No API access is configured for this publisher** | You cannot connect this workspace yet |
+
+    To enable CDS or CMS for a workspace, contact [support@thepublive.com](mailto:support@thepublive.com).
+  </Step>
+</Steps>
+
+### Give a role access to API Developer Hub
+
+A workspace admin does this task.
+
+1. Go to **Team** and select the **Roles and Permission** tab.
+2. Click **Edit Role** for the role of the member.
+3. On the **System & Module Permissions** tab, search for `developer`.
+4. Under **developers hub**, select **developershub.manage**.
+5. Click **Save**.
+
+<Frame>
+  <img src="/images/axp/mcp/role-developers-hub-permission.png" alt="Role permissions with a search for developer, and the developershub.manage check box under developers hub" style={{ borderRadius: '0.5rem' }} />
+</Frame>
+
+You cannot edit a system role. For more information, see [Roles and permissions](/dxp/documentation/concepts-features/roles-and-permissions).
 
 ## Add the Publive MCP server
 
@@ -76,29 +124,60 @@ The connection has two parts:
 
 Claude and ChatGPT open the same Publive page.
 
-1. Sign in with your Publive member account, if the page asks you to.
-2. Under **Access level**, select what the AI assistant can do. The default is **Read only (CDS)**.
+<Steps>
+  <Step title="Sign in">
+    Sign in with your Publive member account, if the page asks you to.
+  </Step>
+  <Step title="Select your workspaces">
+    Under **Publishers**, select one or more workspaces. To select all the workspaces in the list, select **Select all**. When the list has more than 6 workspaces, you can search it.
+  </Step>
+  <Step title="Select the access level">
+    Under **Access level**, select what the AI assistant can do. The default is **Read only (CDS)**. You can change the access level only after you select a workspace. The access level applies to all the workspaces that you selected.
 
-   | Access level | What the AI assistant can do |
-   |---|---|
-   | **Read only (CDS)** | View your content |
-   | **Write (CMS)** | Create and update content |
-   | **Read & write** | Read and write content |
+    | Access level | What the AI assistant can do |
+    |---|---|
+    | **Read only (CDS)** | Read published content, page views, and newsletter analytics |
+    | **Write (CMS)** | Read, create, and update content and AXP data |
+    | **Read & write** | All of the above |
 
-3. Under **Publishers**, select one or more workspaces. To select all the workspaces in the list, select **Select all**. When the list has more than 6 workspaces, you can search it.
-4. Click **Allow access to N**. N is the number of workspaces that you selected.
+    <Note>
+      To ask about AXP data, select **Write (CMS)** or **Read & write**. AXP must be enabled for the workspace.
+    </Note>
+  </Step>
+  <Step title="Allow access">
+    Click **Allow access to N**. N is the number of workspaces that you selected.
 
-{/* SCREENSHOT: mcp-connect-consent.png | /v2/mcp/connect → start Connect on Publive from Claude, then sign in | show: the Access level options, the Publishers list with Select all, and the Allow access button */}
-
-When the connection is complete, the page shows the number of workspaces and the access level. The page then takes you back to your AI assistant.
+    <Frame>
+      <img src="/images/axp/mcp/mcp-connect-consent.png" alt="Publive sign-in page with the Read & write access level and two workspaces selected, and the Allow access to 2 button" style={{ borderRadius: '0.5rem' }} />
+    </Frame>
+  </Step>
+</Steps>
 
 <Warning>
   **Write (CMS)** and **Read & write** let the AI assistant change your content. Select them only in an AI assistant account that you control.
 </Warning>
 
-If some workspaces are not connected, the page lists them and waits for you to click **Continue to** your AI assistant. A workspace is not connected in two cases. CDS or CMS API keys are not enabled for it, or you do not have access to Developer Hub in it.
+When the connection is complete, the page shows the number of workspaces and the access level. The page then takes you back to your AI assistant.
 
-A connection link works only once, and it expires after a few minutes. If the page says that the link expired, go back to your AI assistant and click **Connect** on Publive again. The connection continues to work until you revoke access. You can revoke access at any time from Developer Hub.
+<Frame>
+  <img src="/images/axp/mcp/mcp-connect-complete.png" alt="Page with the message Claude is connected to Publive, and the number of workspaces and the access level" style={{ borderRadius: '0.5rem' }} />
+</Frame>
+
+A connection link works only once, and it expires after a few minutes. If the page says that the link expired, go back to your AI assistant and click **Connect** on Publive again.
+
+### If a workspace is not connected
+
+The **Publishers** list shows all your workspaces, also the workspaces that are not ready to connect. After you click **Allow access**, Publive checks your role and the API keys of each workspace. The page then lists the workspaces that are not connected.
+
+<Frame>
+  <img src="/images/axp/mcp/mcp-connect-not-connected.png" alt="Connected page with a warning that 1 workspace was not connected, and the reason" style={{ borderRadius: '0.5rem' }} />
+</Frame>
+
+| What you see | Cause | What to do |
+|---|---|---|
+| Some workspaces are not connected | Your role does not have access to API Developer Hub, or the workspace has no active key for the access level | [Check your workspace access](#check-your-workspace-access), then [reconnect](#when-to-reconnect) |
+| **None of the selected publishers can be connected** | No workspace that you selected passed the check | Check the access in each workspace, then try again |
+| You selected **Read & write**, and a workspace is connected with CDS only or CMS only | Publive connects each workspace with the APIs that are enabled for it. The access level can thus be different in each workspace. | Ask the AI assistant: "List my connected Publive workspaces and the access level of each one." To add the other API, contact [support@thepublive.com](mailto:support@thepublive.com), then [reconnect](#when-to-reconnect). |
 
 ## Ask about your data
 
@@ -122,6 +201,33 @@ This example shows an answer about the topics in a demo account:
 <Note>
   The AI assistant writes its answer from your data, but it can make mistakes. Before you share a number or act on it, compare it with the AXP dashboard.
 </Note>
+
+## Use more than one workspace
+
+Name the workspace in your question. If you do not know which workspaces are connected, ask the AI assistant. Examples:
+
+- "List my connected Publive workspaces and the access level of each one."
+- "List the latest 10 posts in Workspace A."
+- "Compare the brand visibility of Workspace A and Workspace B for the last 30 days."
+
+## When to reconnect
+
+The connection stays active, so you do not need to sign in each time. Reconnect only in these cases:
+
+| Case | What to do |
+|---|---|
+| You connected with a Publisher ID and API keys, before the new sign-in | Remove the Publive connector, then add it again |
+| You want to add or remove a workspace | Reconnect, and select all the workspaces that you want. Publive does not keep your earlier selection. |
+| You want a different access level | Reconnect, and select the new access level |
+| CDS or CMS was disabled for a workspace when you connected, and it is now enabled | Reconnect to add the new API to the connection |
+| The API keys of a workspace changed | Reconnect to use the new keys |
+| Your AI assistant asks you to sign in again | Reconnect. If this does not work, remove the connector and add it again. |
+
+To reconnect, disconnect Publive in the connector settings of your AI assistant. Then click **Connect** again.
+
+## End access
+
+To end access, disconnect Publive in the connector settings of your AI assistant.
 
 ## Next steps
 
