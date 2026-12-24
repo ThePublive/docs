@@ -1,0 +1,170 @@
+---
+title: "Keep your brand claims correct in AI answers"
+sidebarTitle: "Keep brand claims correct"
+description: "Collect your brand claims in ClaimGraph, verify them, and find and fix the pages and AI answers that give a different value."
+---
+
+import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
+
+Use this guide when a wrong rate, fee, limit, or offer can reach a buyer. You add the pages that state your facts. You check the claims that AXP ClaimGraph extracts from them. Then you find the pages and the AI answers that give a different value, and you fix them. At the end, ClaimGraph holds a record of your claims that your team checked, and you have a process to keep it correct.
+
+**Who this is for:** brand, compliance, and content leads who use the AXP dashboard.
+
+## Availability
+
+<CustomEnterprise />
+
+## Prerequisites
+
+- **Brand Truth** in the sidebar of the AXP dashboard. It holds **ClaimGraph** and **Agents Hub**.
+- A list of the pages and documents that state facts about your brand, for example product pages, a fee schedule, or a rate card.
+- A member of your team who knows the correct value of each fact.
+- Optional: [AXP Edge](/axp/axp-edge/setup) live on your domain. With AI agent traffic data, the agent can rank each contradiction by how much it matters. Without the data, the priority is **Not ranked**.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["1. Add sources"] --> B["2. Verify or reject<br/>each claim"]
+  B --> C["3. Run the Contradictory<br/>Content Agent"]
+  C --> D["4. Fix or dismiss<br/>each contradiction"]
+  D --> E["5. Read sources again<br/>and run again"]
+  E -->|"Content changes"| B
+```
+
+AI extracts the claims, and AI can make mistakes. For this reason, every new claim is **Unverified** until a member of your team checks it. Agents use all claims that are not rejected. For the full model, refer to [AXP ClaimGraph](/axp/claimgraph/overview).
+
+## Stage 1: Add the sources
+
+Add the pages and documents that state your facts. ClaimGraph extracts claims only from these sources.
+
+<Steps>
+  <Step title="Choose the sources">
+    Start with the pages that state the facts that buyers ask about, for example rates, fees, and limits. These pages are your **Owned** sources. When several sources state the same claim, ClaimGraph gives priority to **Owned** sources.
+
+    Add **Controlled** and **Third party** sources if you also want to see where they state a different value. For example, add a page that you edit but do not host, or a comparison site. Refer to [Source tiers](/axp/claimgraph/sources#source-tiers).
+  </Step>
+  <Step title="Add them">
+    Go to **Brand Truth** > **ClaimGraph** and click **Add sources**. Select the way that fits the number of sources:
+
+    - **Single URL** for one page
+    - **Upload file** for a PDF document, for example a fee schedule
+    - **Bulk URLs** for many pages in a CSV file
+    - **From AXP Edge** for pages that AXP Edge already crawled
+
+    Refer to [Add sources](/axp/claimgraph/sources#add-sources) for the steps of each way.
+  </Step>
+  <Step title="Wait for the reads to finish">
+    On the **Sources** tab, the **Status** of each source changes from **Queued** to **Reading** to **Done**. If a source shows **Failed**, click the retry icon next to the status. If a banner tells you that ClaimGraph could not read all the content of some sources, click **Review**.
+  </Step>
+</Steps>
+
+**Result:** every source shows **Done**, and the **Claims** column shows the number of claims that ClaimGraph extracted from it.
+
+## Stage 2: Verify or reject each claim
+
+Check each claim against the source. Agents use a claim that nobody checked, so do this stage before you look for contradictions.
+
+<Steps>
+  <Step title="Open the claims that matter most">
+    Open the **Claims** tab. Use **Filter entities** and **Filter attributes** to find the claims about your rates, fees, and limits first.
+  </Step>
+  <Step title="Compare each claim with its source">
+    Click the arrow at the start of a row. Read the exact quote from each source and compare it with the **Claim context** and the **Claim value**.
+  </Step>
+  <Step title="Verify or reject">
+    - If the entity, the attribute, the value, and the context tags are all correct, click **Verify**.
+    - If one part is wrong, click **Reject** and select where the problem is. Refer to [Reject a claim](/axp/claimgraph/claims#reject-a-claim).
+
+    To act on many claims at one time, select the rows and use the bar above the table. Refer to [Bulk actions](/axp/claimgraph/claims#bulk-actions).
+  </Step>
+  <Step title="Settle the claims where sources disagree">
+    If the **Claim value** column shows **—** with **Sources disagree**, select the correct source as the main source, and then verify the claim. If no source is correct, reject the claim. Refer to [Main source](/axp/claimgraph/claims#main-source).
+  </Step>
+</Steps>
+
+<Tip>
+If you reject a claim because the page is wrong, update the page first. Then use **Re-read source** in the row menu of the source. The claim returns as **Unverified** with the new value, and you can verify it.
+</Tip>
+
+**Result:** the **Verified** card shows the claims that you verified. The **Unverified** card shows the claims that you must still check.
+
+## Stage 3: Run the Contradictory Content Agent
+
+The agent compares your content with your claims. It finds the places where a page or an AI answer gives a different value for the same claim.
+
+<Steps>
+  <Step title="Open Agents Hub">
+    Go to **Brand Truth** > **Agents Hub**. The card of the Contradictory Content Agent shows what the agent does and when it was last updated.
+  </Step>
+  <Step title="Open the contradictions page">
+    Click **Review**. The **Open** tab lists the contradictions that nobody fixed or dismissed.
+  </Step>
+  <Step title="Run the agent">
+    Click **Run now** at the top of the page. While the agent runs, the page shows **Running now**.
+  </Step>
+</Steps>
+
+**Result:** the **Contradictions** table lists each difference with **ClaimGraph says**, **Source says**, and **Priority**.
+
+## Stage 4: Fix or dismiss each contradiction
+
+Start with the contradictions that have the **High** priority. These are on the pages that AI agents read most. Refer to [Priority](/axp/claimgraph/contradictory-content-agent#priority).
+
+<Steps>
+  <Step title="Check the contradiction">
+    Click the arrow at the start of the row. Compare **ClaimGraph says** with **This source says**, and read the exact quote.
+  </Step>
+  <Step title="Decide which value is correct">
+    Check the status of the claim in **ClaimGraph says**. If it is **Unverified**, the value in ClaimGraph can be the wrong one. Open the claim on the **Claims** tab, and verify it or reject it before you change a page.
+  </Step>
+  <Step title="Fix the content, or dismiss the contradiction">
+    - **If the page is wrong:** click **Open page**, and update the content. Then click **Mark as fixed**.
+    - **If the difference is on purpose**, for example an offer page with a special rate, click **Dismiss** and select a reason.
+    - **If the value comes from an AI answer:** click **View prompt** to read the prompt and the answer. You cannot edit an AI answer. Make sure that your own pages state the correct value. Then click **Mark as fixed**, or click **Dismiss** and select a reason.
+
+    Refer to [Fix a contradiction](/axp/claimgraph/contradictory-content-agent#fix-a-contradiction) and [Dismiss a contradiction](/axp/claimgraph/contradictory-content-agent#dismiss-a-contradiction).
+  </Step>
+</Steps>
+
+**Result:** fixed contradictions move to the **Fixed** tab, and dismissed contradictions move to the **Dismissed** tab.
+
+## Stage 5: Keep the record correct
+
+Your content changes, and so do your facts. Repeat this stage each time you change a page that states a claim.
+
+<Steps>
+  <Step title="Read changed sources again">
+    On the **Sources** tab, open the row menu of the source and click **Re-read source**. A claim that changes on the re-read becomes **Unverified**, even if you verified it before. To find these claims, filter the **Claims** tab by **Unverified**. Refer to [Re-reads](/axp/claimgraph/claims#re-reads).
+  </Step>
+  <Step title="Verify the changed claims">
+    Verify the claims that changed, or reject them if they are no longer true.
+  </Step>
+  <Step title="Run the agent again">
+    Open the contradictions page in **Agents Hub** and click **Run now**. When a run no longer finds a contradiction on a page, the agent moves it to **Fixed**. If a contradiction is still on the page, it returns to **Open**.
+  </Step>
+</Steps>
+
+## How you know it worked
+
+- On the **Claims** tab, the **Unverified** card goes down and the **Verified** card goes up. The **Rejected** card holds the claims that your team ruled out.
+- On the contradictions page, the **Open findings** and **High priority** counts go down. The **Fixed** card shows the contradictions that your team fixed in the last 30 days.
+- After you run the agent again, the contradictions that you fixed do not return to the **Open** tab.
+- Each verified claim has a history with who verified it and when. Refer to [Claim history](/axp/claimgraph/claims#claim-history).
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Claims" icon="circle-check" href="/axp/claimgraph/claims">
+    Every status, filter, and bulk action on the Claims tab.
+  </Card>
+  <Card title="Contradictory Content Agent" icon="triangle-exclamation" href="/axp/claimgraph/contradictory-content-agent">
+    How the agent sets priority, and the Fixed and Dismissed tabs.
+  </Card>
+  <Card title="Sources" icon="link" href="/axp/claimgraph/sources">
+    Add more sources, change a tier, or exclude a source.
+  </Card>
+  <Card title="Improve your AI visibility" icon="chart-line" href="/axp/guides/improve-ai-visibility">
+    Track how AI assistants answer, one topic at a time.
+  </Card>
+</CardGroup>

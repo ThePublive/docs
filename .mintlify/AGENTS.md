@@ -27,7 +27,7 @@
 - Use **member** instead of **user** when referring to platform/dashboard participants. Use **user** for end-readers or generic technical contexts.
 - This site documents two distinct products — never use bare "Publive" when the product is ambiguous:
   - **Publive DXP** — the headless CMS product (`dxp/` folder; `Documentation` / `Build your site` / `API Reference` tabs).
-  - **Publive AXP** — the AI-visibility product (`axp/` folder), made up of four products: **AXP Edge** (`axp/axp-edge/`), **Brand AI Observability** (prompt monitoring, `axp/monitor/`), **AI Streams**, and **AXP ClaimGraph**. Each product has its own nav group. Brand AI Observability is not part of AI Streams. Its dashboard sidebar group is called **Monitor**, so use **Monitor** when you name the sidebar location. AXP ClaimGraph is not launched; do not document it as available.
+  - **Publive AXP** — the AI-visibility product (`axp/` folder), made up of four products: **AXP Edge** (`axp/axp-edge/`), **Brand AI Observability** (prompt monitoring, `axp/monitor/`), **AI Streams**, and **AXP ClaimGraph**. Each product has its own nav group. Brand AI Observability is not part of AI Streams. Its dashboard sidebar group is called **Monitor**, so use **Monitor** when you name the sidebar location.
 - AXP docs are customer/technical-facing (setup, configuration, dashboard usage, FAQ). Do not port over pricing tables, ROI/case-study stats, competitor comparisons, or sales objection-handling copy from the marketing site.
 - Capitalize features correctly (e.g., **Webhooks**, **Custom Entities**).
 - Always refer to authentication as **Basic Auth** rather than legacy username/password.
@@ -54,7 +54,7 @@
   - **Documentation**: dashboard members (editors and workspace admins). Features, Content Workflows, account security, and workspace administration.
   - **Build your site** (DXP): developers who build or deploy the website (framework integration, Starter Kit).
   - **Guides** (AXP): goal-based walkthroughs. Two groups:
-    - **Use cases**: dashboard members (marketing, brand, content, and SEO leads) who want to reach one goal, for example "Benchmark your brand against competitors". These pages live in `axp/guides/`.
+    - **Use cases**: dashboard members (marketing, brand, content, and SEO leads, and workspace admins) who want to reach one goal, for example "Benchmark your brand against competitors". These pages live in `axp/guides/`.
     - **Deploy AXP Edge** / **Operate AXP Edge**: developers who set up and run AXP Edge on a CDN.
   - **API Reference**: developers who call the APIs. Authentication, quickstarts, API how-to guides, endpoints, and SDKs.
 - **Documentation vs Guides** (AXP):

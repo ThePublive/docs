@@ -1,0 +1,151 @@
+---
+title: "Set up your AXP team and give each member the right access"
+sidebarTitle: "Set up team and access"
+description: "Create roles, add members, secure their sign-in, and check what each member can see in the AXP dashboard."
+---
+
+Use this guide to bring your team into Publive AXP. You decide who needs which access. You create a role for each group, add the members, secure their sign-in, and check what each member sees. At the end, each member can do their own work in AXP and no more.
+
+**Who this is for:** workspace admins and team leads who manage access to the AXP dashboard.
+
+## Prerequisites
+
+- A role that can manage roles in DXP, and a role that has the member permissions in AXP. Without the member permissions, **Team** is not in the AXP sidebar.
+- A list of the people who need access, with the work that each person does in AXP. For example: manage prompts, edit the Brand Profile, or approve AXP Edge suggestions.
+- For SSO: a member of your IT team who can create a SAML application, and the **Custom Enterprise** plan. Refer to [Single sign-on (SSO)](/axp/account/sso).
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["1. Plan the roles"] --> B["2. Create the roles<br/>in DXP"]
+  B --> C["3. Add the members<br/>in AXP Team"]
+  C --> D["4. Secure<br/>the sign-in"]
+  D --> E["5. Check what each<br/>member sees"]
+  E -->|"Access changes"| B
+```
+
+Roles belong to the workspace, and the **Team** page in AXP shows the same members as the **Team** page in DXP. You set the permissions of a role in DXP, and you manage the members on the **Team** page in AXP.
+
+## Stage 1: Plan the roles
+
+Make one role for each group of people who do the same work. Give each role only the ticks that the work needs.
+
+<Steps>
+  <Step title="Group your people by work">
+    For example: people who read the analytics, people who manage prompts, people who approve AXP Edge suggestions, and people who manage access.
+  </Step>
+  <Step title="Start from a common setup">
+    Compare each group with the setups in [Common role setups](/axp/account/roles-and-permissions#common-role-setups). They include an AXP viewer, a prompt manager, a content editor, a brand manager, and an Edge admin. Note the ticks that you must add or remove.
+  </Step>
+  <Step title="Protect the decisions that affect your whole site">
+    The **Enable** switches on **Optimizations** change what AI agents get from your whole site. Give **AXP Edge Configuration** → **Create** only to the members who must make that decision.
+  </Step>
+</Steps>
+
+<Tip>
+Some teams have members who manage access and do nothing else. For these members, make a role that has only the member permissions. With this role, the AXP sidebar shows only **Home** and **Team**.
+</Tip>
+
+**Result:** a list of roles, and the ticks of each role.
+
+## Stage 2: Create the roles in DXP
+
+<Steps>
+  <Step title="Open Roles and Permission">
+    In the dashboard, switch to **DXP**. Open **Team** → **Roles and Permission**.
+  </Step>
+  <Step title="Create the role">
+    Create a role, or click the pencil icon to edit a role. You cannot edit a system role.
+  </Step>
+  <Step title="Set the ticks">
+    Under **System & Module Permissions**, open **AXP** and tick **Read AXP Analytics** if the role must see analytics. Under **Content Permissions**, open **Custom Content Type** and tick **Create**, **Read**, **Delete**, and **Publish** for each AXP area that the role needs.
+
+    A page can need more than one tick. For example, **Brand Visibility** needs **Read AXP Analytics** and **Prompt** → **Read**. Refer to [Pages that need more than one tick](/axp/account/roles-and-permissions#pages-that-need-more-than-one-tick).
+  </Step>
+  <Step title="Save">
+    Click **Save**. A role with no ticks at all is not saved.
+  </Step>
+</Steps>
+
+For what each tick gives, refer to [What each tick gives](/axp/account/roles-and-permissions#what-each-tick-gives).
+
+**Result:** each group has a role.
+
+## Stage 3: Add the members
+
+<Steps>
+  <Step title="Open Team">
+    In the AXP sidebar, under **Configurations**, click **Team**.
+  </Step>
+  <Step title="Add each member">
+    Click **Add team member**. Enter the **Name** and the **Email**, and select the **Role**. All three fields are necessary. To make the member use MFA, turn on **Enable MFA**. Click **Add**.
+  </Step>
+  <Step title="Check the invites">
+    The new member shows **Invite In Progress** under the name until they sign in for the first time.
+  </Step>
+</Steps>
+
+Refer to [Add a member](/axp/account/team#add-a-member) for the form. To find a member later, use **Search** or **Filter by role**.
+
+**Result:** each member shows in the list with the correct **Role**.
+
+## Stage 4: Secure the sign-in
+
+<Steps>
+  <Step title="Turn on MFA for your members">
+    To turn on MFA for one member, use **Enable MFA** in the form. To turn it on for all members, click **Enforce MFA** in the banner above the list. Each member must then set up MFA at their next sign-in. To undo this, you must turn off MFA for each member one at a time. Refer to [Multi-Factor Authentication (MFA)](/axp/account/mfa).
+  </Step>
+  <Step title="Optional: set up SSO">
+    If your company uses an identity provider, set up SSO so that members sign in with their company account. Keep the rollout stage on **Optional** for a few days. When all members can sign in with SSO, move to **Required**.
+
+    <Warning>
+    When you move the workspace to **Required**, the Publive dashboard signs out every member who signed in with a password. Before you move, make sure that your identity provider enforces MFA. Refer to [Rollout stages](/axp/account/sso#rollout-stages) and [SSO and MFA](/axp/account/sso#sso-and-mfa).
+    </Warning>
+  </Step>
+</Steps>
+
+**Result:** members sign in with MFA, with SSO, or with both.
+
+## Stage 5: Check what each member sees
+
+A member sees a change to a role after they reload the page or sign in again. Check each role with a member of that group.
+
+1. Ask the member to reload the dashboard or sign in again.
+2. Check that the AXP sidebar shows only the pages that the role needs.
+3. Open one page that the role must reach, and one page that it must not reach. The page that the role must not reach shows **Access Denied**, or it is not in the sidebar.
+4. If the member cannot do a task, find its tick in [What each tick gives](/axp/account/roles-and-permissions#what-each-tick-gives). Edit the role in DXP, and check again.
+
+<Note>
+A page can show `Request failed with status code 403` when the member does not have a tick that the page needs. Add the tick to the role.
+</Note>
+
+## Keep access correct
+
+- **A member changes work.** Click the edit icon in the **Actions** column on **Team**, and select a different **Role**.
+- **A member leaves.** Click the delete icon in the **Actions** column, and click **Remove**. You cannot undo this. Make sure that at least one other member can manage the team before you remove a member who manages it. If you use SSO, also refer to [Remove access for a member](/axp/account/sso#remove-access-for-a-member).
+- **AXP adds an area.** Review your roles, and add the new ticks to the roles that need them.
+
+## How you know it worked
+
+- The **Team** page lists each member with the correct **Role**, and the **MFA Status** column shows **Enabled**.
+- Each member who signed in no longer shows **Invite In Progress**.
+- Each member can do their own work and sees **Access Denied** on the pages that their role does not include.
+- Only the members who must decide what AI agents get have **AXP Edge Configuration** → **Create**.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Roles and permissions" icon="shield-halved" href="/axp/account/roles-and-permissions">
+    Every tick, and the pages that need more than one tick.
+  </Card>
+  <Card title="Team" icon="users" href="/axp/account/team">
+    The member list, search, filter, and download.
+  </Card>
+  <Card title="Single sign-on (SSO)" icon="key" href="/axp/account/sso">
+    Set up SAML, and move through the rollout stages.
+  </Card>
+  <Card title="Multi-Factor Authentication (MFA)" icon="lock" href="/axp/account/mfa">
+    How OTP works, and why MFA is enforced.
+  </Card>
+</CardGroup>
