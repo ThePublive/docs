@@ -54,7 +54,7 @@
   - **Documentation**: dashboard members (editors and workspace admins). Features, Content Workflows, account security, and workspace administration.
   - **Build your site** (DXP): developers who build or deploy the website (framework integration, Starter Kit).
   - **Guides** (AXP): goal-based walkthroughs. Two groups:
-    - **Use cases**: dashboard members (marketing, brand, content, and SEO leads) who want to reach one goal, for example "Benchmark your brand against competitors". These pages live in `axp/guides/`.
+    - **Use cases**: dashboard members (marketing, brand, content, and SEO leads, and workspace admins) who want to reach one goal, for example "Benchmark your brand against competitors". These pages live in `axp/guides/`.
     - **Deploy AXP Edge** / **Operate AXP Edge**: developers who set up and run AXP Edge on a CDN.
   - **API Reference**: developers who call the APIs. Authentication, quickstarts, API how-to guides, endpoints, and SDKs.
 - **Documentation vs Guides** (AXP):
