@@ -29,7 +29,7 @@ flowchart LR
 
 | Concept | What it is |
 |---|---|
-| **Source** | A page URL or a document that ClaimGraph reads. Each source has a tier: **Owned**, **Earned**, or **Third party**. |
+| **Source** | A page URL or a document that ClaimGraph reads. Each source has a tier: **Owned**, **Controlled**, or **Third party**. |
 | **Claim** | One fact about your brand, for example the interest rate of a car loan. Each claim has a context (entity and attribute), a value, and one or more sources that state it. |
 | **Main source** | The source that gives the claim its value. When several sources state the same claim, ClaimGraph selects one. It gives priority to **Owned** sources. |
 | **Status** | **Unverified**, **Verified**, or **Rejected**. Only a member changes the status, except when a re-read changes the claim. Refer to [Claim statuses](/axp/claimgraph/claims#claim-statuses). |
@@ -41,14 +41,20 @@ The **ClaimGraph** page has three tabs:
 | Tab | What you do there |
 |---|---|
 | [**Sources**](/axp/claimgraph/sources) | Add the pages and documents that ClaimGraph reads, and see the read status of each one. |
-| [**Knowledge**](/axp/claimgraph/knowledge) | See the entities, attributes, and claims as a graph, and see the knowledge bundle that agents read. |
+| [**Knowledge**](/axp/claimgraph/knowledge) | See the entities, attributes, and claims as a graph, and see the OKF bundle that agents read. |
 | [**Claims**](/axp/claimgraph/claims) | Check each claim and its sources. Verify or reject the claim. |
 
-{/* SCREENSHOT: axp-claimgraph-claims.png | Brand Truth > ClaimGraph → Claims tab | show: the AI banner, the four cards (Claims, Verified, Unverified, Rejected), and the Brand claims table with the Claim status column */}
+<Frame>
+  <img
+    src="/images/axp/axp-claimgraph-claims.png"
+    alt="ClaimGraph Claims tab with the AI banner, the Claims, Verified, Unverified, and Rejected cards, and the Brand claims table with a Claim status column"
+    style={{ borderRadius: '0.5rem' }}
+  />
+</Frame>
 
 ## How agents use claims
 
-The [Contradictory Content Agent](/axp/claimgraph/contradictory-content-agent) and other AXP agents read your claims from the knowledge bundle. They use every claim that is not rejected. The bundle marks each verified claim as verified.
+The [Contradictory Content Agent](/axp/claimgraph/contradictory-content-agent) and other AXP agents read your claims from the [OKF bundle](/axp/claimgraph/knowledge#okf-bundle). They use every claim that is not rejected. The bundle marks each verified claim as verified.
 
 <Tip>
 Start with the claims that matter most to your business, for example rates, fees, and limits. Filter the **Claims** tab by entity or attribute to find them.
