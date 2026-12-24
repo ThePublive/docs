@@ -37,7 +37,13 @@ Only a member changes the status of a claim. The one exception is a [re-read](#r
 
 ## Claims page
 
-{/* SCREENSHOT: axp-claimgraph-claims-table.png | Brand Truth > ClaimGraph → Claims tab | show: the four cards, the filters, and the Brand claims table with Claim ID, Claim context, Claim value, Claim sources, and Claim status */}
+<Frame>
+  <img
+    src="/images/axp/axp-claimgraph-claims-table.png"
+    alt="Claims cards, the Search box and filters, and the Brand claims table with Claim ID, Claim context, Claim value, Claim sources, and Claim status columns"
+    style={{ borderRadius: '0.5rem' }}
+  />
+</Frame>
 
 The cards at the top count your claims:
 
@@ -46,7 +52,7 @@ The cards at the top count your claims:
 | **Claims** | All claims that ClaimGraph extracted, in all statuses |
 | **Verified** | Claims that a member verified |
 | **Unverified** | Claims that nobody checked yet, or that changed on a re-read |
-| **Rejected** | Claims that a member ruled out |
+| **Rejected** | Claims that a member ruled out. The card shows how many were AI errors and how many were website issues. |
 
 The **Brand claims** table has these columns:
 
@@ -70,7 +76,13 @@ Click the arrow at the start of a row to expand the claim. The expanded row show
 
 Click a URL to open the source page. Compare the quote with the claim context and the value.
 
-{/* SCREENSHOT: axp-claimgraph-claim-expanded.png | Brand Truth > ClaimGraph → Claims tab → expand an Unverified claim | show: the Unverified status line, the History, Reject, and Verify buttons, and three source rows with the Main source badge and a Different value badge */}
+<Frame>
+  <img
+    src="/images/axp/axp-claimgraph-claim-expanded.png"
+    alt="Expanded Unverified claim with the extraction date, the History, Reject, and Verify buttons, and two source rows with their tier, URL, and quote. One row has the Main source badge and the other has Use as main source."
+    style={{ borderRadius: '0.5rem' }}
+  />
+</Frame>
 
 ## Verify a claim
 
@@ -88,12 +100,12 @@ You cannot verify a claim when its sources disagree and the claim has no main so
 ## Reject a claim
 
 1. Expand the claim.
-2. Click **Reject**. The **Reject claim** dialog opens.
-3. Select a reason. The reasons are in two groups:
-   - A problem in how ClaimGraph read the source: **Not a real claim**, **Missing context**, **Misread value**, or **Duplicate**. Publive uses these reasons to improve the extraction.
-   - A problem on the page itself: the information on the page is wrong or out of date. Your team updates the page.
-4. Optional: add a note.
-5. Click **Reject claim**.
+2. Click **Reject**. The reject dialog opens. It shows the claim ID, the claim context, and the value.
+3. Under **Where is the problem?**, select one option:
+   - **The AI got it wrong**: the page does not state this claim, or ClaimGraph read it wrongly. For example, it is not a real claim, it misses context, or the value is misread. Publive corrects how ClaimGraph reads the page.
+   - **The website needs an update**: the page states this, but the information is out of date. Your team updates the page.
+4. Optional: add a note in **Note**.
+5. Click **Reject**.
 
 The claim leaves the table, and agents stop using it. To see rejected claims, click the **Rejected** card or filter by status.
 
@@ -129,7 +141,7 @@ When a new source states a different value for a verified claim, the claim stays
 Select the checkboxes of several rows. A bar shows above the table with **Verify**, **Reject**, and **Mark as unverified**.
 
 - **Verify** asks you to confirm. The dialog lists the claims that change and the claims that it skips, for example claims that are already verified or claims whose sources disagree.
-- **Reject** opens the **Reject claim** dialog. The reason and the note apply to all selected claims.
+- **Reject** opens the reject dialog. The option and the note apply to all selected claims.
 - **Mark as unverified** asks you to confirm, and lists the claims that change.
 
 The history of each claim records a bulk action as a bulk action. The checkbox in the table header selects the claims on the current page only.
