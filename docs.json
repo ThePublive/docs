@@ -128,7 +128,8 @@
                   "dxp/documentation/concepts-features/readers",
                   "dxp/documentation/concepts-features/audit-logs",
                   "dxp/documentation/concepts-features/export-data",
-                  "dxp/documentation/concepts-features/billing"
+                  "dxp/documentation/concepts-features/billing",
+                  "dxp/documentation/concepts-features/billing-reminders"
                 ]
               }
             ]

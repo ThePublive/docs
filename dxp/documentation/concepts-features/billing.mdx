@@ -18,7 +18,13 @@ You cannot pay an invoice on this page. The invoice table has no button to pay a
 
 Go to **Configurations** > **Account Details** > **Billing**.
 
-{/* SCREENSHOT: billing-overview.png | /v2/configurations/billing → Configurations > Account Details > Billing | show: recipients box, Cancel and Save buttons, invoice table, Show All Invoices link */}
+<Frame>
+  <img
+    src="/images/dxp/billing-overview.png"
+    alt="Billing page with the recipients box, the Cancel and Save buttons, the invoice table with an Over Due and a Paid invoice, and the Show All Invoices link"
+    style={{ borderRadius: '0.5rem' }}
+  />
+</Frame>
 
 The page has three parts:
 
@@ -54,7 +60,7 @@ The table lists partially paid invoices, unpaid invoices, and up to five paid in
 | **Over Due** | The billing system reports the invoice as overdue. |
 | **Failed** | The billing system reports the invoice as failed. |
 
-When an invoice is overdue, the dashboard shows reminders and can block access.
+When an invoice is overdue, the dashboard shows reminders and can block access. Refer to [Billing reminders and access](/dxp/documentation/concepts-features/billing-reminders).
 
 <Note>
 Other open invoices, for example an unpaid invoice that is not yet due or a partially paid invoice, can show no badge. For these rows, the **Status** cell can be empty.
@@ -102,5 +108,6 @@ Every member who can open the Billing page can see this link.
 
 ## Related
 
+- [Billing reminders and access](/dxp/documentation/concepts-features/billing-reminders)
 - [Audit logs](/dxp/documentation/concepts-features/audit-logs)
 - [Content access policies](/dxp/documentation/concepts-features/content-access-policies)
