@@ -1,0 +1,69 @@
+---
+title: "Diff Checker"
+description: "Compare the content of a page before AXP Edge with the version that AXP Edge serves to AI agents."
+---
+
+The Diff Checker shows what AXP Edge changes on one page. It puts the content of the page before AXP Edge next to the content that AXP Edge serves to AI agents. Use it to see which content AI agents can read now and which content AXP Edge leaves out.
+
+The Diff Checker only shows the comparison. To change what AXP Edge does to a page, use [Global Rules](/axp/axp-edge/dashboard#global-rules) or [Optimizations](/axp/axp-edge/optimizations).
+
+## Before you begin
+
+- Your role must have **Content Page** → **Read**. Refer to [Roles and permissions](/axp/account/roles-and-permissions).
+- AXP Edge must optimize the page. The comparison is available only for pages with the status **Optimized**.
+
+## Open the Diff Checker
+
+<Steps>
+  <Step title="Open the Content tab">
+    In the AXP sidebar, under **Content**, click **AXP Edge**. The **Content** tab opens.
+  </Step>
+  <Step title="Find the page">
+    In **All URLs**, find the page. To find it faster, type the path in **Search by URL**.
+  </Step>
+  <Step title="Click the eye icon">
+    In the **Content Visibility** column, click the eye icon (**View before/after AI visibility**). The comparison opens.
+  </Step>
+</Steps>
+
+The eye icon shows only on rows with the status **Optimized**.
+
+## Read the comparison
+
+The top of the comparison shows the path of the page. Below the path, a summary line gives the share of the page content that AI agents can read now. For example: **Content visible to AI is now 100%.**
+
+The comparison has two sides:
+
+| Side | What it shows |
+|---|---|
+| **Before AXP Edge** | The content of the page as a visitor sees it in a browser. |
+| **After AXP Edge** | The content that AXP Edge serves to AI agents. The heading shows the share of content that AI agents can read, for example **After AXP Edge - 100%**. |
+
+The comparison splits the page into blocks, for example a heading, a paragraph, or a list. A label on a block tells you how AXP Edge changed it:
+
+| Label | What it means |
+|---|---|
+| No label | The block is the same on both sides. |
+| **Invisible to AI — `<ELEMENT>` not in raw HTML** | AXP Edge serves this block to AI agents. Before AXP Edge, AI agents could not read it. The label names the HTML element of the block, for example `DIV`. |
+| **Dropped when the page renders** | The block is on the **Before AXP Edge** side only. AXP Edge does not serve it to AI agents. These blocks are often navigation or other parts that repeat on every page. |
+
+To close the comparison, click the close icon or press `Esc`.
+
+## When the comparison is not available
+
+- **The page is still in optimization.** After you turn on AXP Edge for a page, its status is **Optimizing** for about five minutes. During this time, the row has no eye icon. The table updates every 30 seconds. When the status changes to **Optimized**, the eye icon shows.
+- **There is no comparison data for the page.** The comparison shows the message **The before/after comparison isn't available for this page yet.** If an optimization fails, the status of the page goes back to **Non Optimized**.
+
+## Limits
+
+- The **Before AXP Edge** side shows the page as a visitor sees it. It does not show the raw HTML that AI agents got before AXP Edge.
+- Only the **After AXP Edge** side shows a share of readable content. The **Before AXP Edge** side has no share.
+- The summary line reports the share after AXP Edge, even when AXP Edge did not change any block.
+- For a long page, the comparison shows all the blocks at the same time.
+
+## Related
+
+- [AXP dashboard](/axp/axp-edge/dashboard)
+- [Optimizations](/axp/axp-edge/optimizations)
+- [Roles and permissions](/axp/account/roles-and-permissions)
+- [AI content visibility grader](/axp/audit-hub/overview)
