@@ -78,7 +78,18 @@ System roles come with every workspace. They are the same for all workspaces, so
 | Tab | What it controls |
 |---|---|
 | **System & Module Permissions** | Access to the dashboard areas and settings. |
-| **Content Permissions** | Access to content types and their actions. For the Allow and Deny rules, see [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies). |
+| **Content Permissions** | Access to content types and their actions. You can also allow or block single entries. |
+
+### Access to single entries
+
+A tick on the **Content Permissions** tab applies to every entry of a content type. To control access to one entry, add a policy in **Define Scope Policies** on the same tab.
+
+| Example | How to set it |
+|---|---|
+| A member has no access to Articles, but must edit one article. | Clear the ticks for Articles. Add **Allow** policies for that article. |
+| A member can edit all entries, but must not change one entry. | Keep the ticks. Add **Deny** policies for that entry. |
+
+For the steps and more examples, see [Content Access Policies](/dxp/documentation/concepts-features/content-access-policies#use-cases).
 
 ### Save requirements
 
