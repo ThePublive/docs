@@ -83,7 +83,8 @@
 - **Internal Links**: Always use absolute paths from the root without the file extension (e.g., `[Billing](/settings/billing)` instead of `[Billing](./billing.mdx)`).
 - **Contact & Support Links**: Wherever text mentions contacting support, Publive, or a CSM (e.g., "contact Publive", "contact support", "talk to Publive"), it must include an explicit link to the contact/support page. Which link depends on the audience:
   - **AXP onboarding / new customers only** (prospective AXP clients, getting AXP Edge set up or live, buying an AXP service) — link to `https://axp.thepublive.com/contact` (e.g., `[contact Publive](https://axp.thepublive.com/contact)`).
-  - **Everything else** (all Publive DXP pages, existing clients, technical support, enabling a feature or plan) — link to `mailto:support@thepublive.com` and show the address (e.g., `contact [support@thepublive.com](mailto:support@thepublive.com)`). Do not use `help.thepublive.com` or `thepublive.com/contact-us`.
+  - **Payments and billing** (invoices, payments, the billing account, billing reminders, access blocked for non-payment) — link to `mailto:accounts@thepublive.com` and show the address (e.g., `contact [accounts@thepublive.com](mailto:accounts@thepublive.com)`). Do not use the support address for these. This applies to DXP and AXP pages.
+  - **Everything else** (all other Publive DXP pages, existing clients, technical support, enabling a feature or plan) — link to `mailto:support@thepublive.com` and show the address (e.g., `contact [support@thepublive.com](mailto:support@thepublive.com)`). Do not use `help.thepublive.com` or `thepublive.com/contact-us`.
 
 ## API Reference conventions
 

@@ -68,7 +68,7 @@ Write down each source as you go (title + URL). You return this list.
 - Start from the template. Delete every template comment and every `<placeholder>` before you finish.
 - Follow AGENTS.md exactly: second person, active voice, sentence-case headings, **workspace** not publisher/project in prose, **member** for dashboard people, bold UI labels **verbatim**, absolute links without `.mdx`, mermaid for flows, `<Steps>` for procedures, tables for fields and enumerated values.
 - **Availability:** a plan-gated feature gets `## Availability` after the intro. Plan unknown → import and use `/snippets/availability/custom-enterprise.mdx`. Never name tiers or prices.
-- **Contact links:** any "contact support" text links to `[support@thepublive.com](mailto:support@thepublive.com)`.
+- **Contact links:** any "contact support" text links to `[support@thepublive.com](mailto:support@thepublive.com)`. Payment and billing text links to `[accounts@thepublive.com](mailto:accounts@thepublive.com)` instead.
 - **Screenshots:** you never capture or invent images. Where a screenshot helps the reader, add a placeholder comment on its own line:
 
   `{/* SCREENSHOT: <feature>-<screen>.png | <route> → <clicks to reach the state> | show: <what must be visible> */}`
