@@ -22,15 +22,17 @@ When more than one invoice is unpaid, the dashboard shows the most severe stage.
 
 Members who can open the **Billing** page see the reminders. When the dashboard blocks access, all members see the block popup.
 
-```mermaid
-flowchart LR
-    A["Due date (T)<br/>Payment Due bar"] -->|"T + 5 days"| B["Payment Pending! popup"]
-    B -->|"T + 15 days"| C["Dashboard blocked"]
-    C -->|"Payment received"| E["Normal access"]
-    C -->|"I've already paid"| D["Access restored for 48 hours"]
-    D -->|"Payment received"| E
-    D -->|"48 hours end, no payment"| C
-```
+<div className="[&_.mermaid]:flex [&_.mermaid]:justify-center">
+  ```mermaid
+  flowchart TD
+      A["<b>Due</b><br/>Payment Due bar"] -->|"5 days after T"| B["<b>Overdue</b><br/>Payment Pending! popup"]
+      B -->|"15 days after T"| C["<b>Blocked</b><br/>Dashboard blocked"]
+      C -->|"I've already paid"| D["Access restored<br/>for 48 hours"]
+      C -->|"Payment received"| E["Normal access"]
+      D -->|"Payment received"| E
+      D -->|"No payment in 48 hours"| F["Dashboard blocked again"]
+  ```
+</div>
 
 {/* SCREENSHOT: billing-reminders-due-bar.png | /v2/ → load any dashboard page while an invoice is at the Due stage | show: the Payment Due top bar with the Go to billing page link and the close button */}
 
@@ -79,7 +81,7 @@ Publive sends your confirmation to its Finance team. The Finance team then verif
 
 Only an Owner or Admin can confirm a payment. Other members must ask an Owner or Admin of the workspace.
 
-If you do not see **I've already paid**, contact [support@thepublive.com](mailto:support@thepublive.com).
+If you do not see **I've already paid**, contact [accounts@thepublive.com](mailto:accounts@thepublive.com).
 
 <Frame>
   <img
@@ -92,20 +94,12 @@ If you do not see **I've already paid**, contact [support@thepublive.com](mailto
 ### During the 48 hours
 
 - The block goes away for all members of the workspace.
-- Members who can open the **Billing** page see an **Access restored until** bar at the top of the dashboard. The bar shows the end date and time in IST, and an email address for questions about the payment. You cannot close it.
+- Members who can open the **Billing** page see an **Access restored until** bar at the top of the dashboard. The bar shows the end date and time in IST. You cannot close it. For questions about the payment, contact [accounts@thepublive.com](mailto:accounts@thepublive.com).
 - When Publive receives your payment, the bar goes away and access stays normal.
-
-<Frame>
-  <img
-    src="/images/dxp/billing-reminders-access-restored-bar.png"
-    alt="Access restored until bar at the top of the dashboard with the end date and time in IST"
-    style={{ borderRadius: '0.5rem' }}
-  />
-</Frame>
 
 ### If Publive does not receive the payment in 48 hours
 
-The dashboard blocks access again at the next page load. The block popup shows an email address. Send your payment details to that address. Publive restores access after it verifies the payment.
+The dashboard blocks access again at the next page load. Send your payment details to [accounts@thepublive.com](mailto:accounts@thepublive.com). Publive restores access after it verifies the payment.
 
 ### Limits
 
@@ -115,7 +109,7 @@ The dashboard blocks access again at the next page load. The block popup shows a
 
 ## Get help
 
-All members can click **Need help? Contact Support** in the block popup. You can also contact [support@thepublive.com](mailto:support@thepublive.com).
+All members can click **Need help? Contact Support** in the block popup. For questions about invoices or payments, contact [accounts@thepublive.com](mailto:accounts@thepublive.com).
 
 ## Related
 
