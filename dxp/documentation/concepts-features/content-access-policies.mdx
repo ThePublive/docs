@@ -1,57 +1,205 @@
 ---
 title: "Content Access Policies"
-description: "Define granular Allow/Deny access rules per content type, action, and field inside a role"
+description: "Give a role access to one entry only, or block one entry, without changing access to the rest of the content type."
 ---
 
-Content Access Policies let you control which content types and actions each role can access, down to the field level for custom content types.
+import CustomEnterprise from '/snippets/availability/custom-enterprise.mdx';
 
-<Info>
-More detailed documentation for Content Access Policies is coming soon.
-</Info>
+**Content Access Policies** let you control access to single entries inside a role. A tick in a role applies to every entry of a content type. A policy applies only to the entries that you select. For example, a member can have no access to Articles, but can still edit one article.
+
+## Availability
+
+<CustomEnterprise />
+
+## Before you begin
+
+- You need role write access. See [Roles and permissions](/dxp/documentation/concepts-features/roles-and-permissions).
+- Use a desktop browser. You cannot set policies on mobile.
+- You cannot edit a system role. Duplicate it, then add policies to the copy.
+- To open any entry, the role needs a read tick on at least one standard content type, for example Galleries. See [Ticks that the role also needs](#ticks-that-the-role-also-needs).
+- A policy applies to every member who has the role. To give access to one member only, make a role for that member.
+
+## Ticks and policies
+
+The **Content Permissions** tab of a role has two parts:
+
+| Part | What it applies to | Use it to |
+|---|---|---|
+| Ticks | Every entry of a content type | Give the usual access that the role needs. |
+| **Define Scope Policies** | Only the entries that you select | Add or remove access for single entries. |
+
+The two parts work together:
+
+| Tick for the action | Policy on the entry | Result for that entry | Result for other entries |
+|---|---|---|---|
+| Off | None | No access | No access |
+| Off | **Allow** | Access | No access |
+| On | None | Access | Access |
+| On | **Deny** | No access | Access |
+| On or off | **Allow** and **Deny** | No access | Set by the tick |
+
+- **Deny takes priority over Allow.** If both apply to the same entry and action, the member has no access.
+- **The default is no access.** A member has access only when a tick or an **Allow** policy gives it.
+
+```mermaid
+flowchart TD
+    A[Member starts an action on an entry] --> B{Deny policy for this entry?}
+    B -- Yes --> N[No access]
+    B -- No --> C{Allow policy for this entry?}
+    C -- Yes --> Y[Access]
+    C -- No --> D{Tick for this content type?}
+    D -- Yes --> Y
+    D -- No --> N
+```
+
+## Policy fields
+
+Each row in **Define Scope Policies** is one policy.
+
+| Field | What it does |
+|---|---|
+| **Effect** | **Allow** gives access. **Deny** removes access. |
+| **Content Type** | The content type of the entries. |
+| **Action** | What the member can or cannot do. The list changes with the content type. |
+| **Entries** | The entries that the policy applies to. You can select more than one. |
+
+### Actions
+
+| Content type | Actions |
+|---|---|
+| Standard content types: **Articles**, **Videos**, **Web Stories**, **Galleries**, **Custom Pages**, **Live Blogs**, **Newsletters** | **Read**, **Write**, **Manage**, **Advance Properties** |
+| Custom content types | **Read**, **Write**, **Delete**, **Publish** |
+
+One policy has one action. To let a member open and edit an entry, add one policy for **Read** and one for **Write**. **Write** does not include **Read**.
+
+## Add a policy
+
+<Steps>
+  <Step title="Open the role">
+    Go to **Team** and select the **Roles and Permission** tab. Click **Create Role**, or click **Edit Role** for an existing role.
+  </Step>
+  <Step title="Open the policies">
+    Select the **Content Permissions** tab. Go to **Define Scope Policies**.
+  </Step>
+  <Step title="Add a row">
+    Click **Add Another Policy**. Select the **Effect**, the **Content Type**, and the **Action**.
+  </Step>
+  <Step title="Select the entries">
+    In **Entries**, search by title and select one or more entries. You can select published, scheduled, draft, and approval pending entries.
+  </Step>
+  <Step title="Save the role">
+    Click **Save**. Ask the members who have this role to reload the dashboard.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: content-access-policies-table.png | /v2/team-members/role/create → Content Permissions tab → Add Another Policy | show: Define Scope Policies with an Allow, Articles, Read row and an Allow, Articles, Write row, each with one article in Entries */}
+
+To change a policy, use the **Edit Row**, **Duplicate**, and **Delete** buttons at the end of the row. To find a policy, use **Search by Entity Title**, **All Effects**, or **All Content Types**.
+
+## Use cases
+
+| Goal | Ticks for the content type | Policies |
+|---|---|---|
+| [Give access to one article only](#give-access-to-one-article-only) | Off | **Allow** on that article |
+| [Give access to one entry of a custom content type](#give-access-to-one-entry-of-a-custom-content-type) | Off | **Allow** on that entry |
+| [Let a member read all entries but edit only one](#let-a-member-read-all-entries-but-edit-only-one) | **Read** only | **Allow** for **Write** on that entry |
+| [Block changes to one entry](#block-changes-to-one-entry) | On | **Deny** on that entry |
+
+### Give access to one article only
+
+A video editor works on Videos and has no access to Articles. They must help with one article, "Election results 2026".
+
+1. Keep the read and write ticks for Videos.
+2. Clear all the ticks for Articles.
+3. Add these policies:
+
+| Effect | Content Type | Action | Entries |
+|---|---|---|---|
+| **Allow** | **Articles** | **Read** | Election results 2026 |
+| **Allow** | **Articles** | **Write** | Election results 2026 |
+
+**Result:** the member can edit this article and send it for approval. They cannot edit other articles or create a new article. Their access to Videos does not change.
+
+<Tip>
+Do not add **Deny** policies for the other articles. With no tick, the member already has no access to them.
+</Tip>
+
+### Give access to one entry of a custom content type
+
+Your workspace has a custom content type named "Event". A partner must update and publish only the entry "Annual summit".
+
+1. Clear all the ticks for Event.
+2. Tick read for one standard content type that the partner can see, for example Galleries. The partner needs this tick to open entries.
+3. Add these policies:
+
+| Effect | Content Type | Action | Entries |
+|---|---|---|---|
+| **Allow** | Event | **Read** | Annual summit |
+| **Allow** | Event | **Write** | Annual summit |
+| **Allow** | Event | **Publish** | Annual summit |
+
+**Result:** the partner can open, edit, and publish "Annual summit". They cannot edit or publish other events, create an event, or delete "Annual summit".
+
+### Let a member read all entries but edit only one
+
+A writer must read every entry of the custom content type "Case study", but must edit only "Retail launch".
+
+1. Tick **Read** for Case study. Clear **Create**, **Delete**, and **Publish**.
+2. Make sure that the role has a read tick on at least one standard content type.
+3. Add this policy:
+
+| Effect | Content Type | Action | Entries |
+|---|---|---|---|
+| **Allow** | Case study | **Write** | Retail launch |
+
+**Result:** the writer can open every case study. They can edit only "Retail launch".
+
+### Block changes to one entry
+
+An editor works on all entries of the custom content type "Report", but must not change "Annual report".
+
+1. Keep the ticks that the role already has.
+2. Add these policies:
+
+| Effect | Content Type | Action | Entries |
+|---|---|---|---|
+| **Deny** | Report | **Write** | Annual report |
+| **Deny** | Report | **Publish** | Annual report |
+| **Deny** | Report | **Delete** | Annual report |
+
+**Result:** the editor can still open "Annual report", but cannot edit, publish, or delete it. Their access to other reports does not change.
+
+## Ticks that the role also needs
+
+An **Allow** policy works together with some general ticks. The tick can be on a different content type from the entry. This is why the video editor in the example keeps the ticks for Videos.
+
+| To do this on the selected entry | Standard content types | Custom content types |
+|---|---|---|
+| Open the entry | A read, write, or manage tick on at least one standard content type | The same tick |
+| Edit the entry or send it for approval | A write or manage tick on at least one standard content type | No other tick |
+| Publish or schedule the entry | The general permission to publish posts | No other tick |
+| Unpublish or delete the entry | A manage tick on at least one standard content type other than Newsletters | See the note |
 
 <Note>
-Content Access Policies are configured from the dashboard and are desktop-only.
+For a custom content type, add a **Delete** policy to let the member delete the entry. To unpublish it, the role needs a manage tick on at least one standard content type other than Newsletters.
 </Note>
 
-<Note>
-For the AXP areas in **Content Permissions** and what each tick gives, refer to [Roles and permissions](/axp/account/roles-and-permissions).
-</Note>
+## Limits
 
-## Where to find it
-
-Open any role via **Roles → Create / Edit Role**. The **Content Permissions** tab is where you define access policies for that role.
-
-## How the policy model works
-
-Access follows an **Allow / Deny** model with two rules:
-
-- **Deny always overrides Allow.** If a user has a Deny policy from any role, access is blocked regardless of Allow policies elsewhere.
-- **Default is zero access.** Unless a policy explicitly grants access, a role has no access to a content type or action.
-
-This means all access must be explicitly granted — there are no implicit permissions.
-
-## Defining policy rows
-
-Each row in the Content Permissions tab defines access along three dimensions:
-
-| Dimension | Description |
-|-----------|-------------|
-| **Content type** | Which content type the rule applies to |
-| **Action** | The operation being controlled (e.g. view, create, edit, delete, publish) |
-| **Field** | A specific field within the content type (custom types only) |
-
-Field-level control is available only for custom content types. For system content types, policies apply at the content-type and action level.
-
-## Supported content types
-
-Policies can be applied to:
-
-- **Custom content types** — full support including field-level rules
-- **System default content types** — policy support at the content-type and action level
-- **Partial entity content types** — policy support at the content-type and action level
+- **New entries:** a policy applies only to entries that exist. To let a member create entries, use the write tick (**Create** for custom content types).
+- **Private content:** a policy does not remove entries from content lists. A member can see the title of an entry that they cannot edit. Do not use a policy to keep content private.
+- **Fields:** you cannot select fields in a policy. An **Allow** policy for **Read** or **Write** applies to all fields of the entry. For custom content types, use the field-level ticks to control fields.
+- **New roles:** when you create a role, tick at least one permission, even if the role has policies.
 
 ## Workflows and role policies
 
-If a content type uses a [Content Workflow](/dxp/documentation/content-workflows/overview), the workflow's stage rules apply on top of your policies. Stage rules only **narrow** access. Being named in a stage's **Who can act** lets a member move an entry, and nothing more. It does not grant edit or publish access that no policy allows.
+If a content type uses a [Content Workflow](/dxp/documentation/content-workflows/overview), the workflow's stage rules apply on top of your policies. Stage rules only **narrow** access. Being named in a stage's **Who can act** lets a member move an entry, and nothing more. It does not grant edit or publish access that no tick or policy allows.
 
-A stage never changes who can see an entry. Visibility is decided only by the policies described on this page.
+A stage never changes who can open an entry. Only the ticks and policies on this page control that.
+
+## Related
+
+- [Roles and permissions](/dxp/documentation/concepts-features/roles-and-permissions)
+- [Team members](/dxp/documentation/concepts-features/team-members)
+- [Content Workflows](/dxp/documentation/content-workflows/overview)
+- [Roles and permissions for Publive AXP](/axp/account/roles-and-permissions)
